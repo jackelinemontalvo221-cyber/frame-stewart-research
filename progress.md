@@ -2,9 +2,9 @@
 
 **Research checkpoint · 2026-12-13** · First log assembled from the surviving files and a literature search. There was no earlier progress log in this directory. All original files have been preserved.
 
-**当前进度 · 2026-12-14。** 设 $N_p=\binom{p+1}3$，$N$ 为整塔盘数，$n=N-1$ 为疏散盘数。A14、A17、A18 的项目推导将 $p\ge4$ 的范围推进到 $N_p+3$。A19–A20 单独给出五柱至 35 盘的计算机辅助证明稿。A21 对更一般的分组给出条件性下界。新增推导尚未形式化或经同行评审，未核实优先权。
+**当前进度 · 2026-12-14。** 设 $N_p=\binom{p+1}3$，$N$ 为整塔盘数，$n=N-1$ 为疏散盘数。A14、A17、A18、A22 的项目推导将 $p\ge4$ 的范围推进到 $N_p+4$，其中六柱 39 盘为 273 步。A19–A20 单独给出五柱至 35 盘的计算机辅助证明稿。A21 对更一般的分组给出条件性下界。新增推导尚未形式化或经同行评审，未核实优先权。
 
-**阅读顺序。** 从[原有 Lean 证明的中文还原](Frame-Stewart-Lean-2026-12-08/Frame-Stewart-H1-完整中文证明.md)开始，再看[五柱至 35 盘的完整研究稿](research/五柱汉诺塔-至35盘的最优性证明.md)。要继续研究一般柱数，先读 A15 和[各组用柱齐全的证明](research/general/所有组用柱齐全的斜率八.md)，再读 B4 和 D5。D1–D4 记录推导过程，以 D5 为最新计划。
+**阅读顺序。** 从[原有 Lean 证明的中文还原](Frame-Stewart-Lean-2026-12-08/Frame-Stewart-H1-完整中文证明.md)开始，再看[五柱至 35 盘的完整研究稿](research/五柱汉诺塔-至35盘的最优性证明.md)。要继续研究一般柱数，先读 A15 和[各组用柱齐全的证明](research/general/所有组用柱齐全的斜率八.md)，再读 A22 和 D6。D1–D4 记录推导过程，以 D5 为最新计划。
 
 **Scope.** Ordinary unrestricted Hanoi moves on the complete graph of pegs. A move transfers one top disk onto an empty peg or a larger disk. The search covered the algorithm, exact ranges, lower bounds, critical configurations, computational verification and closely related claimed proofs. It used the supplied documents, journal and author pages, arXiv and public formalizations. This is a dated search record, with no claim of exhaustive coverage or priority.
 
@@ -376,6 +376,30 @@ P_q+L_q+Q_q\ge 8k_q-2q^2+1+C_q-C_{q-1}.
 $$
 $q=3$ 时本组非空迫使 $e_3=0$，直接取终点倒放，$B_3\le d_3$，上式亦成立，$C_2=0$。相加利用 $C_p\ge0$ 即得结论。此处未解除每组非空且用柱齐全的假设。
 
+### A22. 排除最先出现的两类缺柱，六柱 39 盘
+
+这是我的推断，不是文献里的原话。完整纸笔证明见[第四个相邻盘数](research/general/第四个相邻盘数.md)，不依赖五柱的有限计算。对 $p\ge4,n\ge N_p+3$，
+$$
+V_p(n)\ge6n-p^2-2N_p+14.
+$$
+在 $n=N_p+3$ 取等，故 $d_p(N_p+4)=8N_p-2p^2+65$，特别地 $d_6(39)=273$。
+
+**证明。** 采用 A15、A17 的时间分组。令 $C_j=\binom j2$，$\varepsilon_j=k_j-C_j$，$S=\sum\varepsilon_j=n-N_p+1\ge4$，$\lambda_j=\alpha_j$ 为截至 $S_j$ 的超额步数，$e_j=1-b_j$ 指固定盘不属于本组。反设 A17 的 $R\le7$。无空组。若第 $j\ge4$ 组在本组最大盘首动时仍未用过某根非源柱，则 $\lambda_j\ge2j-1$，故只能是 $j=4$ 并用尽余量。第 3 组漏柱等价于 $k_3=1$，此时 $\lambda_3=5$。若无漏柱，A21 直接给出 $R\ge2S$。
+
+若 $j=q-1$ 用齐，便有 $\varepsilon_q+e_q\le F_q+\lambda_j+e_j$。第 $q$ 组除本组固定底盘外的盘，在 $S_j$ 前均须让路。后段至多动两次者在 $T_j$ 时分三类。在 $x_q$ 上者倒放至 $T_q$ 是至多两步的疏散，至多 $C_q-1$ 枚。在 $x_j$ 上者至多 $e_j$ 枚。其他盘只动过一次且还要再动，不能从 $A$ 出发（否则先于下一组首动到达，随后必被逼走），也不能留在 $A$。它们用过的无序柱对互异且排除下一组前段的两次盘使用同一对，故至多 $\lambda_j$ 枚。另有至多 $F_q$ 枚动三次以上，相加即得。
+
+若 $k_3=1$，则 $k_4\le10$，否则 A14 迫使 $\lambda_4\ge4$。因而
+$$
+2\le\sum_{q=5}^p\varepsilon_q
+\le\sum_{q=5}^p F_q+\sum_{j=4}^{p-1}\lambda_j+e_4-e_p
+\le R-5\le2.
+$$
+取等迫使每组都由本组末盘首动固定，后段一步者用尽全部非源柱对。对于 $q\ge5$，在 $T_{q-1}$ 恰有 $C_q-1$ 枚后段至多两步盘聚在 $x_q$，依 A16 的逆向满额论证永久不动。其余都至多走三步，不能再去 $x_q$，否则同时齐聚违反三步容量。这时外面的两步盘已占满 $\lambda_{q-1}$ 个单次跨柱名额，故外面的所有盘只余一步。$q\ge6$ 时须在再下一组固定前离开，但去 $x_{q-1}$ 会挡住同原柱下一组的直达盘。$q=5$ 时第 4 组必有 $x_3\to x_4,B\to x_4,B\to x_3$ 三枚直达盘，外盘也无处永久落位。因此 $\sum_{q=5}^p\varepsilon_q=0$，矛盾。
+
+若第 4 组漏用 $w\in\{B,x_3\}$，记另一根为 $o$。此时 $\lambda_4=7$，其余余量全零，每组均正常，后段各盘至多两步，全部柱对用尽。对 $q\ge6$ 有 $\varepsilon_q\le0$，三柱末组倒放给 $k_3\le3$，而 $2^{k_4-1}\le P_4=4k_4-8$ 给 $k_4\le4$。于是 $k_5\ge16$，若 $p=4$ 已矛盾。记 $x=x_5,y=x_4,z=x_3$。第 5 组必有 $y,w,o$ 分别直达 $x$ 以及 $w$ 直达 $y$ 的盘，第 4 组有 $o\to y$。第 5 组除底盘外终归 $x$ 者逆放至多九枚。其他盘在 $T_4$ 若在 $o$ 只能先去 $y$ 而挡路，若在 $x$ 则此前只动一次且只能来自 $w$，故至多一枚。若在 $w$，终归 $y$ 的有至多一枚直达及三种中转，共四枚。终归 $z$ 者须从 $T_5$ 到 $T_4$ 一直停在 $w$，至 $T_3$ 只移开一次，去 $x,y$ 与同起终点的直达盘冲突，去 $B$ 与第 3 组的满额柱对冲突。因此 $k_5-1\le9+1+4$，矛盾。
+
+四柱先转移九盘 41 步，再用三柱疏散四盘 15 步。以后每增一柱，先用 $4C_p-2p+1$ 步转移最小的 $C_p$ 盘，再用少一柱疏散 $N_{p-1}+3$ 盘，得到费用 $4N_p-p^2+32$，用 A2 得整塔结论。
+
 ## (b) 未证完或仅为猜测 · Open questions and evidence
 
 ### B1. Main problem and the stronger set conjecture
@@ -541,8 +565,12 @@ If the projection method loses too much information, revisit Notes §5 path B wi
 - 争取对 $n\ge N_p+1$ 把 A15 再提高四步。反例只允许 A15 的全部不等式合计松弛至多 3。
 - 在五柱下按 A15 的第一根柱固定时刻切开。剩下 $r$ 枚未首动大盘只能做四柱疏散。检查其动作是否迫使旧盘反向形成疏散，研究覆盖全部四柱的时间段。探索脚本 [segments.py](research/covers/segments.py) 只模拟必要条件，未把它的输出当作定理。
 
-### D5. 2026-12-14 最新计划
+### D5. 2026-12-14 早期计划
 
 1. 优先审读[五柱合并稿](research/五柱汉诺塔-至35盘的最优性证明.md)。检查第一部分第 4 节对跨过静止盘的转移是否给出所有原路径的下界，再对照第二部分第 5、6 节复算 $36=16+18+2$ 时的冲突。在 Lean 中复现前，保留“计算机辅助研究稿”的标记。
 2. 对一般柱数，按 A21 取首个未触及全部柱的组。若 $j\ge4$ 且有一柱未用，A6 降一柱给该组前段至少 $2j-1$ 步的额外余量。要估计上一组静止在未用柱上的盘最多损失多少，并避免与已扣的柱对重复。先处理单个未用柱，再处理连续缺柱及空组。
 3. 具体检验点为六柱整塔 $N=39$ 和五柱整塔 $N=36$。六柱 $N=38$ 已属 A18 的范围。五柱 $N=36$ 在 A20 下的下界为 367，分割算法上界为 383，差 16 步。
+
+### D6. 六柱 39 盘之后
+
+A22 已给出六柱 39 盘的纸笔推导。继续检查 $R\le9$，即 $n\ge N_p+4$ 时的反例。此时第 5 组也可能漏用柱，或第 3 组只有一枚且其他组余量未用尽。应将局部估计与未使用柱对的数量合并，避免把一根柱上的直达盘计费两次。独立审阅时先看 A22 第 5 节用等号迫使永久齐聚的步骤。
