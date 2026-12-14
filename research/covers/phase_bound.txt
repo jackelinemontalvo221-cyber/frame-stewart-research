@@ -1,0 +1,16 @@
+Pre-terminal phases 1 states 196
+  minimum lengths [0, 1, 2, 4, 6, 10, 14, 22, 30, None, None, None, None, None, None, None, None, None, None]
+  max 8r - L     [0, 7, 14, 20, 26, 30, 34, 34, 34, None, None, None, None, None, None, None, None, None, None]
+  maximum = 34
+Pre-terminal phases 2 states 9652
+  minimum lengths [0, 1, 2, 4, 6, 10, 14, 22, 30, 46, None, None, None, None, None, None, None, None, None]
+  max 8r - L     [0, 7, 14, 20, 26, 30, 34, 34, 34, 26, None, None, None, None, None, None, None, None, None]
+  maximum = 34
+Pre-terminal phases 3 states 257548
+  minimum lengths [0, 1, 2, 4, 6, 8, 12, 16, 20, 28, 36, 44, 60, 76, None, None, None, None, None]
+  max 8r - L     [0, 7, 14, 20, 26, 32, 36, 40, 44, 44, 44, 44, 36, 28, None, None, None, None, None]
+  maximum = 44
+Final phase using at most two pegs
+  minimum lengths [0, 1, 2, 4, 6, 8, 12, 16, 24, 32, 48, None, None, None, None, None, None, None, None]
+  max 8r - L     [0, 7, 14, 20, 26, 32, 36, 40, 40, 40, 32, None, None, None, None, None, None, None, None]
+  maximum = 40

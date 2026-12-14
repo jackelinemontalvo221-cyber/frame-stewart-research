@@ -1,0 +1,548 @@
+# Frame–Stewart optimality for five or more pegs
+
+**Research checkpoint · 2026-12-13** · First log assembled from the surviving files and a literature search. There was no earlier progress log in this directory. All original files have been preserved.
+
+**当前进度 · 2026-12-14。** 设 $N_p=\binom{p+1}3$，$N$ 为整塔盘数，$n=N-1$ 为疏散盘数。A14、A17、A18 的项目推导将 $p\ge4$ 的范围推进到 $N_p+3$。A19–A20 单独给出五柱至 35 盘的计算机辅助证明稿。A21 对更一般的分组给出条件性下界。新增推导尚未形式化或经同行评审，未核实优先权。
+
+**阅读顺序。** 从[原有 Lean 证明的中文还原](Frame-Stewart-Lean-2026-12-08/Frame-Stewart-H1-完整中文证明.md)开始，再看[五柱至 35 盘的完整研究稿](research/五柱汉诺塔-至35盘的最优性证明.md)。要继续研究一般柱数，先读 A15 和[各组用柱齐全的证明](research/general/所有组用柱齐全的斜率八.md)，再读 B4 和 D5。D1–D4 记录推导过程，以 D5 为最新计划。
+
+**Scope.** Ordinary unrestricted Hanoi moves on the complete graph of pegs. A move transfers one top disk onto an empty peg or a larger disk. The search covered the algorithm, exact ranges, lower bounds, critical configurations, computational verification and closely related claimed proofs. It used the supplied documents, journal and author pages, arXiv and public formalizations. This is a dated search record, with no claim of exhaustive coverage or priority.
+
+**Provenance.** “Notes” refers to the local feasibility report (推广到n柱汉诺塔-可行性分析, PDF and DOCX, not distributed). The [original four-peg paper](https://www.imo.universite-paris-saclay.fr/~thierry.bousch/preprints/) takes precedence over the local partial translation. The report is chronological. Read its opening summary and §15 before the obsolete status table on PDF p. 23. The label **project deduction** means “这是我的推断，不是文献里的原话”. Proofs, external reports and proposed directions are distinguished below.
+
+## (a) 已严格证明 · Established results
+
+### A1. Notation and the algorithmic upper bound
+
+Let $p\ge3$, and write $[n]=\{0,\ldots,n-1\}$, smallest disk first. Let $d_p(N)$ be the true distance between two distinct perfect $N$-disk towers. The Frame–Stewart algorithm gives $d_p(N)\le\Phi_p(N)$, where $\Phi_p(0)=0$, $\Phi_p(1)=1$, $\Phi_3(N)=2^N-1$ and, for $p\ge4$, $N\ge2$,
+
+$$
+\Phi_p(N)=\min_{1\le k<N}\bigl(2\Phi_p(k)+\Phi_{p-1}(N-k)\bigr).
+$$
+
+For each split, park the $k$ smallest disks on a spare peg, move the remaining stack without using that peg, then restore the parked stack on the destination. This realizes the displayed cost by induction. For three pegs the first and last moves of the largest disk force two transfers of the smaller tower, and a single move of the largest disk suffices between those transfers.
+
+For $j\ge0$ define $S_p(j)=\binom{j+p-3}{p-2}$, $\nu_p(i)=\max\{j:S_p(j)\le i\}$ and $w(i)=2^{\nu_p(i)}$. We use the convention $\binom ab=0$ for $0\le a<b$. The known solution of the **algorithmic recurrence** is
+
+$$
+\Phi_p(N)=\sum_{i=0}^{N-1}w(i),\qquad
+S_p(j+1)-S_p(j)=\binom{j+p-3}{p-3}.
+$$
+
+The original problem is Stewart (1939), Problem 3918. The solutions of Frame and Stewart and Dunkel's editorial note appeared in the American Mathematical Monthly 48 (1941), 216–219, as documented in [Hinz, Dudeney and Frame-Stewart Numbers, references 6–7](https://www.mathematik.uni-muenchen.de/~hinz/dudeney_frame_stewart.pdf). For the recurrence and its solution see [Klavžar, Milutinović & Petr (2002), Theorems 4.6 and 5.1](https://users.fmf.uni-lj.si/klavzar/preprints/Frame-Stewart-scan.pdf) and [Grosu, §2, equation (2)](https://arxiv.org/pdf/1508.04272). Equivalence of the seven algorithmic formulations in the 2002 paper leaves optimality among arbitrary paths a separate question.
+
+### A2. Exact evacuation identity
+
+For a configuration $u$ let $V_p^B(u)$ be its minimum distance to a configuration in which every peg of $B$ is empty. During the path all pegs are available. Write $a^n$ for the perfect tower on $a$, and for distinct $a,b$ put
+
+$$
+V_p(n)=V_p^{\{a,b\}}(a^n),\qquad T_p(n)=\frac{\Phi_p(n+1)-1}{2}.
+$$
+
+**Statement.** For all $n\ge0$, $d_p(n+1)=2V_p(n)+1$. Hence $V_p(n)\le T_p(n)$, and the Frame–Stewart conjecture at $N=n+1$ is equivalent to $V_p(n)\ge T_p(n)$.
+
+**Proof.** In a transfer from $a$ to $b$, consider the first move $a\to c$ and last move $e\to b$ of the largest disk. Before the first, the smaller disks have vacated $a,c$. After the last, read the path backwards from $b$ to see an evacuation of $b,e$. Peg permutations preserve legality and length, so each exterior segment costs at least $V_p(n)$. The two segments are disjoint and at least one move separates them. Conversely, follow an optimal evacuation of $a,b$ while leaving the largest disk underneath the stack. Move it directly from $a$ to $b$. Reverse the evacuation with $a$ and $b$ interchanged. The evacuation endpoint is fixed by the interchange since both pegs are empty of smaller disks. The reversed path is legal above the largest disk and finishes the transfer. Combining the two bounds proves the identity. The remaining assertions follow from A1.
+
+This completes the reverse direction of Notes §2. It also forces **exactly one** move of the largest disk on every shortest corner-to-corner path, since two would exceed the identity. It says less about arbitrary intermediate endpoints. See [Korf & Felner (2007), §2](https://ijcai.org/proceedings/2007/0374.pdf), [Jörgensen (2012), pp. 3–4](https://arxiv.org/pdf/1204.4411v2), [Hinz & Parisse (2026), Lemma 2](https://doi.org/10.1080/00150517.2026.2671204) and [the public Lean reduction, lines 305–340](https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/wpc-frame-stewart-conjecture.R1.lean#L305-L340).
+
+### A3. Projection, checkpoints and boundary cases
+
+**Deletion.** Project a path onto any subset of disks, compressing their labels in increasing order. The resulting path is legal after removing repeated states. Its length equals the number of moves of the retained disks. Indeed, absence of smaller disks from the source and target of each retained move persists after deletion. Every required empty peg at every checkpoint stays empty. Thus ordinary distances, evacuation costs and costs with prescribed intermediate empty pegs cannot increase. For disjoint subsets one may **sum** projected lower bounds when each is charged solely to moves of that subset. The same statement for different projections counting the same moves would require an extra argument. See Bousch §5 and Notes §7.1.
+
+**Largest disk.** For target $B$ and smaller-disk restriction $u'$, if the largest disk starts outside $B$, then $V_p^B(u)=V_p^B(u')$. Projection gives one inequality. For the other, leave the disk at the bottom and play an optimal path of the smaller disks above it. If it starts on $a\in B$, its first move to $c$ instead gives
+
+$$
+V_p^B(u)\ge 1+\min_{c\ne a}V_p^{\{a,c\}}(u').
+$$
+
+The prefix must vacate $a,c$ before the move. For a cut at its **last** move $e\to c$, one has $c\notin B$ and the smaller-disk state $x$ there avoids $e,c$. The path costs at least $d(u',x)+q+V_p^B(x)$, where $d$ is smaller-disk distance and $q$ counts moves of the largest disk. This follows by projecting the prefix and suffix separately. With $q=1$ one must require $e=a$. With $q\ge2$ retain at least two moves. These are the structural bounds of Notes §8, independent of the proposed induction.
+
+**Two stages.** For $B=\{a,b\}$ let $W^a(u)$ minimize the cost of first vacating $a$ and some $c\notin B$, then ending with $B$ vacant. It satisfies
+
+$$
+W^a(u)\ge V_p^B(u),\qquad
+W^a(u)\ge\min_{c\notin B}\min\{V_p^{\{a,c\}}(u)+1,\;V_p^{\{a,b,c\}}(u)\}.
+$$
+
+Every admissible path reaches the final target. If $b$ is occupied at the checkpoint, at least one more move is necessary. Otherwise the checkpoint already avoids three pegs. This proves both assertions (Notes §10.2).
+
+**One-move disks and the tower case of H.** Every disk of an initial tower moves at least once in an evacuation. A disk moving only once must land on a peg empty of all disks at that moment. Larger disks have yet to leave the source, and smaller disks cannot support it. Its final peg is then unavailable for any later one-move disk. Thus at most $p-2$ disks move once and $V_p(n)\ge\max\{n,2n-p+2\}$. This matches A1–A2 through $N\le\binom p2$ by summing the first three levels of $w$. For $p\ge4$, $n=p-2$, moving each disk to its own allowed peg gives $V_p(n)=n$. With three prescribed empty pegs including $a,b$, there are only $p-3$ possible final pegs, so at least $n+1$ moves are needed. This proves exactly the tower base case of Notes §14.3.
+
+### A4. What the set potential really certifies
+
+Write $w_L(i)=2^{\min(\nu_p(i),L)}$, $A_L(n)=\sum_{i<n}w_L(i)$ and
+
+$$
+c_p(L)=\frac{\Phi_p(S_p(L+1))+1}{2}-2^L,\qquad
+\Psi_p(E)=\max_{L\ge0}\left(\sum_{i\in E} w_L(i)-c_p(L)\right).
+$$
+
+**Calibration against the target** (Notes §3, algebra checked here). For $L\ge0$, $c_p(L)=\max_{n\ge0}(A_L(n)-T_p(n))$, and $\Psi_p([n])=T_p(n)$ for every $n$. This includes $c_p(0)=0$.
+
+**Proof.** The forward difference of $A_L-T_p$ at $n$ is $w_L(n)-2^{\nu_p(n+1)-1}$. The level can increase by at most one. The difference is nonnegative before $n=S_p(L+1)-1$, zero from there through $S_p(L+2)-2$, and negative thereafter. At the first indicated maximizer $s=S_p(L+1)-1$, one has $A_L(s)=\Phi_p(s+1)-2^L$. Subtraction yields the displayed $c_p(L)$. The maximizing intervals $[S_p(L+1)-1,S_p(L+2)-1]$ cover all nonnegative integers. Hence at every $n$ one level is tight and no level exceeds $T_p(n)$. For a finite set $E$, large $L$ leave the weights unchanged and the constants are nondecreasing by their maximum formula, so the maximum is attained.
+
+For four pegs, [Bousch (2014)](https://www.imo.universite-paris-saclay.fr/~thierry.bousch/preprints/) proves $V_4^{\{a,b\}}(u)\ge\Psi_4(u^{-1}(a))$ in Theorem 2.9, derives optimality in Corollary 4.1, and identifies the monotone envelope in Lemma 5.1. The proof above gives only the tower calibration for other peg counts. The missing comparison with actual evacuation costs is B1.
+
+### A5. Relevant external results and their scope
+
+| Source | What is available for this project |
+|---|---|
+| [Majumdar (1996), §2](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/694840EC7758F88854744576A287118E/S033427000000059Xa.pdf/div-class-title-generalized-multi-peg-tower-of-hanoi-problem-div.pdf) and [Klavžar & Milutinović, Simple explicit formulas](https://users.fmf.uni-lj.si/klavzar/preprints/gth-formulas.pdf) | Dynamic programming, formulas and minimizing splits. A lower bound on arbitrary legal paths requires a separate argument. |
+| [Szegedy (1999)](https://doi.org/10.1007/3-540-49116-3_33) and [Chen & Shen (2004), Corollary 1 and Theorem 3](https://userweb.cs.txstate.edu/~xc10/papers/frame.pdf) | An essential path moves every disk at least once, with start and end free. For fixed $p$, $\log_2 d_p(N)\sim((p-2)!\,N)^{1/(p-2)}$. The asymptotic statement loses the exact constants at a level transition. Szegedy's method was checked through Chen–Shen and Grosu. |
+| [Grosu (2016), Theorems 3, 5 and §3](https://doi.org/10.37236/5503) · [text](https://arxiv.org/pdf/1508.04272) | An application of Bousch's ideas to general lower bounds. For $p\ge4$, $N-1=S_p(m)+S_{p-1}(t)+r$, $m\ge t\ge0$, $0\le r<\binom{t+p-4}{p-4}$, the bound is $d_p(N)\ge(m+t)2^{m-2(p-2)}$. For four pegs and $N\ge3$ the minimum essential length is $3+(\Phi_4(N)-5)/4$. Its endpoint restrictions differ from those of $V_p$. |
+| [Aumann, Götz, Hinz & Petr (2014)](https://doi.org/10.37236/4252) | Largest-disk moves for general endpoints. Relevant to cutting paths between intermediate configurations. The corner identity A2 needs no hypothesis about such paths. |
+| [Korf & Felner (IJCAI 2007)](https://ijcai.org/proceedings/2007/0374.pdf) | Four pegs through 30 disks by heuristic search, with complete breadth-first searches at 21 and 22. The paper credits Bode & Hinz (1999) for middle-state symmetry. This corrects the authors and search method in Notes §12.5. |
+| [Hinz & Petr (2016), Proposition 1](https://doi.org/10.1016/j.endm.2016.05.038) · [independent citation in Hinz & Parisse (2026)](https://doi.org/10.1080/00150517.2026.2671204) | Published computational solution of Dudeney's five-peg **20-disk transfer**, $d_5(20)=111$. Thus $V_5(19)=55$ by A2. The publisher abstract and later citation were checked. The original computation was not rerun. |
+| [Hinz, Klavžar & Petr (2018), second edition](https://link.springer.com/book/10.1007/978-3-319-73779-9) and [Théry (ITP 2021), §4](https://doi.org/10.4230/LIPIcs.ITP.2021.31) | The book's Chapter 5 is the standard reference, checked here through its public description and published citations. Théry treats the four-peg argument in Coq. |
+| [Hinz & Parisse (2026), §§2–3](https://www.tandfonline.com/doi/full/10.1080/00150517.2026.2671204) | Confirms the general open status in the journal literature reviewed, the one-move largest disk and the elementary lower bound $4N-2p+1$ for $N\ge p$. The December formal work below is later. |
+
+### A6. A finite range backed by a public Lean proof
+
+**External formal result, December 2026.** The [problem statement](https://github.com/lefttosolve2/open-math-agents/blob/main/statements/wpc-frame-stewart-conjecture.lean) encodes the usual legal moves, minimum path length and FS recurrence. The [R1 reduction, merged 5 December](https://github.com/lefttosolve2/open-math-agents/pull/176021) handles $N\le\binom p2$ and the algorithmic upper bound. The [H1 proof, merged 8 December](https://github.com/lefttosolve2/open-math-agents/pull/224338) gives
+
+$$
+p\ge5,\qquad \binom p2<N\le\binom{p+1}3
+\quad\Longrightarrow\quad d_p(N)=\Phi_p(N)=8N-2p^2+1 .
+$$
+
+**Verification level.** The statement, reduction, key definitions and concluding proof were inspected, as was the [successful compile and axiom audit](https://github.com/lefttosolve2/open-math-agents/actions/runs/47898039896/job/146905811891). No local Lean rebuild or peer review is claimed. The master statement has a placeholder for the open problem. The separate H1 declaration proves only the indicated interval. The [tracker](https://lefttosolve.com/p/wpc-frame-stewart-conjecture) lists H2, above that interval, as open. The label H1 in this repository is unrelated to the local Lemma H.
+
+**How the bound works.** For any evacuation of a tower let $m_i$ count the moves of disk $i$ and $a_j$ count the disks with $m_i=j$. The R1/H1 argument uses
+
+$$
+a_1\le p-2,\qquad a_2\le\binom{p-1}{2},\qquad
+a_1+a_2+a_3\le\binom p2-1 .
+$$
+
+The first bound is A3. For the second, each two-move disk visits two distinct nonsource pegs, first temporarily and then finally. Two disks cannot use the same unordered pair. The smaller disk departs the source first. If both visit the pair in the same order, the smaller disk must vacate the temporary peg first and then blocks the common destination. With opposite orders, if the smaller disk moves to its final peg before the larger disk starts, it blocks the larger disk's first move. Otherwise the smaller disk is still on the larger disk's destination at the latter's first move. The larger disk cannot finish first, and if the smaller disk finishes first, it traps the larger disk beneath it.
+
+The key input for the third bound is the [three-move capacity theorem](https://github.com/lefttosolve2/open-math-agents/blob/19288afdf9bc42d01f4541c143004640aef9d855/proofs/wpc-frame-stewart-conjecture.R1.H1.lean#L2530-L2565). Starting with a tower and ending off the source, if each disk moves at most three times, there are at most $\binom p2$ disks. Project onto the disks with $m_i\le3$, insert an extra largest disk beneath the initial tower and append its one move to the other forbidden peg. This gives the third bound. Therefore
+
+$$
+\begin{aligned}
+4n-\sum_i m_i
+&\le 3a_1+2a_2+a_3\\
+&=2a_1+a_2+(a_1+a_2+a_3)\le p^2-4 .
+\end{aligned}
+$$
+
+This supplies $V_p(n)\ge 4n-p^2+4$ for **all** $n$. Only agreement with the FS target is restricted to the indicated linear regime and its boundary. See the [final derivation](https://github.com/lefttosolve2/open-math-agents/blob/19288afdf9bc42d01f4541c143004640aef9d855/proofs/wpc-frame-stewart-conjecture.R1.H1.lean#L2657-L2858).
+
+**Feature worth reusing.** The Lean proof tracks both positions and moves already spent. For paths capped at three moves per disk, it considers sets of nonempty nonsource pegs that include those holding a disk that has exhausted its moves. Its score rewards empty pegs and usable peg pairs and subtracts penalties for stack heights and returns to the source. The maximized, truncated score plus twice the number of disks already started never increases from $p(p-1)$. See [the definitions](https://github.com/lefttosolve2/open-math-agents/blob/19288afdf9bc42d01f4541c143004640aef9d855/proofs/wpc-frame-stewart-conjecture.R1.H1.lean#L659-L743) and [the step inequality](https://github.com/lefttosolve2/open-math-agents/blob/19288afdf9bc42d01f4541c143004640aef9d855/proofs/wpc-frame-stewart-conjecture.R1.H1.lean#L2402-L2436). This explains how two paths reaching the same configuration can leave different possibilities for the remaining moves.
+
+### A7. 五柱 20 盘，$\delta=0$ 时三枚一步盘的位置限制
+
+**项目推导，2026-12-14（UTC）。** 以下以 1 为最小盘编号，盘号比 A1 的下标大 1。假定存在长度不超过 62 的疏散路径，且 $a_1=3,a_2=6,a_3=0$。设一步盘依次为 $X<Y<Z$，最终落在 $x,y,z$，另一根需空出的柱为 $b$。则 $X\ge11,\ Y\ge17,\ Z=20$。
+
+**证明。** 一步盘永久占据落柱底部，三根允许柱各一枚。由 A6，每一无序工作柱对恰有一个两步盘。每个两步盘首次离开源柱必须落在空柱上，最终落在对应一步盘上方。因而从一根允许柱移向另一根时，前者的永久底盘必须晚于后者到位。六条方向为 $y,z,b\to x$，$z,b\to y$ 和 $b\to z$。三枚终点为 $x$ 的两步盘都比 $X$ 小，且在 $X$ 离开源柱时分别占住 $y,z,b$。同一临时柱上的两个两步盘的停留区间不能重叠，先落入的盘必须更早完成。若 $b$ 或 $z$ 上终点为 $y$ 的盘先于终点为 $x$ 的盘出发，就必须在 $X$ 出发前落到已有 $Y$ 的 $y$ 上，与 $Y>X$ 矛盾。对 $b$ 上终点为 $z$ 的盘同理。于是三批盘分别在 $X$ 前、$X,Y$ 之间、$Y,Z$ 之间首次出发。$Z$ 到位后已无允许柱能容纳更大盘，故 $Z=20$。
+
+$X$ 到位后，更大的盘尚未启动且不能再用 $x$。将路径投影到这 $s=20-X$ 枚盘，得到四柱疏散。它们包含两枚一步盘、三枚两步盘和 $s-5$ 枚至少四步盘。全程各盘超过四步的总量 $E\le3$，故 $V_4(s)\le 2+6+4(s-5)+3=4s-9$。由 Bousch 的四柱定理和 A2，$V_4(10)=32>31$，此后每增一盘的增量至少为 8。因此 $s\le9$。对 $Y$ 之后的 $t=20-Y$ 枚盘，$x,y$ 都不能用，三柱疏散要求 $2^t-1$ 步，而可用至多 $1+2+4(t-2)+3=4t-2$ 步。$t=4$ 时 $15>14$，此后左侧增量至少为 16，故 $t\le3$。这仅缩小了 D2 的候选范围。
+
+### A8. H1 的完整中文数学证明
+
+已将 R1 与 H1 逐段还原为[中文证明](Frame-Stewart-Lean-2026-12-08/Frame-Stewart-H1-完整中文证明.md)，含 §5–7 的三步容量定理全分支及源文件行号。正文把有序活跃柱对和势函数同时除以 2，重排了内部移动中“落柱为空且原柱不空”一支。等价变形见正文式 (6) 和 §7.3。这是对已存源码的数学重述，不是新增的上游形式化结果。
+
+### A9. D2 已证明，排除 $\delta=0$
+
+独立完整推导已放在 [D2.md](research/delta/D2.md)，包括下述反向投影的时间顺序核查。**命题。** 五柱 20 盘疏散若有三枚一步盘、六枚两步盘、零枚三步盘，长度至少 63。特别地，在每盘至多七步时 $E\ge4$。
+
+**证明。** 假设总长度至多 62，沿用 A7 的记号。$X$ 移动时，$y,z,b$ 三柱的底盘分别是第一批三个终归 $x$ 的两步盘，按大小记为 $t_1<t_2<t_3$，所在柱为 $P_1,P_2,P_3$。它们必须按 $t_3,t_2,t_1$ 的顺序转入 $x$，且均在 $Y$ 移动前完成，因为 $y$ 必须腾空给 $Y$，$z,b$ 必须腾空给第二批。第二批两枚终归 $y$ 的两步盘也都在 $Z$ 前转入 $y$，记最后一个转入时刻为 $T$。
+
+在 $X$ 前有 $k=X-4\ge7$ 个其余盘。对每个这样的盘 $d$，记在 $X$ 移动前后的步数为 $u_d,v_d$。它在 $X$ 移动时处于某枚 $t_i$ 上方，故 $u_d\ge2$。它必须在 $t_i$ 转出前离开，不能直接永久落在 $x$ 挡住 $t_i$，而 $y,z$ 的永久底盘还未到位，故 $v_d\ge2$。前段是 $k+3$ 盘的疏散，$3+\sum u_d\ge4k-9$。以十一枚高计数盘每枚四步为基准，全程仅有三步额外预算，故 $2k-12+\sum(v_d-2)\le3$，即 $k=7,\sum v_d\le15$。
+
+若 $v_d=2$，其末次移动必须到 $x$ 且至迟在 $T$ 时已完成。否则，终归 $y,z$ 需等到 $T$ 之后，但 $Y$ 移动时它已离开 $P_i$，且不能一直待在 $x$ 挡住 $t_i$，只可能压住 $z,b$ 上一枚需在 $T$ 前后转入 $y$ 的第二批盘，必须在该盘转入之前再动。若终归 $x$ 而在 $Y$ 时尚未到位，同一约束要求它在 $T$ 之前到位。
+
+$X$ 之前十盘在 $X$ 之后至多共动 18 次。若曾齐聚 $x$，倒放这十盘从 $X$ 到齐聚时刻的移动就是一次至多 18 步的疏散，违反 $V_5(10)=19$。因此必有唯一的 $e$ 满足 $v_e=3$ 且终点在 $y,z$，其末次移动在 $T$ 之后。$Y$ 移动时 $e$ 若在 $x$，已经至少动两次，否则阻碍自己原来压住的 $t_i$，它将留到 $T$，又导致十盘齐聚。故 $Y$ 移动时 $e$ 必压着第二批盘，恰动一次，落在某柱 $P_j$，之后尚需让路和最终落位。$t_j$ 已在 $e$ 抵达之前转走，$t_i$ 在 $e$ 离开之后才转走，所以 $j>i$。
+
+倒放另九盘在 $X$ 之后的路径，它们从 $x$ 上整塔出发，以原起柱与 $x$ 为空结束。三枚一步盘为 $t_1,t_2,t_3$，六个柱对全部用尽。A7 的方向规则强制有一盘 $d$ 在正向后段走 $P_i\to P_j\to x$。由于 $d<t_i$，它在 $t_i$ 转走前离开 $P_i$ 且在其后才能落到 $x$。在 $t_i$ 转走时，$e,d$ 均从同一柱 $P_i$ 各动一次到达同一柱 $P_j$ 并尚未离开。小者在原柱必先出发，大者在目标柱却不能压住小者，矛盾。
+
+### A10. 三枚一次盘时无需假设 $\delta=0$
+
+这是我的推断，不是文献里的原话。**命题。** 五柱 20 盘疏散若有三枚一次盘，则总长 $M\ge63$。以下给出证明，另见[逐步推导和有限表](research/weighted/三枚一次盘.md)。
+
+若 $M\le62$，由 A6 删除一盘知每盘至多动七次。设一次盘 $h<l<20$ 分别落在 $x,y,z$，时刻为 $H,L,R$。最大一次盘必为 20，否则三个柱底均无法接纳最大盘。源柱、另一禁柱记 $A,B$。将其余盘按大小分为 $I=[1,h-1]$、$J=[h+1,l-1]$、$K=[l+1,20]$，大小为 $a,s,t$，这里 $K$ 包含 20。$I$ 在 $H$ 前后的步数为 $P,Q$，$J$ 在 $L$ 前后为 $U,W$，$K$ 总步数为 $D$。所以 $M=P+Q+U+W+D+2$。$K$ 只能在三柱上整塔转移，故 $D\ge2^t-1$，最小盘至少动 $2^{t-1}$ 次（在最大盘首动前、末动后各要转移一次其余整塔，归纳），故 $1\le t\le3$。
+
+由 A6 与 A3，$P\ge f(a)=\max(a,2a-3,4a-21)$。在 $H$ 时 $I$ 只在 $y,z,B$ 上，后面都要让路。后段只动一次的盘同一原柱不能去同一终柱，否则小盘先到会挡住大盘。从 $y,z,B$ 出发最多分别有 $1,2,3$ 个可用终柱，因为 $l,20$ 必须先后落底。故 $Q\ge2a-6$。大于 $h$ 的盘全程不用 $x$，所以 $M\ge F+V_4(20-h)$，其中 $F=f(a)+2a-5$。代入 A2 和 Bousch 四柱定理，$h=1,\ldots,18$ 的下界依次为 $139,126,113,100,88,76,72,68,64,60,58,60,62,64,66,70,74,78$。仅需 $h=10,11,12,13$。
+
+在 $L$ 时，$J$ 只在 $z,B$，$U\ge V_4(s)$，若只占一柱则 $U\ge\Phi_4(s)$。$t=1$ 时由原柱与终柱对计数 $W\ge2s-3$；$t\ge2$ 时 $R$ 前必须把更大的 $K$ 中除 20 外的盘放在 $B$，因此 $z,B$ 都要在 $R$ 前清空，后段一次者只能去 $y$，故 $W\ge2s-2$，只占一柱时 $W\ge2s-1$。将这些界代入 $M\ge F+U+W+2^t$，取 $s=19-h-t$。四个候选 $h$ 下，$t=1$ 时下界均为 63，$t=2,3$ 且只占一柱时分别至少 66、64。因此 $t\ge2$ 且 $J$ 占两柱。$I$ 原来的三柱在 $L$ 前都已腾出，后段只动一次者只能去 $x$，$Q\ge2a-3$。将初始下界加三，只剩 $h=11$。若 $t=2$ 则 $M\ge19+17+1+12+10+4=63$，只剩 $l=17,s=5,t=3$。
+
+现在 $P,Q,U,W,D$ 分别至少为 $19,17,8,8,7$，总余量至多 1。$H$ 以后十枚 $I$ 盘从未齐聚 $x$，否则逆转至 $H$ 是至多 18 步的十盘疏散，违反 A6。每枚 $I$ 在 $H,L$ 间已动至少一次。$Q\le18$ 说明它们后段各至多动两次，唯一可能的例外是一枚动三次的 $e$，此时恰有三枚各动一次，分从三柱转入 $x$，且 $U=8$。只要 $U=8$，五枚 $J$ 盘在 $L$ 前恰有两枚一次、三枚二次。由 A6 三对用尽，两枚一次盘中的第一枚落底之前，另外两根工作柱已各有一枚比它小且等着去它那里的二次盘。故原来三柱上的 $I$ 均已动过。若 $L$ 时某枚 $I$ 在 $z,B$，它到达该处还要在相应 $J$ 柱底落下后再动一次。若例外 $e$ 在 $L$ 时位于 $x$，它也至少已动两次，否则它与原柱那枚后段一次盘直接去 $x$ 时互相阻碍。故 $L$ 时各 $I$ 盘至多还动一次。
+
+若 $W=8$，五枚 $J$ 盘后段有两枚分别从 $z,B$ 直达 $y$。设较晚到达时刻为 $T<R$。在 $L$ 时压在它们上方的所有 $I$ 盘都要在 $T$ 前离开，且只能永久去 $x$，否则阻挡 $T$ 或 $R$。当时已在 $x$ 的 $I$ 盘也不能在 $T$ 前永久去别处，遂在 $T$ 齐聚。若 $W=9$，则 $U=8,Q=17$。$L$ 时在 $z,B$ 的 $I$ 盘至少已在后段动过两次，没有余步让路，故 $L$ 时已齐聚。两种情形均矛盾。
+
+### A11. 最短路径的两枚一次盘分支及五柱 21 盘
+
+这是我的推断，不是文献里的原话。详见[两枚一次盘证明](research/delta/a1-two.md)。**结论。** $V_5(20)=63$，故 $d_5(21)=127$。这是纸笔论证，未在 Lean 中形式化，也未确认文献优先权。
+
+**证明。** 从所有疏散中取一条最短路，假设长度至多 62。D1 与 A6 给出 $\delta+E\le3$，从而一次盘至少两枚，至多三枚。A10 排除了三枚。最大盘若首次去允许柱，后续移动均可删去，因为不影响小盘。若首次去 $B$，则删去这一步，并把其后的 $A,B$ 对调，因当时两柱都无小盘且终点仍须空出两柱，得到更短路径。因此两枚一次盘为 $X<Y=20$，落在 $x,y$，余下允许柱记 $z$。预算只允许 $(a_2,a_3)=(6,1),(6,0),(5,2)$，第三种每盘至多四次。
+
+在非源柱之间，把一柱上唯一的盘移至空柱可由交换整个前缀的两柱省去。因此两次盘的第二次移动必落在较大盘上。定义一根柱的固定时刻为末态底盘的最终落位时刻，末态空柱取无穷。每枚两次盘从晚固定的临时柱去早固定的终柱，它首次落在空柱，去终柱时该处底盘已固定。共用一根临时柱的两次盘按终柱固定时刻先后抵达，因为前一个终柱的两次盘小于其底盘，必须在该柱固定之前出发，而后一个终柱的两次盘要到较晚固定后才能离开。另有一条限制，盘 $d$ 首动后直到 $d+1$ 首动前不会再移动。回源可删往返，换非源柱可交换前缀消步。于是若 $z$ 非空，其底盘 $D$ 至少移动三次，$D,D+1$ 须在 $D$ 最终固定前先后首动到两根不同非源柱。
+
+若六对全用，$z$ 在 $y$ 后固定会要求 $B\to z$ 的两次盘在 $Y$ 首动后才出发，不可能。若 $z$ 最先固定，去 $z$ 的三枚两次盘在 $D$ 首动前至固定后一直占住 $x,y,B$。若 $z$ 第二个固定，则 $y,B$ 两根临时柱要先释放去 $x$ 的盘，故 $D>X$，同一时段 $x$ 有 $X$，$y,B$ 有等着去 $z$ 的两次盘。都不够两根非源柱。故只剩五对。
+
+先给一条可复用的估计。若 $x$ 最先固定，有三枚两次盘去 $x$ 且均在下一柱固定前释放，在 $X$ 首动时它们各为一柱的底盘。其余 $k=X-4$ 枚小盘已至少动两次，之后至少还动两次，因为离开原柱必须早于其底盘释放，若直接永久去 $x$ 就挡住它，而别的终柱尚未固定。每盘至多四次，故前后各两次。由 A6，$3+2k\ge4(k+3)-21$，即 $k\le6$。大于 $X$ 的盘不用 $x$，由 Bousch 定理和 A2，$V_4(g)\ge32+8(g-10)$ 对 $g\ge10$ 成立。故 $M\ge7+4k+V_4(16-k)\ge87-4k\ge63$。
+
+- 若 $z$ 首先固定，只能有两枚两次盘去 $z$，否则 $D,D+1$ 缺落点。其余三对为 $y\to x,B\to x,B\to y$。去 $z$ 的盘中至少一枚与去 $x$ 的盘共用临时柱，故 $D<X$。余下三枚两次盘均大于 $D$，否则其一也会在 $D,D+1$ 首动时占柱。投影到 $g=20-D$ 枚较大盘。取一枚去 $z$ 的两次盘的临时柱 $u$，在 $D$ 固定前该投影从未用 $u$，固定后不用 $z$，固定瞬间两柱同时空。将前段 $u,z$ 对调，得到一条四柱疏散，终点未变。因有两枚一次盘和三枚两次盘，$V_4(g)\le4g-12$，故 $g\le9$。在 $D$ 首动时，除等着去 $z$ 的两枚盘外尚有 $k=17-g\ge8$ 枚小盘。压着两枚等待盘的小盘必须先离开，又不能永久去 $z$ 堵路，另两根柱尚未固定，因为等待盘须在 $X$ 首动前给 $X$ 或去 $x$ 的两次盘让位。剩下一柱的小盘须在 $D+1$ 首动前离开，此时连 $D$ 都未固定。故这 $k$ 盘均至少还动两次，前段各至多两次。由 A6，$2+2k\ge4(k+2)-21$，即 $k\le7$，矛盾。
+- 若依次固定 $x,z,y$，去 $z$ 的两对不能全有。否则至少一对的源柱也要发送去 $x$ 的盘，故 $D>X$，与六对情形一样缺落点。故恰缺这两对之一，$x$ 三对俱全。唯一去 $z$ 的盘在 $X$ 后首动，所以 $D>X$。它与 $D,D+1$ 的首动用尽其余三柱，都早于 $z$ 固定，迫使去 $x$ 的三枚盘都先释放，适用上段估计。
+- 若先固定 $x,y$，$z$ 更晚固定或终态为空，$B\to y,B\to z$ 不能同时存在，否则后一盘的首动晚于最大盘首动。因此恰缺这两对之一，去 $x$ 的三枚盘必须分别为 $Y$、$z\to y$ 的盘和 $B$ 上余下的两次盘让位，都在 $Y$ 首动前释放，再用上段估计。
+
+因此 $V_5(20)\ge63$。把最小十盘用五柱 31 步移到一旁，余下十盘用四柱 32 步疏散即可达到，A2 给出整塔结果。
+
+### A12. 从单个盘数向上平移
+
+**项目推导。** 若 $n\ge k\ge\binom p2-1$，则 $V_p(n)\ge V_p(k)+4(n-k)$。由 A6 至多 $\binom p2-1$ 枚盘移动不足四次。取包含它们的任意 $k$ 枚盘，投影后至少要 $V_p(k)$ 步，被删掉的每盘至少四步。特别地，A11 给出对所有 $n\ge20$ 的 $V_5(n)\ge4n-17$，即 $N\ge21$ 时 $d_5(N)\ge8N-41$。
+
+### A13. 一次盘占满允许柱时的一般分组法
+
+这是我的推断，不是文献里的原话。见[详细推导](research/general/满额一次盘.md)。记 $R_q=\binom q2$，$N_p=\binom{p+1}3$。对恰有 $p-2$ 枚一次盘的任意疏散路径，令 $G=M-(4n-p^2+4)$。则 $G\ge2(n-N_p+1)$，且 $n=N_p$ 时 $G\ge4$。
+
+**证明。** 一次盘按大小记 $h_p<\cdots<h_3=n$，分别在时刻 $H_q$ 落在 $x_q$。取 $h_{p+1}=0$。夹在 $h_{q+1},h_q$ 间的组有 $k_q$ 枚盘，只能使用 $A,B,x_q,\ldots,x_3$。在 $H_q$ 时它们都在 $S_q=\{B,x_{q-1},\ldots,x_3\}$ 上，此前和此后各至少动一次，因各柱都将腾空。分别记前后段总步数为 $P_q,Q_q$，只动一步的枚数为 $u_q,v_q$，超过两步的总量为 $E_q,F_q$。减去共同基准 $2k_q-q+2$，前后段余量为 $\alpha_q=q-2-u_q+E_q\ge0,\ \beta_q=q-2-v_q+F_q$。
+
+所有后段只动一次者的起终点无序对跨组也互异。按 $x_p,\ldots,x_3,B$ 排序，只能从晚柱移向早柱，因为起柱尚待腾出，终柱一次盘须先落下。同组重对时小盘先到，挡住大盘。跨组重对时，较晚一组只能去不早于本组一次盘落定的柱，故较早一组的小盘在较晚一组的切分时刻仍占着共同起柱，较晚一组的大盘无法上去。因此 $\sum v_q\le\binom{p-1}2$，$\sum\beta_q\ge0$。加上一次盘本身，$G=\sum(\alpha_q+\beta_q)$。由 A6，$\alpha_q\ge 2\varepsilon_q$，其中 $\varepsilon_q=k_q-R_q+1$。由 $\sum_{q=3}^p R_q=N_p-1$，$\sum\varepsilon_q=n-N_p+1$，第一式得证。
+
+取 $n=N_p,G\le3$。因 $2\sum(\varepsilon_q)_+\le3$，恰一组 $r$ 有 $\varepsilon_r=1$，其余为零。若 $H_q$ 时 $S_q$ 有一柱未被本组占用，则前段 $u_q\le q-3$，两次盘至多 $\binom{q-1}2-1$（两个终空的非源柱不能配对），故 $E_q\ge2+\varepsilon_q$，$\alpha_q\ge3+\varepsilon_q$。异常组允许至多 3，普通组至多 1，均不可能。因此各组占满。每组的原柱在下一个切分前都须为更大的盘腾空，后段一步者只去本组的 $x_q$，三柱末组也只有这一个终点。所以 $v_q\le q-2$，每个 $\beta_q\ge0$，除 $\alpha_r\ge2$ 外总共至多再有一步余量。
+
+异常组 $I$ 的 $Q_r\le2R_r-r+3<4R_r-r^2+4$，所以 $H_r$ 后不能齐聚 $x_r$，否则倒放违反 A6。$r=3$ 时终态已齐聚。若 $r\ge4$，看下一组 $J$ 的时刻 $L=H_{r-1}$。此时 $I$ 已各动过一次，要么在 $x_r$，要么压在 $S_{r-1}$ 的 $J$ 盘上。若 $\alpha_{r-1}=0$，则 $J$ 前段恰有 $r-3$ 个一步柱底，其余均动两次并用尽所有无序对。最早的柱底落定前每根其他非源柱都在等着往它那里发送一枚更小的两次盘，方向由柱底次序确定。故在该柱底落下前所有 $I$ 已至少动一次，$L$ 时压在 $J$ 上者至少已动两次。
+
+在 $L$ 时每枚 $I$ 至多还动一次。事实上仅当 $F_r=1$ 才须另查一枚后段动三次的盘，此时 $v_r=r-2,\alpha_{r-1}=\beta_{r-1}=0$。它若在 $S_{r-1}$ 已动两次，若在 $x_r$ 也不能只动一步到达，否则与同原柱的后段一步盘两者都直接抵达并留在 $x_r$，原柱先走小者，目标柱先收大者，矛盾。若 $\beta_{r-1}=1$，则 $\alpha_{r-1}=0,\beta_r=0$，$I$ 在 $S_{r-1}$ 者已不能让路，故 $L$ 时全在 $x_r$。若 $\beta_{r-1}=0$，则每根 $S_{r-1}$ 的柱上都有一枚 $J$ 盘一步去 $x_{r-1}$。到最后一次这样的移动时，$I$ 中压着它们的均须早已移开，且此前唯一可供永久停留的柱是 $x_r$，因为其余允许柱仍有更大的盘待落。两种情况都迫使齐聚，矛盾。
+
+### A14. 所有柱数跨过 H1 的第一个盘数
+
+这是我的推断，不是文献里的原话。**定理。** 令 $p\ge3$，$N_p=\binom{p+1}3$。当 $n\ge N_p$ 时
+$$
+V_p(n)\ge4n-p^2+8.
+$$
+在 $n=N_p$ 精确取等，因此
+$$
+d_p(N_p+1)=\Phi_p(N_p+1)=8N_p-2p^2+17.
+$$
+以下用 A13 及[恰缺一枚一次盘的详细证明](research/delta/a1-p-3.md)。无需调用四柱最优性定理。
+
+**证明。** 按柱数归纳。三柱 $V_3(4)=15$，由 A12 足以推出尾界。设已知少一柱时的尾界，对 $p\ge4,n\ge N_p$ 取全局最短路径并反设 $M\le4n-p^2+7$。记 $C=\binom{p-1}2$。由 A6，
+$$
+2(p-2-a_1)+(C-a_2)+(R_p-1-a_1-a_2-a_3)+\sum_d(m_d-4)_+\le3.
+$$
+每项非负，A13 排除 $a_1=p-2$，因此 $a_1=p-3,\ a_2\ge C-1$。由 A11 的删步论证（不使用柱数），最大盘只动一次，非源柱上的独盘不能移至空的非源柱，$D,D+1$ 的首次落点不同且在后者首动前前者不会再动。记一次盘 $X_1<\cdots<X_{p-3}=n$ 依次落在 $x_1,\ldots,x_{p-3}$，记 $x=x_1,X=X_1$，另一个允许柱为 $z$。若 $z$ 非空，底盘 $D$ 至少动三次。按末态底盘固定时刻给柱排序，空的 $z$ 排在所有允许柱最后，$B$ 垫底。两次盘方向和同柱发送顺序如 A11。
+
+若 $z$ 晚于最大盘固定，则 $B$ 去最大盘落柱及去 $z$ 两对不能同有，否则后一盘首动晚于最大盘；$z$ 为空时也缺后一对。若 $z$ 早于最大盘固定，晚于它的柱至少两根。若这些柱都有去 $z$ 的两次盘，每个更早固定的一次盘至少与它们共用一个发送柱，故在 $D$ 首动前已就位。于是 $D,D+1$ 首动时仅剩 $z$，矛盾。故这种次序必缺去 $z$ 的一对。两类均有 $a_2=C-1$，余量耗尽，每盘最多四次。
+
+若 $z$ 最先固定，去 $z$ 的 $p-3$ 枚两次盘在 $X$ 首动前都要为 $X$ 或同柱去 $x$ 的盘让位，故 $D<X$。另外的两次盘都大于 $D$，否则在 $D,D+1$ 首动前还会多占一柱。取一根发送至 $z$ 的临时柱 $u$，大于 $D$ 的 $g=n-D$ 枚盘在 $D$ 固定前不用 $u$，之后不用 $z$，在该时刻两柱都空。交换投影前缀的 $u,z$ 得少一柱的疏散，保留终点。这些大盘包含 $p-3$ 枚一次盘及 $\binom{p-2}2$ 枚两次盘，故 $V_{p-1}(g)\le4g-(p-1)^2+4$。由归纳假设 $g<N_{p-1}$。除去 $p-3$ 枚等着去 $z$ 的盘，小于 $D$ 的盘还有 $k=D-1-(p-3)\ge C+2$ 枚。它们若压着等待盘，要先离开，不能直接永久去 $z$ 堵路，且其余允许柱尚未固定。若在另一个可用柱上，要在 $D+1$ 首动前移开，当时连 $z$ 也未固定。因此每枚在 $D$ 首动后还要至少两步，前段至多两步。由 A6，$4(k+p-3)-p^2+4\le p-3+2k$，得 $k\le C+1$，矛盾。
+
+若 $x$ 最先固定，$p=4$ 时 $X=n$，其余 $n-1$ 枚此后都要移动，因为 $z,B$ 都尚须腾空。A6 给出 $M\ge V_4(n-1)+n\ge5n-16\ge4n-8$。对 $p\ge5$，去 $x$ 的 $p-2$ 对齐全。若下一根固定柱是 $z$，则它有 $p-4$ 枚两次盘等候，和 $D,D+1$ 的首动落点合起来用尽 $x$ 以外的非源柱，且 $X<D$，所以去 $x$ 的两次盘均先于 $z$ 固定而释放。若下一根为 $x_2$，它要为 $X_2$ 腾空，其他柱均须发送两次盘至 $x_2$，唯一例外是 $p=5$、$X_2=n$ 且缺 $B\to x_2$，此时仍有 $B\to z$ 要在最大盘首动前出发。故去 $x$ 的两次盘全在下一柱固定之前释放。小于 $X$ 的其余 $k=X-1-(p-2)$ 枚盘在 $X$ 首动时压着这些底盘，前后各需至少两步，故恰各两步。由 A6，$4(k+p-2)-p^2+4\le p-2+2k$，得 $k\le C$，$X\le R_p$。于是 $g=n-X\ge N_{p-1}$，对较大盘用少一柱归纳界，
+$$
+M\ge1+2(p-2)+4k+4g-(p-1)^2+8=4n-p^2+8.
+$$
+至此下界得证。
+
+在 $n=N_p$，将最小的 $R_p$ 枚盘用 $4R_p-2p+1$ 步移到一根允许柱（A1、A3），其余 $N_{p-1}$ 枚在少一柱下按归纳构造疏散，费用之和为 $4N_p-p^2+8$。整塔使用相同分割，即两次该小塔转移夹一次低一柱整塔转移，A2 保证其最优。
+
+### A15. 用最终柱底的到位时刻切分，得到无条件斜率六
+
+这是我的推断，不是文献里的原话。**定理。** 对 $p\ge3$ 及所有 $n$，不限制一次盘数或单盘步数，
+$$
+V_p(n)\ge4n-p^2+4+2(n-N_p+1)=6n-p^2-2N_p+6.
+$$
+
+**证明。** 非空的每根允许柱，在其末态底盘最后一次移到该柱时称为固定。按固定时刻依次记作 $x_p,x_{p-1},\ldots$，时刻为 $T_p,T_{p-1},\ldots$，对末态空的允许柱在路径末尾补虚时刻，排满到 $x_3$。取 $T_{p+1}$ 为起点。盘首次离源有严格大小次序。将首次移动发生在 $(T_{q+1},T_q]$ 的盘归入第 $q$ 组，记数目为 $k_q$。这些盘首次移动时不能用已经固定的柱，之后也不能用，因为先固定的底盘都更小。所有盘首次移动均不迟于最大盘最终落底，故 $\sum k_q=n$。
+
+对这组自身计步。$k_q>0$ 时，至最后一枚首次离源的那个动作（含）至少要 $1+V_q(k_q-1)\ge4k_q-q^2+1$ 步，因为其余盘已清空源柱和该动作落柱。$k_q=0$ 时零步也满足该界。在 $T_q$ 时已回到源柱 $A$ 的本组盘，每枚都在上述动作之后额外消耗了至少一步，因为那一动作刚结束时本组没有盘在 $A$ 上。记它们为 $r_q$ 枚。
+
+在 $T_q$ 刚结束时，本组至多一枚盘在新固定柱 $x_q$ 上，且若有就是底盘。其余每枚都要再动，因为所有未固定的柱在以后都要腾空，而 $A,B$ 在终点须空。若其后仅动一次，起柱是 $A$ 的至多 $r_q$ 枚，其余有 $v_q$ 枚。因此这一组后段至少 $2(k_q-1)-r_q-v_q$ 步。
+
+将柱按 $x_p,\ldots,x_3,B$ 排序。所有计入 $v_q$ 的盘只能由晚柱移往早柱，因它离开原柱时原柱尚未固定，永久抵达终柱时终柱已固定或恰被它固定。同组同起终点对只能有一盘，小盘先走会挡住大盘。若不同组重对，较早组的盘必须至少等到较晚组的切分动作才可移到终柱，因为较晚组不能用在其开始前已固定的柱。于是它一直占着共同起柱，较晚组的大盘在较早组切分时尚未出发，此后无法上去。即使较早组的盘恰在较晚组切分动作中移走，该步也不能同时将较晚组的盘移到此柱。故 $\sum_qv_q\le\binom{p-1}2$。
+
+前后相加，$r_q$ 抵消，得
+$$
+M\ge\sum_{q=3}^p(6k_q-q^2-1)-\binom{p-1}2=6n-p^2-2N_p+6.
+$$
+最后等式用 $\sum_{q=3}^p\binom q2=N_p-1$。特别地 $V_5(n)\ge6n-59$，$V_6(n)\ge6n-100$。
+
+### A16. 一次盘占满时再提高四步
+
+这是我的推断，不是文献里的原话。见[完整稿](research/general/满额一次盘-第二个新点.md)。若 $a_1=p-2,\ n\ge N_p+1$，则 $M\ge 6n-p^2-2N_p+10$。
+
+**证明。** 沿用 A13，记 $K_q=\binom q2-1$，$\varepsilon_q=k_q-K_q$，$S=\sum\varepsilon_q=n-N_p+1\ge2$，$\lambda_q=\alpha_q-2\varepsilon_q=P_q-(4k_q-q^2+4)\ge0$。若 A15 之上的余量 $\Gamma=\sum(\lambda_q+\beta_q)\le3$，则每个 $\lambda_q\le3$，$\varepsilon_q\ge-1$。前段必曾使用 $S_q$ 的每根柱，否则 $q\ge4$ 时少一柱应用 A6 得 $\lambda_q\ge2q-1$，$q=3$ 时 $k_3\ge1$ 且必须落在 $B$。因此旧盘要在下一切分时刻前让路，后段一步者只能去 $x_q$。记 $d_q=q-2-v_q\ge0$，则 $\beta_q=d_q+F_q\ge0$。若 $H_q$ 时本组未占满 $S_q$，在投影中追加最大盘去 $x_q$，另一空柱仍空，由 A6，$\lambda_q\ge3$，且 $d_q\ge1$，不可能。
+
+对 $q>3$，记 $j=q-1,H=H_q,L=H_j$。本组从 $H$ 至 $L$ 只动一次而在 $L$ 还不在 $x_q$ 的盘，至多有 $\lambda_j$ 枚。事实上，若它由 $w$ 去 $u$，下一组前段的两次盘不能用这对柱。若从 $w$ 去 $u$，须等它离开 $w$ 后才到 $w$，此时 $u$ 已被它挡住。反方向若先到了 $u$，去 $w$ 之前会被它压住。不同旧盘的这种单次跨柱移动也不能同向重对或彼此交换，因小者在同柱先走将挡住大者，互换时先走者又会压住另一盘。A6 分解中缺失的柱对数不超过 $\lambda_j$。
+
+设本组后段至多两步的盘集为 $U$。其中在某个时刻齐聚 $x_q$ 的子集，倒放至 $H$ 是每盘至多两步的疏散，故大小至多 $K_q$。若取等则反向一次盘和两次盘均满额，最小盘必为反向两次盘，因为每根底盘柱都接收了一枚从反向禁柱 $A$ 来的更小两次盘。最小盘此后已无余步，故整个子集不能再动，反向一步盘正向亦只动一次，得 $d_q=0$。在 $L$ 时 $U$ 中不在 $x_q$ 者还要为下一组让路，故此前只走一步。于是 $|U|\le K_q+\lambda_j$，用 $F_q\ge k_q-|U|$ 得
+$$
+\beta_q+\lambda_j\ge\varepsilon_q+d_q .
+$$
+
+若 $d_j=0$，取下一组后段各原柱直达 $x_j$ 的盘中最晚到达的时刻 $T$。由 A13 的让路论证，在 $L$ 至多余一步的本组盘在 $T$ 都在 $x_q$，故 $U$ 也都在。若 $d_q>0$，取等不可能，$|U|\le K_q-1$，于是 $\beta_q\ge\varepsilon_q+2$。若 $d_q=0$，则在 $T$ 不在 $x_q$ 而后段总步数至多三的盘，必恰动三次且在 $L$ 时仅动了一次。它在 $L$ 不能位于 $x_q$，否则与同原柱后段一步者直接抵达同一终点。所以这类盘至多 $\lambda_j$ 枚。对在 $T$ 齐聚者逆投影用 A6，其余逐个计步，即得 $\beta_q+\lambda_j\ge2\varepsilon_q$。$q=3$ 时约定 $\lambda_2=d_2=0$，在终点反投即可得到这三项估计。
+
+若所有 $d_q=0$，求和得 $\Gamma\ge2S$。否则取最小的 $i$ 使 $d_i>0$，对它用 $\beta_i\ge\varepsilon_i+2$，其余用第一项估计，得到 $\Gamma\ge S+2$。二者均至少 4，矛盾。
+
+### A17. 任意柱数再增一盘
+
+这是我的推断，不是文献里的原话。见[非满额证明](research/delta/非满额一次盘的斜率六改进.md)。结合 A16，对所有 $p\ge3,n\ge N_p+1$，
+$$
+V_p(n)\ge6n-p^2-2N_p+10.
+$$
+对 $p\ge4$ 在 $n=N_p+1$ 取等，故 $d_p(N_p+2)=\Phi_p(N_p+2)=8N_p-2p^2+33$。
+
+**证明。** 只须排除全局最短路径中 $a_1<p-2$ 且 A15 以上的余量 $R\le3$ 的情形。沿用 A15 的时间分组，非空组末盘 $h_j$ 的首动时刻为 $S_j\le T_j$。截至 $S_j$ 本组付出 $4k_j-j^2+1+\alpha_j$ 步，至 $T_j$ 又付出 $r_j+\beta_j$ 步，其中 $r_j$ 枚在 $T_j$ 位于 $A$。$b_j$ 表示新固定底盘是否属于本组，取 0 或 1。其余盘在 $T_j$ 后恰动一次者，起柱为 $A$ 的有 $u_j$ 枚，非源柱有 $v_j$ 枚，另记全组后段超过两次的总量为 $F_j$。空组置 $\alpha_j=j^2-1$，其余全零。A15 逐项相加得
+$$
+R=\sum_j[\alpha_j+\beta_j+2(1-b_j)+r_j-u_j+F_j]+\binom{p-1}2-\sum_jv_j .
+$$
+各项非负，包括最后的柱对总差。故无空组。最大盘只走一步且末组非空，$S_3=T_3$。若各组均有 $S_j=T_j$ 则有 $p-2$ 枚一次盘，矛盾。取最小 $q$ 使 $S_q<T_q$，则 $q\ge4$，$s=q-1$ 满足 $S_s=T_s$。若 $b_q=0$ 已付 2，若 $b_q=1$，新底盘落位不是回源步，故 $\beta_q\ge1$。因此所有 $\alpha_j\le2$。
+
+在 $S_j$ 刚结束时，所有可用的非源柱均有本组盘。否则在 $h_j$ 首动前已有两根非源柱对其余本组盘为空，A6 中一次盘和两次盘分别少一，迫使 $\alpha_j\ge3$。故所有 $T_j$ 后只动一次者都要在 $S_{j-1}$ 前让路，只能去 $x_j$，对末组也只有这一终点。记 $d_j=j-2-v_j\ge0$，最后的柱对总差等于 $\sum d_j$。
+
+在 $T_q$ 固定的底盘 $D$ 小于 $h=h_q$，因为由 A11 的删步法，$h$ 至下一大盘首动时仍在其首次落柱 $\ell$，而 $D$ 在这之间移动。故 $h$ 以后不能去 $x_q$。若 $b_q=1,\beta_q=1$，本组在 $S_q,T_q$ 间除 $D$ 固定外只做了回到 $A$ 并留在该处的移动，故 $\ell$ 上没有其他本组盘，$d_q\ge1$。于是 $\beta_q+2(1-b_q)+d_q\ge2$。
+
+在 $S_s=T_s$ 时，$h$ 只能压在下一组盘上。它从 $T_q$ 至此动过 $a\ge1$ 步，此后须再动 $b\ge1$ 步。若 $\alpha_s=0$，A6 分解取等，前段一步底盘齐全且两次盘用尽柱对。由 A13 的最早底盘论证，$h$ 在最早底盘落位前就须先移开，又要在相应底盘到位之后压上去，所以 $a\ge2$。若 $d_s=0$，在 $h$ 下有一枚下一组盘要直达 $x_s$。$h$ 先行时不能永久留在 $x_s$ 挡路，也不能永久到其他允许柱，因为较早的底盘都小于它，而较晚的尚未固定，故 $b\ge2$。于是 $\alpha_s+d_s+F_q\ge\alpha_s+d_s+a+b-2\ge2$。两组费用互不重叠，$R\ge4$，矛盾。
+
+等号构造对 $p\ge4$ 成立。四柱按 A1 的递推，先将七盘以 25 步移开，再将四盘用三柱 15 步疏散，故 $V_4(11)\le40$。当 $p\ge5$，先转移 $R_p$ 枚最小盘，再以少一柱疏散 $N_{p-1}+1$ 枚大盘，得到 $4R_p-2p+1+4N_{p-1}-(p-1)^2+16=4N_p-p^2+16$。按 A2 转回整塔。三柱仅有上述下界，$V_3(5)=31$。
+
+### A18. 第三个相邻盘数
+
+这是我的推断，不是文献里的原话。详见[满额分支](research/general/满额一次盘-第三个新点.md)与[非满额分支](research/delta/非满额一次盘的第三个新点.md)。当 $n\ge N_p+2$，
+$$
+V_p(n)\ge6n-p^2-2N_p+12 .
+$$
+对 $p\ge4$ 和 $n=N_p+2$，这给出 $4N_p-p^2+24$，即 $d_p(N_p+3)=\Phi_p(N_p+3)=8N_p-2p^2+49$。
+
+**一次盘占满的证明。** 按 A16 记号，$S\ge3$，反设 $\Gamma\le5$。对于 $q\ge4$，不用一柱会使 $\lambda_q\ge2q-1>5$，所以每个前段都曾用过所有外柱。若 $k_3>0$，末组也如此，各 $d_q\ge0$。A16 的柱对单射和齐聚容量仍适用，因在下一切分时位于外柱的盘以后必须再动，即使柱下没有下一组盘，该柱也须腾空。令 $A_q=\beta_q+\lambda_{q-1}-\varepsilon_q\ge d_q$。所有 $d_q=0$ 时 A16 给出 $\Gamma\ge2S$。否则取最小 $i$ 使 $d_i>0$，A16 给出 $A_i\ge1+d_i+\lambda_{i-1}$。因 $\lambda_p+\sum A_q=\Gamma-S\le2$，必有 $S=3,A_i=2,d_i=1,\lambda_{i-1}=0$，其他 $A_q=d_q=0$。除 $i,i+1$ 外，A16 的相邻双零估计给出 $\varepsilon_q\le0$。
+
+在 $i$ 组内，按 A16 的记号，$F_i=m=\varepsilon_i+1$，所有后段至多三步。若 $i=3$，终点齐聚，三步容量给出 $\varepsilon_i\le0$。否则在下一组的最后一步直达时刻 $T$，凡未齐聚者，在下一切分 $L$ 时只动一次。因 $\lambda_{i-1}=0$，它在 $L$ 时只能位于 $x_i$，且其原柱不能另有一步者直达 $x_i$。仅一根柱缺这样的直达盘，故至多一枚未齐聚，得 $\varepsilon_i\le1$。若 $q=i+1\le p$，则 $A_q=0$，在 $L=H_i$ 时恰有 $K_q$ 枚后段至多两步者在 $x_q$，另一批 $\lambda_i$ 枚后段至多两步者在外面，余下各恰动三次。这是 $A_q\ge d_q$ 取等时 $F_q=m=\varepsilon_q-\lambda_i$ 的直接计数。齐聚的 $K_q$ 枚由 A16 永久不动，故其余盘永不能再去 $x_q$，否则违反三步容量。单次跨柱者的名额已用尽，故在外三步者也已动至少两次。这些盘都只余一步，须在下一次固定前离开原柱，只能去 $x_i$。凡原柱有第 $i$ 组直达盘就不能这样做，否则挡路。仅剩唯一缺直达盘的原柱，且仅能送一盘，所以 $\varepsilon_{i+1}\le1$。合计与 $S=3$ 矛盾。
+
+若 $k_3=0$，则 $\lambda_3=5,\beta_3=1$，$d_4\ge-1$（只有三对可能），其余各 $d_q\ge0$。于是 $\Gamma\le5$ 迫使 $\lambda_4=0$ 且所有 $q\ge5$ 的 $\lambda_q,\beta_q$ 为零。A16 的柱对单射对 $q\ge5$ 仍给出 $\varepsilon_q\le0$。故 $\varepsilon_4\ge5,k_4\ge10$。A14 使 $P_4\ge4k_4-8$，与 $\lambda_4=0$ 矛盾。
+
+**一次盘未满的证明。** 按 A17 取全局最短路径，反设 $R\le5$，沿用最后异常组 $q$、正常组 $s=q-1$、$D<h=h_q$ 及 $\ell$。无空组。记 $B_q=\beta_q+2(1-b_q)\ge1$。$j\ge4$ 时至 $S_j$ 所有可用非源柱均曾用过，因少一柱会使 $\alpha_j\ge2j-1$。若 $k_3=1$，则 $\alpha_3=1-(4-9+1)=5$，再加 $B_q\ge1$ 已超过预算。于是 $k_3\ge2$，每组后段一步者均直达本组固定柱，$d_j\ge0$，$B_q+d_q\ge2$。
+
+取 $t=\min(2,\#\{d\in G_q:d>D\})$ 枚这样的盘，均不能去 $x_q$。若下一组切分未占满可用外柱，则 $\alpha_s\ge3,d_s\ge1$。否则每枚所选盘在 $T_q$ 至 $S_s$ 和 $S_s$ 后均至少动一次。前段只动一次者至多 $\alpha_s$ 枚，因从 $A$ 直接去外柱会在下一组首动前阻塞该柱，从其余柱出发则适用 A16 缺失柱对单射。后段只动一次者也只能永久去 $x_s$，只能来自缺少下一组直达盘的柱，每柱至多一枚。故 $\alpha_s+d_s+F_q\ge2t$。若 $t=2$，已得 $R\ge6$。
+
+余下 $D=h-1$（$k_q=1$ 会有 $\alpha_q=q^2-4$）。记 $D$ 的首次落柱为 $u$。在 $S_q$ 刚结束时它仍在 $u$，更大的盘直到 $T_q$ 只有 $h$ 移动到 $\ell\ne u$。若 $x_q=u$ 可删去 $D$ 的所有后续步，若它从 $u$ 一步去 $x_q$ 可交换前缀删去此步。因此 $D$ 至少贡献两步给 $\beta_q$。$T_q$ 时 $u$ 不能为空，否则令 $D$ 在 $u$ 留到 $T_q$ 再直达 $x_q$ 就缩短一步。$u$ 上留到 $T_q$ 的盘必须在 $D$ 离开后进入，若属本组则另付 $\beta_q$ 一步，若属较早的 $G_i$，它已在 $S_{i-1}\le S_q$ 前让过路、之后进入 $u$、此后还须再动，故另付 $F_i$ 一步。若 $d_q=0$，$\ell$ 上还有一枚本组盘须在 $S_q$ 后到达，另付 $\beta_q$ 一步。故 $\beta_q+d_q+\sum_{i>q}F_i\ge4$。加上 $2t=2$ 得 $R\ge6$。
+
+**构造。** 四柱先转移八盘 33 步，再用三柱疏散四盘 15 步，得到 $V_4(12)\le48$。对 $p\ge5$，用 A17 的分割，先转移 $R_p$ 盘，再在少一柱下疏散 $N_{p-1}+2$ 盘，费用 $4R_p-2p+1+4N_{p-1}-(p-1)^2+24=4N_p-p^2+24$。用 A2 即得整塔的结论。
+
+### A19. 五柱斜率八的覆盖情形，含有限计算
+
+这是我的推断，不是文献里的原话。[详细证明](research/covers/五柱斜率八-覆盖情形.md)内含[程序](research/covers/phase_bound.py)及[计算记录](research/covers/phase_bound.txt)。要证 $V_5(n)\ge8n-97$，若有反例，取盘数最少的反例中的最短路径。由删盘每盘至多七步，最大盘仅一步。按 A15 的第一次固定 $u\to x$ 记时刻 $H$，底盘 $D$，已启动的 $k+1$ 盘除 $D$ 外称旧盘，未启动 $r=n-k-1$ 枚称新盘。$A,B$ 是起柱及另一禁柱。至 $H$ 的费用 $P\ge1+V_5(k)+a$，其中 $a$ 为 $H$ 时在 $A$ 的旧盘数。$H$ 后旧盘步数为 $Q$。新盘只用 $A,B,y,z$，费用 $L\ge V_4(r)\ge8r-48$，记 $\delta=L-8r+48$。只需 $Q+a\ge4k-21-\delta$。若 $g$ 枚旧盘后来齐聚 $x$，则它们都小于 $D$，在 $H$ 必避开 $u,x$。反向投影给出截至齐聚它们已付至少 $4g-21$ 步。
+
+在新盘动作中令 $T$ 为 $y,z$ 末次使用的较早者，换名使它是 $y$，未使用取 $H$。扫描至 $T$，每当累计用齐四柱便完成一个覆盖段，下段共用该末动作。记覆盖段个数为 $b$。每个覆盖段开头在 $x$ 外的旧盘都要在段内至少动一次。在不迟于 $T$ 的新盘动作时刻还在外面的旧盘，此后还要再动。
+
+**有限引理。** $b\le1$ 时 $\delta\ge14$，$b\le2$ 时 $\delta\ge4$，若后者且 $T$ 后只用至多两柱则 $\delta\ge8$。证明如下。每次完成覆盖的动作之前切开，得到至多 $b+1$ 块各用至多三柱的前段，另有只用 $A,B,z$ 的尾段。任一三柱块内不可能有六枚盘移动。投影到六枚，最大盘移动时其余五盘齐在第三柱，从这时走向最近的第二大盘动作必须先把最小四盘整塔转移，迫使最小盘动八次。首块从整塔出发、尾块去掉 $y$ 上的盘后倒放也从整塔出发，各至多动四枚。故 $r\le18$。
+
+把状态补大盘至 18 枚，从全在 $A$ 的向量开始。每块遍历被排除的一柱。首块对可用最小四盘做三柱图广度优先搜索，中间块允许可用最小五盘。若中间块中移动的最大可用编号 $j>5$，盘 $j$ 移动时所有较小盘都在另一柱 $w$，其中第 5 至 $j-1$ 盘全程不动，否则从该时刻正放或倒放须先转移四盘塔。故 $w$ 就是第 5 盘所在柱，$j$ 是其后第一枚不在 $w$ 的盘。它若改变位置，前四盘付出到 $w$ 上整塔及从该塔到指定终点的距离，另加它的一步。位置不变时仅计较小盘的最短路即可。每个终态保留最小代价，舍去盘的已用次数只会放宽约束。最后逐一尝试 $0\le r\le18$，补盘需在 $A$，删去 $y$ 上的盘后除最小四盘外都必须已在 $z$，余者计到 $z$ 的三柱距离。尾段只用两柱时该距离至多一步。以上转移包含每条合法路径的逐块下界。前段用 1、2、3 块的表项分别为 196、9652、257548，算得 $8r-L$ 上界分别为 34、34、44，三块且尾段只用至多两柱时为 40。故引理成立。
+
+**反投影。** 只保留后段至多动三次的旧盘，其余每盘四步足够。若 $b\ge2$，在第二段结束 $C$ 时留在外面的保留盘已经各动至少两次，曾在 $x$ 者一进一出，否则两段各一步。因此它们随后只能再动一步。若 $b\ge3$，第三段末 $F$ 前它们都必须永久去 $x$，同原柱至多一枚，共至多两枚。若在 $F$ 全齐聚则已得结论。否则一枚 $C$ 时在 $x$ 的盘在 $F$ 时已离开且还须再动，故在 $C$ 反投 $x$ 内者并另计此后两步，正好补偿外面最多两枚各缺一步的盘。若 $b=2$，$C$ 时外面至多两根柱，各可送到 $x,y,z$ 三种终点，故总缺至多六步。若 $T$ 后用过 $A,B,z$ 三柱，外面的盘在最后一次新盘动作前均须离开，而最后一次必落在 $z$，因此只能去 $x,y$，总缺至多四步。均由有限引理补偿。
+
+若 $b=1$，在第一段末反投。外面的盘前后都至少各动一次，缺口不超过此前只动一次与此后只动一次的两个指标之和。后者至多六枚，前者起终点无序对互异（同向重对或互换均会被较小盘挡住），且不在两根被该动作占用的柱之间，故至多五枚。由 $\delta\ge14$ 得证。至此只余 $b=0$。
+
+### A20. 五柱的零覆盖情形与整个下一段
+
+这是我的推断，不是文献里的原话。[零覆盖的逐步证明](research/weighted/零覆盖.md)接续 A19。合在一起得到计算机辅助论证
+$$
+V_5(n)\ge8n-97\quad(n\ge0),\qquad
+d_5(N)=16N-209\quad(20\le N\le35).
+$$
+这里使用了 A19 的有限枚举，尚未在 Lean 中形式化，也未核实优先权。
+
+**证明。** 沿用 A19。设 $b=0$。$H$ 至 $T$ 的新盘动作不用 $B,z$ 中某柱 $w$，另一柱记 $v$。在终点 $y,z$ 上分别有 $s,e$ 枚新盘。第一批投影仅用 $A,v,y$ 三柱。第二批在 $T$ 时既不在 $y$ 也不在 $w$，对其前段换名 $y\leftrightarrow w$ 就得到只用 $A,B,z$ 的另一三柱转移。因此 $s,e\le3$，$L\ge2^s+2^e-2$。若 $r\le4$，则 $\delta\ge24$，仅 $(2,2)$ 可降至 22。$Q+a\ge2k-6$，因为 $H$ 后每盘都要动，除从 $A$ 出发者已补一步，其他只动一次者按固定时刻从晚柱去早柱，只有六对。$(2,2)$ 时 $y,v$ 在 $T$ 前或当步都被用过，从这里直达者只能去 $x$，另有 $w$ 上至多三枚，故 $Q+a\ge2k-5$。对于 $k\le19$ 代入即够，$k>19$ 用最小反例性 $V_5(k)\ge8k-97$，只需 $Q+a\ge55-\delta$ 也成立。
+
+以下 $r=5,6$ 时 $\delta$ 分别至少 18、14。记旧盘的后段步数加上在 $H$ 时位于 $A$ 的指标为 $m$，取 $S=\{m\le3\}$，对其子集定义 $D(U)=\sum_{d\in U}(4-m_d)$。目标是 $D(S)\le39,35$。至 $T$ 只有三柱可用，因每盘至多七步，至多四枚新盘首动。故最大盘在 $T$ 之后某时刻 $R$ 一步从 $A$ 去 $z$，此时第二批其余 $e-1$ 盘均在 $B$。第一批三柱投影中，将连续使用同一无序柱对的动作合为一段。每段是同一盘往返，故至少有 $2^s-1$ 段。依次取各段首步 $C_i$，在 $A,v,y$ 中未被该步占用的柱 $p_i$ 与相邻者不同。在 $C_i$ 时，$S$ 分为 $x,w,p_i$ 上的 $X_i,W_i,F_i$。
+
+对 $2\le i\le2^s-2$，$F_i$ 在 $C_i$ 前后都要动，因为相邻动作排除该柱。后面只动一次者须永久去 $x$，至多一枚。此前只动一次者只能来自 $w,p_{i-1}$，$i\ge3$ 时 $p_{i-1}$ 在 $C_{i-2}$ 也不可用，只能来自 $w$。故 $D(F_2)\le3$，$i\ge3$ 时 $D(F_i)\le2$。
+
+$W_i$ 到 $R$ 时均已动过，因 $z$ 要接纳最大盘，$B$ 要接纳新盘。由 A6，$|W_i|\le9$（$w=z$ 取至 $R$，$w=B$ 取至终点）。从 $C_i$ 以后计，至多一步者数量 $N_1\le2$，因只能去 $x,y$。至多两步者 $N_2$ 在 $R$ 时若在 $x,y$，按 A6 至多两枚一步及五枚两步（剩下两根非源柱不能互配）。在 $B$ 上至多另有一枚，须从 $z$ 直达并等到 $R$。若 $r=6$，第二批的中间盘在 $T$ 后才首次离源，若去 $z$，以后须去 $B$，若去 $B$，其下方要腾空，较小的同批盘已在 $z$。所以必有一次新盘先使用 $z$，后使用 $B$，不能有上述直达盘。故 $N_2\le8,7$，$D(W_i)\le |W_i|+N_1+N_2\le19,18$。
+
+若 $S$ 中有一枚 $f$ 从 $H$ 到 $C_i$ 静止在 $w$ 而在 $R$ 前到达过 $x$，记 $X_i$ 中小于 $f$ 的盘有 $l$ 枚，大于 $f$ 的盘以后共动 $g$ 步。较小者在 $f$ 到达之前都要离开，若只动一次只能去 $y$，故共须至少 $2l-1$ 步。在 $C_i$ 反投，得到 $D(X_i)\le22-2l-g$。较大者此前不能用 $w$，且 $D$ 的来柱不等于 $w$，因为 $f$ 小于底盘 $D$。所以只反投较大者可用四柱界，其缺口至多 $12-g$，较小者此前各已动过一次，缺口至多 $l+1$。合并得 $D(X_i)\le\min(22-2l,13+l)-g\le16-g$。
+
+若无这样的 $f$，把 $W_i$ 中一直静止者单列，至 $R$ 它们都不能用 $x$。在 $w=z$ 时取到 $R$，在 $w=B$ 时取到新盘首次进入 $B$，四柱三步容量给出至多五枚。其后段至多两步者在 $R$ 时去 $y$ 的至多三枚（一步直达或两种借柱），去 $B$ 的至多一枚，$r=6$ 时没有。静止者的缺口至多 $9,8$ 加上其中的后段一步者数。其余 $W_i$ 在 $C_i$ 前后均付出至少一步，此前只付一步者只能来自 $y,v$ 各一枚。两部分此后一步者共至多两枚，故 $D(W_i)\le13,12$。此时 $D(X_i)\le21$ 即够。
+
+$r=5$ 取 $i=2$，有 $f$ 时 $D(S)\le16+19+3=38$，无 $f$ 时至多 $21+13+3=37$。$r=6$ 取 $i=5$，无 $f$ 时至多 $21+12+2=35$。若有 $f$ 且 $D(S)\ge36$，用同一个 $f$ 观察 $i=3,4$。$36\le16-g+18+2$ 迫使两时刻 $g=0$ 且 $D(F_4)=2$。因此有一枚 $F_4$ 盘此后一步直达 $x$，必大于 $f$，否则阻碍 $f$。它在 $C_3$ 时不在 $x$（否则 $g>0$），也不能在 $w$（被 $f$ 压住）。若在 $p_3$，到 $C_3$ 前仅能动一次，须来自 $w$，故小于 $f$，仍矛盾。零覆盖已排除。
+
+最后 $19\le n\le34$ 可取 $n=k'+r'$，$10\le k'\le20,\ 9\le r'\le14$。五柱先转移 $k'$ 盘，四柱再疏散 $r'$ 盘，费用为 $(8k'-49)+(8r'-48)=8n-97$，配合 A2 得整塔公式。
+
+### A21. 一般柱数的条件性斜率八估计
+
+这是我的推断，不是文献里的原话。见[一般分组的逐步证明](research/general/所有组用柱齐全的斜率八.md)及[占满一次盘时的特例](research/delta/满额一次盘且各组用柱齐全的斜率八.md)。沿用 A15 的组 $G_q$ 与固定时间 $T_q$，及 A17 的组末盘首动 $S_q$。**假设每组非空，且每组从开始至 $S_q$（含）使用过该组所有可用非源柱**，不要求同时占有。则
+$$
+M\ge8n-p^2-4N_p+8 .
+$$
+
+**证明。** 记 $P_q,L_q,Q_q$ 为本组截至 $S_q$、从此至 $T_q$、固定之后的费用。写 $k_q=|G_q|$，$\lambda_q=P_q-4k_q+q^2-1\ge0$，$r_q$ 为 $T_q$ 后一刻在 $A$ 的本组盘数，则 $L_q\ge r_q$。底盘 $D_q$ 的固定动作 $u_q\to x_q$，若来自更早的组记 $e_q=1$，否则为零。取 $I_q=G_q\setminus\{D_q\}$，大小为 $k_q-1+e_q$。各盘后段步数 $c\ge1$，全都要在 $S_{q-1}$ 之前先动过，因为下一组比它们大且会用过所有柱。后段一步者必去 $x_q$，记有 $v_q$ 枚，包括从 $A$ 去的。若 $e_q=0$ 则这些盘都小于 $D_q$，在 $T_q$ 避开 $x_q,u_q$，每原柱至多一枚。若 $e_q=1$ 则本组根本不能去 $x_q$。故 $d_q=q-2-v_q\ge0$。
+
+对 $q>3$ 记 $j=q-1,H=T_q,L=T_j$，设 $T$ 为下一组后段一步者最晚到达 $x_j$ 的时刻，无此盘时取 $T=L$。对所有 $c\le3$ 且 $T$ 时在 $x_q$ 的本组盘组成的集合 $U$ 倒放，逆向一步者包括 $v_q$ 枚，以及另有 $z_q$ 枚日后还会离开的盘。路径到 $H$ 清空 $x_q,u_q$，A6 中一次盘缺额给 $2(d_q-z_q)$，另计 $z_q$ 枚盘以后的步数，得 $\sum_U c\ge4|U|-q^2+4+2d_q-z_q$。若 $e_q=1$ 右端非正，仍成立。
+
+对 $I_q\setminus U$ 中 $c\le3$ 的盘，按 $L$ 时的位置计算缺口 $4-c$。其一，在 $x_q$ 者要在 $T$ 前离开且不能永久去别处，故只能到 $L$ 动一步，此后两步。其数记 $D_q^*$。其二，在 $x_j$ 者只能是新底盘，且在 $S_j$ 前已先动过，至多损失 $2e_j$。其三，在其他柱者，前后均至少动一次，缺口至多为两段各自恰动一步的指标之和。前段一步者由 A16 的缺对单射至多 $r_q+\lambda_j$ 枚，从 $A$ 出发者计在 $r_q$ 内，其余不能去 $A$ 留到 $L$，否则阻碍 $S_j$。后段一步者只能在 $T$ 之后永久去 $x_q$ 或 $x_j$。它们在 $L$ 时的原柱缺少下一组直达盘，且 $e_j=0$ 时还要避开 $u_j$，故至多 $d_j+e_j$ 根。每原柱每个落点至多一枚。记去 $x_j$ 的这部分占用的原柱数为 $B_j$，约定 $B_p=0$。这样总缺口至多 $D_q^*+3e_j+r_q+\lambda_j+d_j+B_j$。
+
+在 $T_q$ 时刻，$v_q,z_q,D_q^*$ 三类都从原位直达 $x_q$ 并留至 $L$，不能同柱出发。$B_q$ 对应的上一组小盘占据的原柱也不能供给这三类，因为它先去 $x_q$ 后便永久阻挡大盘。$e_q=0$ 时这四类都避开 $u_q$，故 $z_q+D_q^*+B_q\le d_q+e_q$。将缺口与倒放不等式合并，令 $C_q=\lambda_q+d_q+B_q+3e_q$，得
+$$
+P_q+L_q+Q_q\ge 8k_q-2q^2+1+C_q-C_{q-1}.
+$$
+$q=3$ 时本组非空迫使 $e_3=0$，直接取终点倒放，$B_3\le d_3$，上式亦成立，$C_2=0$。相加利用 $C_p\ge0$ 即得结论。此处未解除每组非空且用柱齐全的假设。
+
+## (b) 未证完或仅为猜测 · Open questions and evidence
+
+### B1. Main problem and the stronger set conjecture
+
+The literature and public projects checked on 13 December 2026 did not yield a verified general proof or counterexample for $p\ge5$. The residual range after A6 is $N>\binom{p+1}3$. A generalization of Bousch's Theorem 2.9 would be
+
+$$
+V_p^{\{a,b\}}(u)\ \ge\ \Psi_p\bigl(u^{-1}(a)\bigr)
+\qquad\text{for every configuration }u.
+$$
+
+Taking $u=a^n$ and using A4 and A2 would settle the problem. **This step is unproved.** A4 by itself establishes no path lower bound. Failure of this stronger conjecture away from a tower need not disprove Frame–Stewart.
+
+Notes §4 illustrates a real obstacle. For $p=5$ and $n=7$ the tower target equals 11. Split the disk set as $\{0,1,4\},\{2,5\},\{3,6\}$. The three set potentials are 3, 2 and 2. At level zero these are the cardinalities. At level one the weights are 1 for disk 0 and 2 otherwise, with cost 2. From level two on the raw sums are at most 7 and the cost is at least 12. Thus the sum can fall to 7, the trivial one-move bound. The calculation shows a loss in the proposed summation. It gives no shorter legal path. In Bousch's actual Lemma 2.8 the two-set target is tailored to the surrounding cuts, so requiring conservation of the entire tower potential would be stronger than the original argument.
+
+### B2. Numerical evidence and missing material
+
+| Check | Status on 13 December |
+|---|---|
+| [feasibility_of_constants.py](feasibility_of_constants.py) | Rerun unchanged. Its function named V computes $T_p$, using the recurrence formula. The first loop checks $p=4,\ldots,7$, $1\le n\le30$, $0\le L\le9$ on towers. The second loop uses hard-coded bounds for $L=0,\ldots,3$ at $p=4$ and $L=0,1,2$ at $p=5$. It reproduces the reported failures at 6 and 10. C1 below supplies an independent all-level argument. |
+| Notes §§3 and 11 | The report records BFS tests through $(p,n)=(4,12),(5,11),(6,10),(7,9)$. These runs were not reproduced. The earlier table reports equality for 494 of 512 subsets at $(5,9)$, so a valid bound can be strict. The claim of verification through 30 must be restricted to tower arithmetic for the surviving script. |
+| Notes §§11 and 13 | The examples at $(4,6),(5,10)$ are checked below. Extrapolation to $(6,15),(7,21)$ remains unverified here. Feasible paths upper-bound $V$, hence lower-bound the correction required for a potential. A plateau of sampled lower bounds cannot establish a supremum or convergence. |
+| Files | The six appendix scripts generalize_p.py, path_A_distribution_potential.py, monotonisation_distribution.py, induction_skeleton.py, closing_the_gap.py and proving_lemma_F.py are absent, as is verify_highlevel.c. No old data or missing program has been reconstructed and presented as original. |
+
+### B3. Corrections to the earlier literature survey
+
+- **Evacuation precedents.** [Jörgensen, Definition 1 and the bifurcation theorem](https://arxiv.org/pdf/1204.4411v2#page=3) explicitly study distribution of a tower onto $m$ other pegs. With allowed support of size $m=p-r$ this is the full-tower analogue of vacating $r$ pegs including the source. Check the convention on mandatory occupancy before identifying variants. His subsequent tower-distribution argument does not justify replacing interleaved placements by consecutive complete towers. This affects Notes §§12.3 and 14.5.
+- **Conditional results.** [Žerovnik (2016), Theorem 1](https://arxiv.org/pdf/1601.04298) needs the special-vertex hypothesis for general $p$. [Bae (2020), Theorem 4.1](https://arxiv.org/pdf/2007.08131) imposes a condition on the bottom disks in a demolishing sequence. Neither is being used as an unconditional theorem. A demolishing sequence may include the move of the largest disk, whereas $V_p(n)$ stops just before that move.
+- **Version matters.** [Menon v2](https://arxiv.org/abs/2505.12941v2) is an early computational version. [Version 5, §§9–10](https://arxiv.org/html/2505.12941v5) claims an analytic result through $\binom{p+1}3$. C3 explains why its interval-counting proof needs repair. A6 is a separate proof of that range.
+- **Scope.** [Qi (2025)](https://arxiv.org/abs/2511.07501) provides background. [Mehiri (2026 revision)](https://arxiv.org/abs/2510.22361v2) imposes parity constraints. Results for altered move graphs or restricted pegs cannot certify the unrestricted lower bound without a reduction. The broad claim in Notes §12.2 that Bousch's ideas were never extended overlooks Grosu's use of them in A5. No priority claim is made for the specific project potential.
+- **Formula checks versus graph search.** [Yang & Xu (2004)](https://xbna.pku.edu.cn/CN/Y2004/V40/I1/99) derive a four-peg formula within Frame's algorithm. [Korf & Schultze (2005)](https://ai.dmi.unibas.ch/_files/teaching/fs26/ai/material/ai-b06-korf-schultze-aaai2005.pdf) discuss large parallel breadth-first searches. The [companion code description for Batanjac & Vučković](https://huggingface.co/dejanb/tower-of-hanoi/blob/main/README.md?code=true) explicitly distinguishes recurrence tables up to 64 disks from much smaller graph searches. Only the public description was checked for this submitted work.
+- **Formal developments.** The [Google DeepMind formal conjecture](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/Arxiv/%C2%AB2505.12941%C2%BB/FrameStewart/) gives a statement. A [13 December proposed split of H2](https://github.com/lefttosolve2/open-math-agents/pull/287307) separates five pegs with $N\ge21$ from higher peg counts above their respective thresholds. The split itself supplies no further lower bound on move counts.
+
+### B4. 新增研究的审查边界
+
+- A21 仍需每组非空，且至末盘首动时已用过该组可用的全部非源柱。若有一根柱始终未被下一组使用，上组盘可能一直停留在那里，不能把一次跨柱移动对应到缺失柱对。去掉这一假设的证明尚未完成。
+- A19 有两套算法复核同一个有限引理。原实现枚举三柱区段的端点，见 [Python](research/covers/phase_bound.py)；[独立实现](research/check/verify-phases.mjs)按盘由大到小递推，见[推导](research/check/覆盖段有限引理的独立验证.md)和[输出](research/check/verify-phases.txt)。两者所需的上界 34、44、40 吻合，已重新运行并比对记录。两种计算仍依赖共同的数学分段，不能据此认定整份证明已形式化。[一次覆盖的纸笔替代](research/weighted/一覆盖的解析替代.md)是备用草稿，未作为主证明依据。
+- 上游 R1、H1 与本项目的新增稿件分别存放。新增部分的首要任务是复核 A19 的三柱分段和 A20 在 $r=6$ 的等号排除，核实是否存在已发表的同范围结果。
+
+## (c) 已排除的思路 · Excluded arguments
+
+### C1. A direct certificate against the distribution weights
+
+For forbidden pegs $a,b$ define the raw oriented score
+
+$$
+Q_L(u;a,b)=\sum_{u(i)=a} w_L(i)
+  +2^{L-1}\#\{i:u(i)=b,\ \nu_p(i)\ge L\}
+\quad(L\ge1).
+$$
+
+At level zero only the unit charge on $a$ is needed here. The proposed bound maximizes $Q_L-C_L$ over levels and both orientations. The constants may depend on $p,L$ and must be independent of the number of disks.
+
+**Project deduction from the configurations in Notes §11.2.** For $p=4$ and for $p=5$ no such constants can give a valid lower bound for all configurations while attaining $T_p(n)$ at every tower. The following proof needs no stored BFS results.
+
+**Proof.** Use pegs 0 and 1 as the forbidden pair. Strings give the peg of each disk, smallest first. A pair $(i,x)$ means “move disk $i$ to peg $x$ from its current peg”. The two paths below were replayed. At each step, neither the source nor the destination occurs before position $i$ in the current string, and they are distinct. Updating that position gives the displayed endpoints.
+
+~~~text
+p=4   000100 → 333322
+(0,2) (3,3) (1,1) (2,3) (1,3) (4,1) (0,3) (5,2) (4,2)
+
+p=5   0000100000 → 4444422233
+(0,2) (1,3) (4,4) (2,1) (3,4) (2,4) (5,1) (1,4)
+(6,3) (0,4) (7,2) (6,2) (5,2) (8,1) (9,3) (8,3)
+~~~
+
+At $L=2$, the raw scores are 15 and 29. The paths cost 9 and 16, forcing $C_2\ge6$ and $C_2\ge13$, respectively. In particular, $c_4(2)=5$ and $c_5(2)=12$ overcharge by at least one. For the seed $D(m)$ in Notes §7.5 the top level is also 2 at these sizes. The subtraction is $R_p(m)=\Phi_p(m)-T_p(m)=(\Phi_p(m)-w(m)+1)/2$, equal to 5 and 12. Thus **$D(6)$ for four pegs and $D(10)$ for five pegs are false**. The five-peg claim would require a minimum of 17 moves for a configuration just evacuated in 16.
+
+The following table closes the untested tail of the script. Each vector is ordered by $L=0,1,2,\ge3$.
+
+| Tower | $T_p(n)$ | Tower slack $A_L(n)-T_p(n)$ | Necessary lower bounds on $C_L$ |
+|---|---:|---|---|
+| $p=4,\ n=6$ | 12 | $(-6,-1,5,5)$ | $(0,1,6,9)$ |
+| $p=5,\ n=10$ | 19 | $(-9,0,12,12)$ | $(0,2,13,16)$ |
+
+For $L=0$ use a one-disk tower. For $L=1$ use a tower with $p-2$ disks and cost $p-2$. For $L=2$ use the paths just given. For every $L\ge3$ use the tower of size $n+1$ in each row. Its largest level is 3, so $A_L(n+1)=\Phi_p(n+1)$. By A2, $C_L\ge A_L(n+1)-V_p(n+1)\ge\Phi_p(n+1)-T_p(n+1)$, giving $25-16=9$ and $39-23=16$. On a tower the orientation charging its occupied peg in full maximizes the raw score. In every column the required constant strictly exceeds the permitted slack. This proves the claim.
+
+**Limits of the exclusion.** This eliminates these particular fixed weights and the induction using $D$ as stated. It leaves the set potential, different weights and potentials incorporating path history available. Dependence on $n$ alone does not invalidate induction. One would have to prove the inequalities comparing successive sizes. Defining the constants by the unknown optimum and then invoking their validity supplies no such proof.
+
+### C2. Three empty pegs and the old H route
+
+- Without a size restriction, even tightness does not force an extra move. For $p=5$, put two disks on $a$. The oriented score in Notes §7.3 before subtraction is $G=3$ and $R_5(2)=1$. The tower is tight, since $V_5(2)=2$. Two moves put the disks on distinct allowed pegs and leave a third allowed peg empty. Thus $W^a=V^{\{a,b\}}=\min_{c\notin\{a,b\}}V^{\{a,b,c\}}=2$. The unrestricted versions of E, F and H demanding 3 fail. A restriction $k\ge p-2$ excludes this example. The larger tight-state question is not resolved by it.
+- The reduction from vacating $r$ pegs to using $p-r+2$ pegs in Notes §14.5 fails even from a tower. With five pegs and six disks, transfer the top three disks to an allowed peg in five moves, then transfer the remaining three to the other allowed peg using four pegs in five moves. Thus the three-empty cost is at most 10. The four-peg two-empty cost is $T_4(6)=12$ by Bousch and A2.
+- The claim on PDF p. 23 that the induction lacks only H conflicts with §15 and C1. Proving even a suitably restricted H would leave $D(10)$ false.
+
+### C3. Two warnings from the literature
+
+**A charge requires a move that actually occurs.** In [Menon v5, §10.2, Definition 7 and Lemmas 15–16](https://arxiv.org/html/2505.12941v5#S10.SS2), the proposed second layer assumes enough intermediate events between successive permanent placements on one peg. Three such placements can be consecutive. Put the two smallest disks on distinct temporary pegs, put the third on the receiving peg, then immediately put the second and first on top. The interval before the third placement is empty. This can be the last three disks of a longer evacuation with an earlier stack left untouched. See the [R1 discussion](https://github.com/lefttosolve2/open-math-agents/pull/176021). This identifies a gap in the argument, irrespective of the independent result in A6.
+
+**A seven-move cap fails already at the intended five-peg boundary.** [Bousch, Hinz, Klavžar, Parisse, Petr & Stockmeyer (2019), Proposition 1](https://users.fmf.uni-lj.si/klavzar/preprints/letter2DMAA.pdf) refute the per-disk power-of-two assumption in Demontis. In their second four-peg sequence $S_1S'_2S_3$, stop just before disk 11 moves. This evacuates ten disks from A, leaving A and B free, with move counts $(6,6,4,2,4,2,1,4,2,1)$ and total 32.
+
+**Project deduction.** Add a fifth peg E. First move the smallest ten of twenty disks from A to E in 31 moves. Park four on a spare in 7, move six using four pegs in $5+7+5=17$, then restore the four in 7. Each disk of the first ten moves at most four times. In the four-peg transfer of six, the top three move twice by a five-move transfer, and the bottom three use the ordinary seven-move transfer. Leave E untouched and apply the preceding 32-move evacuation to the ten larger disks. The smaller tower stays on E, and the other four pegs implement exactly the cited path. This is a legal **63-move** evacuation of 20 disks. Both parts were replayed. The resulting counts are
+
+$$
+(a_1,a_2,a_3,a_4,a_5,a_6,a_7)=(3,6,0,9,0,2,0).
+$$
+
+Every disk moves at most six times. Thus one cannot deduce $n\le\binom63-1=19$ from a seven-move cap. This witness attains the desired FS cost. It does not establish its minimality.
+
+### C4. 逆投影中的柱底未必是原来的柱底
+
+早期论证从反向投影里某柱 $w$ 的一步盘 $t_w$ 是柱底，推断一枚没参加投影的盘 $e$ 在 $H$ 时位于 $t_w$ 上方。删盘可以删掉更大的底盘，故这个推理无效，相关步骤已从稿件中删除。A16 改为把跨柱移动对应到下一组前段未使用的无序对。A9 的原始特例中三根柱的底盘由正向路径本身确定，故没有这一问题。
+
+### C5. 三柱区段内的五枚动盘不一定是最小五枚
+
+七次步数限制可以保证一个三柱区段里至多有五枚不同的盘动过，但它们的相对编号未必为 $1,\ldots,5$。例如前五盘在同一柱上不动时，第六盘仍可在另两柱间移动。探索程序 [segments.py](research/covers/segments.py) 不含这种转移，不用作证明。修订的 [phase_bound.py](research/covers/phase_bound.py) 增加了跨过静止盘的分支，三块结束后的向量数从 207142 变为 257548，尾段最多用两柱时 $8r-L$ 的枚举上界从 37 变为 40。对应的论证只需要这个上界不超过 42。
+
+### C6. 第三个相邻盘数的常数修正与五柱复核
+
+在 A18 非满额分支，$k_3=1$ 时的前段余量是 $1-(4-9+1)=5$，旧稿误作 4。由于另有 $B_q\ge1$，这两项已直接违反 $R\le5$。已同步修正分稿。五柱稿的反向投影限于 $C\ge H$，始终停在 $w$ 的盘要考察的是 $C_i$ 之后、$R$ 之前能否到达 $x$。两套有限计算复跑与原记录一致。
+
+## (d) 下一步计划 · Next step
+
+### D1. One target with a four-move gap (historical, settled in A11)
+
+**Recommendation, project deduction.** Start with $V_5(20)\ge63$, equivalently $d_5(21)\ge127$. The counts $N$ and $n=N-1$ must be kept separate.
+
+| Full transfer $N$ | Evacuation $n$ | $\Phi_5(N)$ | $T_5(n)$ | Status |
+|---:|---:|---:|---:|---|
+| 20 | 19 | 111 | 55 | Published computation and A6 |
+| 21 | 20 | 127 | 63 | A6 alone gives 59. See A11 for the project's lower bound of 63. |
+| 35 | 34 | 351 | 175 | See the computer-assisted argument in A19–A20. |
+
+An evacuation in at most 62 moves would have **every disk moving at most seven times**. Otherwise delete one disk moving at least eight times. The remaining 19 disks need at least 55 moves by A3 and the published 20-disk transfer. The original path would have cost at least 63. This restriction does not assume the Lean result.
+
+For a candidate path under that cap write
+
+$$
+\delta=21-(3a_1+2a_2+a_3),\qquad E=a_5+2a_6+3a_7 .
+$$
+
+By A6, $\delta=2(3-a_1)+(6-a_2)+(9-a_1-a_2-a_3)\ge0$. Counting four moves per disk and adjusting for the actual costs gives the exact identity
+
+$$
+\sum_i m_i=80-(3a_1+2a_2+a_3)+E=59+\delta+E .
+$$
+
+Hence a counterexample requires $\delta+E\le3$. The 63-move construction has $\delta=0$, $E=4$. It is a useful test of any proposed inequality.
+
+### D2. First lemma to attempt (historical, settled in A9)
+
+> In a five-peg evacuation of 20 disks with every $m_i\le7$, suppose $(a_1,a_2,a_3)=(3,6,0)$. Must $a_5+2a_6+3a_7\ge4$?
+
+This is exactly the $\delta=0$ case. It permits the construction in C3. The following structure gives a starting point.
+
+1. Keep just the nine disks moving once or twice. Their projection is a 15-move evacuation, optimal by A3. The three one-move disks become permanent bottoms on the three allowed pegs. Put those pegs in order $x,y,z$ of bottom placement and call the other forbidden peg $b$.
+2. All six unordered pairs of nonsource pegs must occur once among the two-move disks, by A6. Their orientations are forced. The three pairs containing $b$ start there. Between two allowed pegs the temporary peg must receive its permanent bottom later than the final peg. Indeed, the temporary peg was empty on the disk's first move and must be vacated before its permanent bottom arrives. Its final peg already has its permanent bottom on arrival. Hence the other three directions are $y\to x$, $z\to x$, $z\to y$.
+3. Analyze how the eleven deleted disks can move between these fifteen events. Retain their relative sizes, the occupied pegs and how many moves remain for each disk. The missing step is a bound showing that these eleven cost at least $11\cdot4+4=48$ in total, even when their moves interleave the projected events. A proof may not assume the eleven form a single consecutive block of sizes.
+
+**Stopping criterion.** A proof of this lemma would remove only $\delta=0$. Record it before considering $\delta=1,2,3$, which require $E\ge3,2,1$ respectively. A counterexample under the stated cap would already give a shorter transfer via A2. Save its full path for replay.
+
+**Longer horizon.** For $20\le n\le34$, the FS evacuation target is $8n-97$. A useful single formulation through this range is $\sum_i(8-m_i)_+\le97$, where $x_+=\max(x,0)$. It implies the linear lower bound since $8n-\sum_i m_i\le\sum_i(8-m_i)_+$. Conversely, if that lower bound holds for every smaller size through 34 as well, project onto the disks moving fewer than eight times to obtain the positive-part bound. For $n\le19$ the linear bound already follows from A6. This identifies the weighted quantity to control, while C3 rules out a simple count of disks moving at most seven times.
+
+If the projection method loses too much information, revisit Notes §5 path B with Bousch §5 and Grosu's endpoint lemmas. First show why one peg is genuinely unavailable throughout the chosen interval for the retained disks. A peg occupied at one instant alone does not justify charging a four-peg distance for the whole interval.
+
+### D3. 2026-12-14（UTC）推进方向
+
+1. 令 $N_p=\binom{p+1}3$，尝试按 $p$ 归纳证明 $V_p(N_p)\ge4N_p-p^2+8$。A6 的余量分解把它分为恰有 $p-2$ 或 $p-3$ 枚一次盘两类。四柱基例由 Bousch 给出。此处 $N_p$ 是疏散盘数。
+2. 五柱再增一盘的目标为 $V_5(21)=71$。在至多 70 步的反例中，A11 迫使每盘至多动七次。寻找中间时刻使得后段移动至多三次的旧小盘同时齐聚一柱，则倒放它们并用 A6，可把后段代价推至斜率 4。若不能齐聚，需单独处理移动时序，并核算额外开销。
+
+### D4. 2026-12-14（UTC）A15 之后
+
+- 争取对 $n\ge N_p+1$ 把 A15 再提高四步。反例只允许 A15 的全部不等式合计松弛至多 3。
+- 在五柱下按 A15 的第一根柱固定时刻切开。剩下 $r$ 枚未首动大盘只能做四柱疏散。检查其动作是否迫使旧盘反向形成疏散，研究覆盖全部四柱的时间段。探索脚本 [segments.py](research/covers/segments.py) 只模拟必要条件，未把它的输出当作定理。
+
+### D5. 2026-12-14 最新计划
+
+1. 优先审读[五柱合并稿](research/五柱汉诺塔-至35盘的最优性证明.md)。检查第一部分第 4 节对跨过静止盘的转移是否给出所有原路径的下界，再对照第二部分第 5、6 节复算 $36=16+18+2$ 时的冲突。在 Lean 中复现前，保留“计算机辅助研究稿”的标记。
+2. 对一般柱数，按 A21 取首个未触及全部柱的组。若 $j\ge4$ 且有一柱未用，A6 降一柱给该组前段至少 $2j-1$ 步的额外余量。要估计上一组静止在未用柱上的盘最多损失多少，并避免与已扣的柱对重复。先处理单个未用柱，再处理连续缺柱及空组。
+3. 具体检验点为六柱整塔 $N=39$ 和五柱整塔 $N=36$。六柱 $N=38$ 已属 A18 的范围。五柱 $N=36$ 在 A20 下的下界为 367，分割算法上界为 383，差 16 步。

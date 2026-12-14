@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.lean -text
+Frame-Stewart-Lean-2026-12-08/LICENSE -text
+Frame-Stewart-Lean-2026-12-08/NOTICE -text

@@ -1,0 +1,29 @@
+# 多柱汉诺塔与 Frame–Stewart 猜想
+
+本仓库记录多柱汉诺塔最短路径的研究。用 $p$ 表示柱数，$N$ 表示整塔盘数，$n=N-1$ 表示疏散盘数。把 $n$ 枚盘从同一根柱上移开，最终让起柱和另一根指定柱都为空，所需最少步数记为 $V_p(n)$。整塔最短距离满足 $d_p(N)=2V_p(N-1)+1$。
+
+## 阅读顺序
+
+1. [完整中文证明](Frame-Stewart-Lean-2026-12-08/Frame-Stewart-H1-完整中文证明.md)从原始 Lean 代码还原数学论证，附[上游来源、版本与许可](Frame-Stewart-Lean-2026-12-08/README.md)。R1 和 H1 给出 $p\ge5$、$N\le\binom{p+1}3$ 时的最优性。
+2. [五柱研究稿](research/五柱汉诺塔-至35盘的最优性证明.md)提出计算机辅助论证，在 $20\le N\le35$ 范围内得到 $d_5(N)=16N-209$。其中的有限引理附有两种实现。
+3. [一般柱数的分组方法](research/general/所有组用柱齐全的斜率八.md)研究每一组都用过全部可用非源柱时的下界。未用柱和空组须另行讨论。
+4. [研究记录](progress.md)按已证结果、未解决问题、失败路线及后续计划分类，保留先前版本的推导过程。
+
+**核查状态**　除明确引用的外部结果外，新增内容均为本项目的研究稿。尚未在 Lean 中形式化，也未经同行评审。推导与计算仍需独立审查。此仓库不主张已解决完整猜想。
+
+## 复算五柱有限引理
+
+在仓库根目录分别运行以下两条命令。两份程序只使用各自运行环境的标准库。
+
+~~~sh
+python -B research/covers/phase_bound.py
+node research/check/verify-phases.mjs
+~~~
+
+- [Python 计算记录](research/covers/phase_bound.txt)由区段端点间的三柱距离给出上界。
+- [逐盘递推说明](research/check/覆盖段有限引理的独立验证.md)与[JavaScript 计算记录](research/check/verify-phases.txt)按从大到小的次序处理各盘。
+- 核验时比较 $8r-L$ 的上界。至多一次覆盖为 34，至多两次覆盖为 44，后者若尾段最多用两柱则为 40。探索文件 `segments.py` 已被替代，不能用于验证证明。
+
+## 文献与归属
+
+上游形式化来自 [Open Math Agents](https://github.com/lefttosolve2/open-math-agents)，相应文件附有原许可证与版权声明。四柱结果使用 Thierry Bousch 的 [La quatrième tour de Hanoï](https://www.imo.universite-paris-saclay.fr/~thierry.bousch/preprints/)。未随仓库分发的本地参考资料见研究记录中的出处说明。

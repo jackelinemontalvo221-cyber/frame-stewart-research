@@ -1,0 +1,15 @@
+# Local instructions and unpublished or third-party source documents
+/AGENT.md
+/AGENTS.md
+/4柱诺塔讲义/
+*.pdf
+*.docx
+*.doc
+*.zip
+.env*
+.codex/
+.agents/
+.vscode/
+__pycache__/
+*.pyc
+Thumbs.db
