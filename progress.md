@@ -2,9 +2,9 @@
 
 **Research checkpoint · 2026-12-13** · First log assembled from the surviving files and a literature search. There was no earlier progress log in this directory. All original files have been preserved.
 
-**当前进度 · 2026-12-16。** 设 $N_p=\binom{p+1}3$，$N$ 为整塔盘数，$n=N-1$ 为疏散盘数。A14、A17、A18、A22、A24 给出至 $N_p+5$ 的推导。A25 将 $p\ge5$ 的候选证明范围推进到 $N_p+6$，其中六柱 39、40、41 盘分别为 273、289、305 步。A19–A20 给出五柱至 35 盘的计算机辅助证明稿。A23 提供该证明中有限计算的纸笔替代。A27、A29 及后续至 A32 把五柱候选证明推进到 41 盘。A21 对更一般的分组给出条件性下界。新增推导尚未形式化或经同行评审，未核实优先权。
+**当前进度 · 2026-12-16。** 设 $N_p=\binom{p+1}3$，$N$ 为整塔盘数，$n=N-1$ 为疏散盘数。A14、A17、A18、A22、A24 给出至 $N_p+5$ 的推导。A25 将 $p\ge5$ 的候选证明范围推进到 $N_p+6$，其中六柱 39、40、41 盘分别为 273、289、305 步。A19–A20 给出五柱至 35 盘的计算机辅助证明稿。A23 提供该证明中有限计算的纸笔替代。A27、A29 及后续至 A35 把五柱候选证明推进到 43 盘。A21 对更一般的分组给出条件性下界。新增推导尚未形式化或经同行评审，未核实优先权。
 
-**阅读顺序。** 从[原有 Lean 证明的中文还原](Frame-Stewart-Lean-2026-12-08/Frame-Stewart-H1-完整中文证明.md)开始，再看[五柱至 35 盘的完整研究稿](research/五柱汉诺塔-至35盘的最优性证明.md)及 A23。要继续研究一般柱数，先读 A15 和[各组用柱齐全的证明](research/general/所有组用柱齐全的斜率八.md)，再读[第四个相邻盘数](research/general/第四个相邻盘数.md)、[第五个相邻盘数](research/general/第五个相邻盘数-候选.md)和[第六个相邻盘数](research/general/第六个相邻盘数-候选.md)。五柱方向续读 A26–A32 和 D12。
+**阅读顺序。** 从[原有 Lean 证明的中文还原](Frame-Stewart-Lean-2026-12-08/Frame-Stewart-H1-完整中文证明.md)开始，再看[五柱至 35 盘的完整研究稿](research/五柱汉诺塔-至35盘的最优性证明.md)及 A23。要继续研究一般柱数，先读 A15 和[各组用柱齐全的证明](research/general/所有组用柱齐全的斜率八.md)，再读[第四个相邻盘数](research/general/第四个相邻盘数.md)、[第五个相邻盘数](research/general/第五个相邻盘数-候选.md)和[第六个相邻盘数](research/general/第六个相邻盘数-候选.md)。五柱方向续读 A26–A35 和 D13。
 
 **Scope.** Ordinary unrestricted Hanoi moves on the complete graph of pegs. A move transfers one top disk onto an empty peg or a larger disk. The search covered the algorithm, exact ranges, lower bounds, critical configurations, computational verification and closely related claimed proofs. It used the supplied documents, journal and author pages, arXiv and public formalizations. This is a dated search record, with no claim of exhaustive coverage or priority.
 
@@ -1536,6 +1536,37 @@ $$
 
 运行 $\texttt{python -B research/next/check_virtual_six.py}$。共核对 3435 个规范化柱对序列和 13740 种终柱选择。程序对每种长度模式取 $17(m+1)-D$ 的最小值，并与第 2 节的全部 30 项逐一比较，结果一致。计算只涉及有限图和整数。$\square$
 
+### A35. 五柱整塔 42、43 盘与低覆盖的统一界（2026-12-16）
+
+[完整合并稿](research/next/五柱42及43盘-合并证明.md)。这是我的推断，不是文献里的原话。本节依赖 A31、A33 和两份低覆盖证明，其中[零覆盖疏散 41 盘的过渡稿](research/next/zero-41.md)给出中间柱的两步盘计数及两组小盘合塔的详细证明。
+
+#### 1. 结论与上界
+
+五柱 42、43 盘的候选最短距离分别为 575、607 步。记 $N$ 为整塔盘数，$n=N-1$ 为疏散盘数。取最小 $n-20$ 盘，以五柱先转移至允许柱，再将余下 20 盘用四柱疏散。前一步分别为 $\Phi_5(21)=127,\ \Phi_5(22)=143$，后一步为 $V_4(20)=160$。所以疏散上界依次为 287、303。
+
+#### 2. 下界
+
+取 $V_5(n)<16n-369$ 的最少盘数反例，限于 $n\le42$。由[五柱前段下界](research/五柱汉诺塔-至35盘的最优性证明.md)可知 $n\ge35$。取一条这样的最短疏散路径。由[至 40 盘合并稿](research/next/五柱至40盘-合并证明.md)第 2 节，每枚盘至多动十五步，最大盘只动一步。沿用该稿的分解 $n=1+k+r,\ M=P+Q+L$。由前段下界及最小性，
+$$
+ P\ge 1+V_5(k)\ge\max(8k-96,16k-368).
+$$
+按新盘截至 $T$ 的四柱覆盖数 $b$ 划分。
+
+1. 若 $b=0$，由[零覆盖统一证明](research/next/zero-all.md)式 (1) 达到目标。该稿取两组旧盘中最小的静止盘，将比它小的盘临时合成一塔，并在另一方向使用四柱下界。首批新盘为四枚时，在其中三枚小盘转移的第四个柱对处重新截取投影，得到式 (6)。证明中 $a$ 枚回源盘的一步已包含在加强的 $P$ 下界中，只计一次。
+2. 若 $b=1$，由[一次覆盖统一证明](research/next/one-40.md)第 3、4 节有 $r\le8$，且 $r=8$ 时 $L\ge30$。该稿第 5、6 节在不同位置切开旧盘路径，得 $Q-4k+21+L-16r+160\ge\min(4k-76,196-4k)$，正够达到目标。
+3. 若 $b=2$，由[两次覆盖的方向冲突](research/next/two-42.md)第 1–3 节有 $8k-Q\le97+L-16r+160$，加上 $P\ge8k-96$ 即够。这里用到 $n\le42$。
+4. 若 $b\ge3$，由[逐盘轨迹估计](research/next/trajectories.md)式 (1) 有 $Q+L-16r+160\ge8\min(k,34)-97$。$k\le34$ 时与 $P\ge8k-96$ 合并，$k>34$ 时与 $P\ge16k-368$ 合并，均达到目标。
+
+最少盘数反例不存在。由 $d_5(n+1)=2V_5(n)+1$ 和第 1 节的构造，得
+$$
+ d_5(42)=2\cdot287+1=575,\qquad d_5(43)=2\cdot303+1=607 .
+ \qquad\square
+$$
+
+#### 3. 核验与范围
+
+可分别核对[低覆盖算术](research/check/verify_low_covers.py)、[两次覆盖四组权重](research/next/check_two_more.py)和[更多覆盖的逐盘证书](research/next/check_trajectories.py)。前两类和至少三次覆盖的排除均对斜率 16 下界的最少盘数反例成立，未另设 $n$ 的上限。本稿的限制来自两次覆盖。程序验证有限步骤，组合引理仍需单独复核。
+
 ## (b) 未证完或仅为猜测 · Open questions and evidence
 
 ### B1. Main problem and the stronger set conjecture
@@ -1751,3 +1782,7 @@ A29 后，$n=40$ 的四柱拆分构造给总疏散费 $111+160=271$，即整塔 
 ### D12. 低覆盖分支的剩余范围
 
 A31 已将斜率 16 的问题限制到 $b\le2$。对零次覆盖，比较第一批首动切点前后两组静止盘的大小。一次覆盖要判断最多能有几枚新盘，尤其是 $r=8,9$。两次覆盖中研究相邻两段能否同时存在相反方向的直达盘，并使用切点的有理权重。
+
+### D13. 尝试排除最后的两次覆盖
+
+按 A35，只需在 $b=2$ 时去掉 $n\le42$。在中间块与最后一块的第三次新盘动作处加入观察切点。外柱中有一根由下一步强制腾空，可限制前后直达盘。短块改用 A34。若能够对任意两次覆盖证明 $Q+L-16r+160\ge8\min(k,34)-97$，则斜率 16 下界闭合，可检验整塔 56 盘。

@@ -2,7 +2,7 @@
 
 本仓库记录多柱汉诺塔最短路径的研究。用 $p$ 表示柱数，$N$ 表示整塔盘数，$n=N-1$ 表示疏散盘数。把 $n$ 枚盘从同一根柱上移开，最终让起柱和另一根指定柱都为空，所需最少步数记为 $V_p(n)$。整塔最短距离满足 $d_p(N)=2V_p(N-1)+1$。
 
-**2026 年 12 月 16 日的五柱进展**　[从 35 至 40 盘的合并证明](research/next/五柱至40盘-合并证明.md)和[至 41 盘的续稿](research/next/五柱41盘-合并证明.md)给出 $d_5(N)=32N-769$ 在 $35\le N\le41$ 的候选证明。另有[至少三次覆盖的统一估计](research/next/trajectories.md)，附[整数证书核验](research/next/check_trajectories.py)和[动态规划复核](research/check/verify_trajectories_dp.py)。新稿尚未经过同行评审或形式化验证。
+**2026 年 12 月 16 日的五柱进展**　[从 35 至 40 盘的合并证明](research/next/五柱至40盘-合并证明.md)和[至 43 盘的续稿](research/next/五柱42及43盘-合并证明.md)给出 $d_5(N)=32N-769$ 在 $35\le N\le43$ 的候选证明。另有[至少三次覆盖的统一估计](research/next/trajectories.md)，附[整数证书核验](research/next/check_trajectories.py)和[动态规划复核](research/check/verify_trajectories_dp.py)。新稿尚未经过同行评审或形式化验证。
 
 ## 阅读顺序
 
