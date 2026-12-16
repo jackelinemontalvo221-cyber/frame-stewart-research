@@ -52,10 +52,11 @@ function savings(d,b){
 function solver(b) {
     const advance=prep(M,b),initial=row(Z,()=>0);
     const save6=savings(6,b),save10=savings(10,b);
-    const cache=new WeakMap();
+    const caches=row(b,()=>new WeakMap());
     function calc(lo) {
         let v=initial;
         for(let j=0;j<=b;j++){
+            const cache=caches[j];
             if(!cache.has(v))cache.set(v,[]);
             const slot=cache.get(v);
             if(!slot[lo[j]])slot[lo[j]]=advance(v,j,lo[j]);
