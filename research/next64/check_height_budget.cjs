@@ -47,7 +47,7 @@ const tau=row(M,i=>row(M,j=>max(i+j-1,min(...range(min(i,j),
 
 // Ordinary universal prefix bounds, for arbitrary projected disk sets.
 const S=[row(M,()=>0)], F=[row(M,()=>0)];
-for (let j=0;j<5;j++) {
+for (let j=0;j<16;j++) {
     const f=row(M,()=>INF), s=row(M,()=>INF);
     for (let m=0;m<=M;m++) for (let g=0;g<=m;g++) for (let a=0;a<=g;a++) {
         let p=max(F[j][m],V[g]+S[j][m-g]);
@@ -63,7 +63,7 @@ for (let j=0;j<5;j++) {
 }
 
 
-const Z=10, CAP=1220, ANY=Z;
+const Z=10, CAP=1407, ANY=Z;
 const W=row(M,n=>(phi4[n+1]-1)/2);
 const X4=row(M,t=>row(M,f=>min(...range(min(t,f),d=>W[d]+W[t-d]))));
 const G=row(M,t=>row(M,f=>row(Z,y=>{
@@ -301,7 +301,8 @@ function* cases(b,r) {
         }
     }
 }
-for(const b of [3,4]){
+module.exports={row,phi4,phi3,pay,W,Z,prep,tail};
+if(require.main===module)for(const b of [3,4]){
   const solve=solver(83,b);
   for(let r=15+b;r>=12;r--){
     let worst=0,bad=null,t,n=0;
