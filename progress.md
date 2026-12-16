@@ -2,9 +2,9 @@
 
 **Research checkpoint · 2026-12-13** · First log assembled from the surviving files and a literature search. There was no earlier progress log in this directory. All original files have been preserved.
 
-**当前进度 · 2026-12-16。** 设 $N_p=\binom{p+1}3$，$N$ 为整塔盘数，$n=N-1$ 为疏散盘数。A14、A17、A18、A22、A24 给出至 $N_p+5$ 的推导。A25 将 $p\ge5$ 的候选证明范围推进到 $N_p+6$，其中六柱 39、40、41 盘分别为 273、289、305 步。A19–A20 给出五柱至 35 盘的计算机辅助证明稿。A23 提供该证明中有限计算的纸笔替代。A36 给出五柱整塔至 56 盘的合并稿。A37 至 A57 把五柱候选证明推进到 84 盘。A58–A60 记录复审。A61 至 A71 推进到整塔 86 盘。A21 对更一般的分组给出条件性下界。新增推导尚未形式化或经同行评审，未核实优先权。
+**当前进度 · 2026-12-16。** 设 $N_p=\binom{p+1}3$，$N$ 为整塔盘数，$n=N-1$ 为疏散盘数。A14、A17、A18、A22、A24 给出至 $N_p+5$ 的推导。A25 将 $p\ge5$ 的候选证明范围推进到 $N_p+6$，其中六柱 39、40、41 盘分别为 273、289、305 步。A19–A20 给出五柱至 35 盘的计算机辅助证明稿。A23 提供该证明中有限计算的纸笔替代。A36 给出五柱整塔至 56 盘的合并稿。A37 至 A57 把五柱候选证明推进到 84 盘。A58–A60 记录复审。A61 至 A72 推进到整塔 86 盘。A21 对更一般的分组给出条件性下界。新增推导尚未形式化或经同行评审，未核实优先权。
 
-**阅读顺序。** 从[原有 Lean 证明的中文还原](Frame-Stewart-Lean-2026-12-08/Frame-Stewart-H1-完整中文证明.md)开始，再看[五柱至 35 盘的完整研究稿](research/五柱汉诺塔-至35盘的最优性证明.md)及 A23。要继续研究一般柱数，先读 A15 和[各组用柱齐全的证明](research/general/所有组用柱齐全的斜率八.md)，再读[第四个相邻盘数](research/general/第四个相邻盘数.md)、[第五个相邻盘数](research/general/第五个相邻盘数-候选.md)和[第六个相邻盘数](research/general/第六个相邻盘数-候选.md)。五柱方向续读 A26–A71 和 D21。
+**阅读顺序。** 从[原有 Lean 证明的中文还原](Frame-Stewart-Lean-2026-12-08/Frame-Stewart-H1-完整中文证明.md)开始，再看[五柱至 35 盘的完整研究稿](research/五柱汉诺塔-至35盘的最优性证明.md)及 A23。要继续研究一般柱数，先读 A15 和[各组用柱齐全的证明](research/general/所有组用柱齐全的斜率八.md)，再读[第四个相邻盘数](research/general/第四个相邻盘数.md)、[第五个相邻盘数](research/general/第五个相邻盘数-候选.md)和[第六个相邻盘数](research/general/第六个相邻盘数-候选.md)。五柱方向续读 A26–A72 和 D21。
 
 **Scope.** Ordinary unrestricted Hanoi moves on the complete graph of pegs. A move transfers one top disk onto an empty peg or a larger disk. The search covered the algorithm, exact ranges, lower bounds, critical configurations, computational verification and closely related claimed proofs. It used the supplied documents, journal and author pages, arXiv and public formalizations. This is a dated search record, with no claim of exhaustive coverage or priority.
 
@@ -5147,6 +5147,130 @@ python -B research/next64/check_two_tall.py
 ~~~
 
 最后一项二十行最大内积为 $5099606202$，出现在 $(2,1)$ 且 $1\le\tau\le4$ 时，故 $\Omega\le509.9606202<510$。这给出 (1)，补足 $n=92$ 的两次覆盖分支。$\square$
+
+### A72. 只按盘数的递推，三至八次覆盖
+
+这是我的推断，不是文献里的原话。详见[独立稿](research/next64/height.md)。[整数程序](research/next64/check_height.py)使用 A66 的后段并盘和 A67 的构造。采用 [Grosu 的引理 12 与 16](https://arxiv.org/pdf/1508.04272)，在起终柱集相交时同时验证每盘确实移动。
+
+#### 1. 目标和选取的区间
+
+沿用[85 盘稿](research/next64/五柱85盘.md)的切分。$H$ 时刻底盘 $D_*$ 刚从 $u_0$ 永久落在 $x$，截至此刻另有 $k$ 枚已启动旧盘。此后 $r$ 枚更大的新盘只用 $A,B,y,z$ 四根外柱，从 $A$ 疏散至 $y,z$。记旧盘、新盘在 $H$ 后的步数为 $Q,L$，记 $\Delta=L-64r+1344$。本文证明
+$$
+Q+\Delta\ge 32k-1249 \tag{1}
+$$
+在以下条件下成立。
+
+| 截至较早末用时刻的覆盖数 $b$ | $k+r$ 的上限 |
+|---|---:|
+| 3 | 86 |
+| 4 至 8 | 85 |
+
+假定 $b\ge1$。将第一步新盘动作完成时记为 $t_0$，第 $j$ 次完整覆盖动作刚完成时记为 $t_j$，$1\le j\le b$。下一次覆盖从本次完成动作重新计数。另记终点为 $t_{b+1}$。每个 $t_j$ 时旧盘至多占 $x$ 及两根外柱，因为在新盘动作处旧盘避开其两个端点，终点则避开 $A,B$。各段共享新盘动作，不共享旧盘动作。
+
+每个区间 $[t_j,t_{j+1}]$ 有以下性质。
+
+1. 在左端占用的任一外柱上，旧盘组可正向投影成一次五柱疏散。因为新盘会使用该柱，动作当时该组避开这根柱及另一端。末区间中若某柱没有再使用，因 $y,z$ 的末用均不早于 $t_b$，这根柱必属 $A,B$，正放到终点即可。这里若柱在 $t_b$ 当步使用，则左端本来就没有旧盘。
+2. 在右端占用的任一外柱上，旧盘组可反向投影成一次五柱疏散。普通区间用覆盖性质，末区间用 $y,z$ 均在 $t_b$ 或之后用过。
+3. 全区间从未在 $x$ 上的任意 $t$ 枚旧盘，合计费用至少为
+   $$
+   J(0)=0,\qquad J(t)=\left\lceil\frac{\Phi_4(t+2)-1}{4}\right\rceil\quad(t\ge1).
+   $$
+   这里 $\Phi_p$ 表示 Frame–Stewart 整塔构造费用。事实上每枚都已移动，普通区间两端支撑包含在两个不同的二元外柱集中，因为最后的动作引入未用柱。两集不交时用 [Grosu 引理 12](https://arxiv.org/pdf/1508.04272#page=4)，相交一柱时用[引理 16](https://arxiv.org/pdf/1508.04272#page=7)。末区间的右端支撑可取 $\{y,z\}$。若左端空闲外柱也恰为 $\{y,z\}$，则截到 $y,z$ 中较迟末用的那一步。在此以前两柱已均用过，故每枚都已移动，该步使用 $y,z$ 中至少一柱，新右端的空闲外柱集已不同。这样仍可应用同样的引理。
+
+#### 2. 区间内的盘组费用
+
+记
+$$
+\begin{aligned}
+V(n)&=\max\{n,2n-3,4n-21,8n-97,16n-369,32n-1249\},\\
+E(0)&=0,\qquad E(n)=1+V(n-1)\quad(n\ge1),\\
+X(n)&=\min_{0\le j\le n}\{V(j)+V(n-j)\},\\
+D(n)&=\max\{E(n),V(n+2)-3\}.
+\end{aligned}
+$$
+$V$ 是五柱疏散的已证下界。以一座塔开始且全部盘都动过时，最大盘首动之前上方盘已完成疏散，所以费用至少为 $E$。区间一端的外柱组按两柱分别使用第 1 节的疏散下界，合计可用 $X$。
+
+若从 $x$ 上 $n$ 枚整塔开始，终点只占两根外柱，则可用 $D(n)$。证明是先在塔底补两枚较大的盘。照放原路径，另两根外柱仍空。把补入的两枚分别移到这两柱，再将其中较小者叠到较大者上，共增加三步。结果是 $n+2$ 枚从 $x$ 疏散，故原费用至少 $V(n+2)-3$。同一估计可逆向使用。
+
+取区间左端在 $x$ 上且区间内动过的 $a$ 枚盘，记
+$$
+R(a)=\max\left\{E(a),\min_{0\le j\le a}\{D(j)+2E(a-j)\}\right\}.
+$$
+若其中 $j$ 枚右端在外，则这 $j$ 枚可用 $D(j)$。其余 $a-j$ 枚从 $x$ 出发后都回到 $x$。投影到这组中，在最大者首离 $x$ 及末回 $x$ 处分别正放、倒放，各需 $E(a-j)$，两部分不重叠。因此合计费用至少 $R(a)$。
+
+另取区间左端在外且区间内曾在 $x$ 上的 $i$ 枚盘，记
+$$
+Y(i)=\max\left\{X(i),\min_{0\le j\le i}\{D(j)+2(i-j)\}\right\}.
+$$
+若其中 $j$ 枚右端在 $x$，倒放得到 $D(j)$。其余每枚都曾进入又离开 $x$，至少走两步，故合计费用至少 $Y(i)$。
+
+#### 3. 前段和完整区间的递推
+
+从旧盘中任取 $m$ 枚。以 $F_j(m)$ 表示它们从 $H$ 到 $t_j$ 的费用下界，$S_j(m)$ 表示加上在 $t_j$ 全部位于外柱这一条件的费用下界。置 $F_0(m)=S_0(m)=0$。计算第 $j$ 段时枚举
+$$
+0\le g\le m,\qquad 0\le a\le g,\qquad 0\le i\le m-g,\qquad t=m-g-i .
+$$
+其中左端有 $g$ 枚在 $x$，其内 $a$ 枚在本区间动过。左端在外的盘中有 $i$ 枚进入过 $x$，剩余 $t$ 枚整段都不用 $x$。从 $H$ 到左端的费用下界为
+$$
+p=\max\left\{F_j(m),\ V(g)+S_j(m-g),\
+\max_{0\le l\le i}\big[V(g+l)+S_j(m-g-l)-C_5(a+l)\big]\right\} . \tag{2}
+$$
+这里 $C_5$ 是[三柱分配稿](research/next64/height-split.md)第 2 节的构造费用。为证第二项，在 $x$ 的 $g$ 枚都小于 $D_*$，倒放至 $H$ 时避开 $x,u_0$。为证第三项，任取那 $i$ 枚中的 $l$ 枚。它们小于 $x$ 上整段未动的最小所选盘，若无此盘则小于 $D_*$。故可先将 $g+l$ 枚放在 $x$ 上，再用 $C_5(a+l)$ 步以内把顶端的 $a+l$ 枚分到左端真实位置，接着倒放至 $H$。其余盘在左端均在外，可单独加上 $S_j(m-g-l)$。这些投影只在盘集互不相交时相加。
+
+置
+$$
+c=\max\{X(m-g),\ J(t)+Y(i)\}.
+$$
+左端外柱的全体可用 $X(m-g)$，也可以分成从未使用 $x$ 的组和使用过 $x$ 的组。由第 2 节可递推
+$$
+\begin{aligned}
+F_{j+1}(m)&=\min_{g,a,i}\{p+R(a)+c\},\\
+S_{j+1}(m)&=\min_{g,i,\ a=g}
+\{p+\max(X(m),D(g)+c,D(g)+J(t)+2i)\}.
+\end{aligned} \tag{3}
+$$
+第二式中右端全部在外，故 $a=g$，并可用区间右端倒放的 $X(m)$。左端在 $x$ 的盘可改用 $D(g)$，且所有 $i$ 枚访问过 $x$ 的外盘都必须离开。由此每个真实区间都在最小化范围内，逐段归纳即可。
+
+#### 4. 最末区间和新盘合计
+
+固定虚拟盘数 $d\ge1$，令
+$$
+B=64d-(b+2)\Phi_4(d),\qquad Z=32(27-d-r)_+.
+$$
+由[常规插入](research/next64/height-saving.md)及 $V_4(u)\ge\max(32u-480,64u-1344)$，有 $\Delta\ge B+Z$。在最后区间，另取 $1\le e\le\min(d,t)$，对上述整段不用 $x$ 的 $t$ 枚中任意 $e$ 枚作[后段并盘](research/next64/splice.md)。若它们最后区间内的费用为 $q_e$，则
+$$
+q_e+\Delta\ \ge\ 64e-(b+1)\Phi_4(e)+32(27-e-r)_+
+\ \ge\ 64e-(b+1)\Phi_4(e)+Z .
+$$
+其余 $t-e$ 枚可用 $J(t-e)$。于是把 $\Delta-B-Z$ 一并计入，末区间可将 $J(t)$ 加强为
+$$
+J_*(t)=\max\left(\{J(t)\}\ \cup\
+\{J(t-e)+64e-(b+1)\Phi_4(e)-B:1\le e\le\min(d,t)\}\right).
+$$
+令 $T(m)$ 为 $j=b$ 时式 (3) 第一行只在本次计算 $c$ 时将 $J$ 换成 $J_*$ 的值。设 $Q'$ 是所选 $m$ 枚从 $H$ 至终点的合计费用，则
+$$
+Q'+\Delta\ge T(m)+B+Z . \tag{4}
+$$
+先前任何一次递推都不使用 $J_*$。整条路径上的新盘费用只计了一次。
+
+#### 5. 截断和核验
+
+给定 $K$，取 $m=\min(k,K)$。若 $k+r\le K+27-d$，则 $Z\ge32(k-m)$。只要
+$$
+\max_{0\le m\le K}\{32m-1249-T(m)\}\le B, \tag{5}
+$$
+由 $Q\ge Q'$ 和式 (4) 即得式 (1)。各档整数结果为
+
+| $b$ | $d$ | $K$ | 式 (5) 左端 | $B$ | $K+27-d$ |
+|---:|---:|---:|---:|---:|---:|
+| 3 | 10 | 69 | 394 | 395 | 86 |
+| 4 | 10 | 68 | 335 | 346 | 85 |
+| 5 | 10 | 68 | 296 | 297 | 85 |
+| 6 | 6 | 64 | 235 | 248 | 85 |
+| 7 | 6 | 64 | 219 | 231 | 85 |
+| 8 | 6 | 64 | 204 | 214 | 85 |
+
+在仓库根目录分别运行 `python -B research/next64/check_height_split.py` 和 `python -B research/next64/check_height.py`。前者核对分配构造用到的四柱有限图，后者逐项递推并比较表中各值。[核验器](research/next64/check_height.py)中固定 $m,g,a$ 后按 $i$ 递增更新 $p$，每次纳入 $l=i$，故式 (2) 的全部候选都已覆盖。$\square$
 
 ## (b) 未证完或仅为猜测 · Open questions and evidence
 
