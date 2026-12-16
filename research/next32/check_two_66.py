@@ -88,24 +88,26 @@ def cases():
 
 
 def positions(pat, plan):
-    if len(pat) != 4 or len(plan) != 4 or min(pat) < 1:
-        raise ValueError("four blocks required")
-    if not plan[1] or not plan[2] or (not plan[0] and plan[1][0] != 1):
+    if len(pat) not in (4, 5) or len(plan) != len(pat) or min(pat) < 1:
+        raise ValueError("four or five blocks required")
+    tail = len(pat)-1
+    if not all(plan[1:tail]) or (not plan[0] and plan[1][0] != 1):
         raise ValueError("missing observation")
     for i, seq in enumerate(plan):
         if not seq:
             continue
-        if seq[0] not in ((3, 5) if i in (0, 3) else (1, 3, 5)):
+        if seq[0] not in ((3, 5) if i in (0, tail) else (1, 3, 5)):
             raise ValueError("first observation")
         if not all(b == a+2 for a, b in zip(seq, seq[1:])):
             raise ValueError("spacing")
-        if seq[-1] != 1 and seq[-1]+(1 if i == 3 else 2) > pat[i]:
+        if seq[-1] != 1 and seq[-1]+(1 if i == tail else 2) > pat[i]:
             raise ValueError("block too short")
-    return [(-1, 0)] + [(i, v) for i, seq in enumerate(plan) for v in seq] + [(4, 0)]
+    return [(-1, 0)] + [(i, v) for i, seq in enumerate(plan) for v in seq] + [(tail+1, 0)]
 
 
 def verify(pat, plan, split, weights):
     obs = positions(pat, plan)
+    tail = len(pat)-1
     end = len(obs)-1
     caps = {"n": 0}
     layer = {("H", 0): weights.get("n", 0)}
@@ -126,7 +128,8 @@ def verify(pat, plan, split, weights):
 
         def vacate(key, d):
             return (part(key+"one", 3, d == 1) + part(key+"3", 9, d <= 3)
-                    + part(key+"4", 21, max(0, 4-d)) + part(key+"8", 97, max(0, 8-d)))
+                    + part(key+"4", 21, max(0, 4-d)) + part(key+"8", 97, max(0, 8-d))
+                    + (part(key+"16", 369, 16-d) if key != "X" else 0))
 
         def xcost(q):
             return vacate("X", q)+part("X16", 369, 16-q)
@@ -135,13 +138,15 @@ def verify(pat, plan, split, weights):
             val = xcost(q) if v == "X" else 0
             if v == "F" or (v == "W" and not same and right != 0):
                 val += vacate("in"+v, m)
-            if u == "F" or (u == "W" and not same and left != 3):
+            if u == "F" or (u == "W" and not same and left != tail):
                 val += vacate("out"+u, m)
             if pre:
                 if right == 0 and v == "F":
                     val += part("preF", 1, m == 1)
                 if right == 1 and v != "X":
                     val += part("early"+v, 1 if pat[0] >= 3 else 2, m == 1)
+                    if pat[0] >= 5:
+                        val += part("early2", 9, m <= 2)
                 return val
             if m == 0 or u == v == "X" or (same and u == v == "W"):
                 return val
@@ -150,11 +155,14 @@ def verify(pat, plan, split, weights):
                 val += part(u+v+"two", 3, m == 2)
                 val += part(u+v+"4", 9, max(0, 4-m))
                 val += part(u+v+"8", 49, max(0, 8-m))
-            if v == "X":
-                val += part("toX4", 16, max(0, 4-m))+part("toX2", 5, m == 2)
+                val += part(u+v+"16", 209, 16-m)
+            if v == "X" or (u == "X" and v != "O"):
+                side = "toX" if v == "X" else "fromX"
+                val += part(side+"4", 16, max(0, 4-m))+part(side+"2", 5, m == 2)
+                val += part(side+"8", 84, max(0, 8-m))+part(side+"16", 340, 16-m)
             fx = int(u+v == "FX" and m == 1)
             if final:
-                if left != 3:
+                if left != tail:
                     if u != "X" and v == "O":
                         val += part("last", 2 if gap >= 1 else 3, m == 1)
                     if L:
@@ -193,13 +201,13 @@ def verify(pat, plan, split, weights):
                         if u == v == "X" and split and i == split+1:
                             continue
                         if not (fixed or (pre and right == 0 and v == "W")
-                                or (final and left == 3 and u+v == "WO")):
+                                or (final and left == tail and u+v == "WO")):
                             continue
                     if m == 1:
                         if fixed or (same and u == v == "F"):
                             continue
                         if not pre and not same and "X" not in (u, v):
-                            if (u == "F" and L and left != 3) or (v == "F" and R):
+                            if (u == "F" and L and left != tail) or (v == "F" and R):
                                 continue
                     put((v, q), value+fee(u, v, m, q))
         if split:
