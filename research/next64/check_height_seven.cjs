@@ -1,11 +1,13 @@
 "use strict";
-// Verification for height-seven.md. First run check_height_split.py.
+// Verification for height-seven.md and height-eight.md. First run check_height_split.py.
 const {max,min}=Math;
 const {row,phi4,phi3,pay,W,Z,prep,tail}=require("./check_height_budget.cjs");
 const M=83, CLIP=40, upper=k=>k===CLIP?Infinity:k;
-const b=7;
-const A=[0,7,13,13,18,19,20,21,25,26];
-const T=[0,6,6,11,12,13,13,17,18,19];
+function verify(b) {
+if (b!==7 && b!==8) throw Error("cover count");
+const extra=b===8 ? require("./check_virtual_six.cjs").fastVirtual(6) : ()=>0;
+const A=[0,7,13,13,18,19,20,21,25,26,27];
+const T=[0,6,6,11,12,13,13,17,18,19,19];
 // Use the prior block counts and new length to bound the number started.
 const add=row(CLIP,l=>row(26,p=>row(19,t=>{
     let val=p+1;
@@ -99,7 +101,7 @@ function solver(b) {
         const L=row(b+1,()=>2);
         function go(lo,hi) {
             boxes++;
-            const B=max(pay(6,r,b)+save6(hi),pay(10,r,b)+save10(hi));
+            const B=max(pay(6,r,b)+max(extra(hi,b),save6(hi)),pay(10,r,b)+save10(hi));
             if(r>=19 && hi.reduce((s,l)=>s+upper(l),0)<B+64*r-1344)return;
             const gap=32*M-1249-calc(lo)-B;
             if(!Number.isFinite(gap))throw Error("bad number");
@@ -123,3 +125,6 @@ function solver(b) {
 
 const solve=solver(b);
 for(let r=21;r>=18;r--)console.log("b",b,"r",r,"boxes",solve(r));
+}
+module.exports={verify};
+if(require.main===module) verify(7);
