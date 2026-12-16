@@ -356,5 +356,6 @@ function check(b,depth) {
     console.log(b,depth,revisit.length,reruns,leaves,last,visits);
 }
 
-for(const [b,depth] of [[9,10],[10,10],[11,11],[12,12],[13,7],[14,4],[15,3]])
+module.exports={edges};
+if(require.main===module)for(const [b,depth] of [[9,10],[10,10],[11,11],[12,12],[13,7],[14,4],[15,3]])
     check(b,depth);
