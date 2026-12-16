@@ -2,9 +2,9 @@
 
 **Research checkpoint · 2026-12-13** · First log assembled from the surviving files and a literature search. There was no earlier progress log in this directory. All original files have been preserved.
 
-**当前进度 · 2026-12-16。** 设 $N_p=\binom{p+1}3$，$N$ 为整塔盘数，$n=N-1$ 为疏散盘数。A14、A17、A18、A22、A24 给出至 $N_p+5$ 的推导。A25 将 $p\ge5$ 的候选证明范围推进到 $N_p+6$，其中六柱 39、40、41 盘分别为 273、289、305 步。A19–A20 给出五柱至 35 盘的计算机辅助证明稿。A23 提供该证明中有限计算的纸笔替代。A36 给出五柱整塔至 56 盘的合并稿。A37 至 A57 把五柱候选证明推进到 84 盘。A58–A60 记录复审。A61 至 A99 推进到整塔 94 盘。A21 对更一般的分组给出条件性下界。新增推导尚未形式化或经同行评审，未核实优先权。
+**当前进度 · 2026-12-16。** 设 $N_p=\binom{p+1}3$，$N$ 为整塔盘数，$n=N-1$ 为疏散盘数。A14、A17、A18、A22、A24 给出至 $N_p+5$ 的推导。A25 将 $p\ge5$ 的候选证明范围推进到 $N_p+6$，其中六柱 39、40、41 盘分别为 273、289、305 步。A19–A20 给出五柱至 35 盘的计算机辅助证明稿。A23 提供该证明中有限计算的纸笔替代。A36 给出五柱整塔至 56 盘的合并稿。A37 至 A57 把五柱候选证明推进到 84 盘。A58–A60 记录复审。A61 至 A105 推进到整塔 96 盘。A21 对更一般的分组给出条件性下界。新增推导尚未形式化或经同行评审，未核实优先权。
 
-**阅读顺序。** 从[原有 Lean 证明的中文还原](Frame-Stewart-Lean-2026-12-08/Frame-Stewart-H1-完整中文证明.md)开始，再看[五柱至 35 盘的完整研究稿](research/五柱汉诺塔-至35盘的最优性证明.md)及 A23。要继续研究一般柱数，先读 A15 和[各组用柱齐全的证明](research/general/所有组用柱齐全的斜率八.md)，再读[第四个相邻盘数](research/general/第四个相邻盘数.md)、[第五个相邻盘数](research/general/第五个相邻盘数-候选.md)和[第六个相邻盘数](research/general/第六个相邻盘数-候选.md)。五柱方向续读 A26–A99 和 D25。
+**阅读顺序。** 从[原有 Lean 证明的中文还原](Frame-Stewart-Lean-2026-12-08/Frame-Stewart-H1-完整中文证明.md)开始，再看[五柱至 35 盘的完整研究稿](research/五柱汉诺塔-至35盘的最优性证明.md)及 A23。要继续研究一般柱数，先读 A15 和[各组用柱齐全的证明](research/general/所有组用柱齐全的斜率八.md)，再读[第四个相邻盘数](research/general/第四个相邻盘数.md)、[第五个相邻盘数](research/general/第五个相邻盘数-候选.md)和[第六个相邻盘数](research/general/第六个相邻盘数-候选.md)。五柱方向续读 A26–A105 和 D27。
 
 **Scope.** Ordinary unrestricted Hanoi moves on the complete graph of pegs. A move transfers one top disk onto an empty peg or a larger disk. The search covered the algorithm, exact ranges, lower bounds, critical configurations, computational verification and closely related claimed proofs. It used the supplied documents, journal and author pages, arXiv and public formalizations. This is a dated search record, with no claim of exhaustive coverage or priority.
 
@@ -8813,6 +8813,76 @@ node research/next64/check_height_activation.cjs
 
 这就排除了五次与六次覆盖。$\square$
 
+### A105. 五柱整塔至 96 盘的合并论证
+
+这是我的推断，不是文献里的原话。详见[独立稿](research/next64/五柱至96盘.md)。
+
+#### 1. 结论
+
+令 $d_5(N)$ 为五柱整塔最少步数。候选结论为
+$$
+ d_5(N)=128N-7937\qquad (84\le N\le96).
+$$
+
+| 整塔盘数 $N$ | 84 | 85 | 86 | 87 | 88 | 89 | 90 | 91 | 92 | 93 | 94 | 95 | 96 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 疏散最少步数 $V_5(N-1)$ | 1407 | 1471 | 1535 | 1599 | 1663 | 1727 | 1791 | 1855 | 1919 | 1983 | 2047 | 2111 | 2175 |
+| 整塔最少步数 $d_5(N)$ | 2815 | 2943 | 3071 | 3199 | 3327 | 3455 | 3583 | 3711 | 3839 | 3967 | 4095 | 4223 | 4351 |
+
+把 $n$ 盘从起柱 $A$ 疏散到指定三根允许柱，最少步数记为 $V_5(n)$。整塔最大盘首动前和末动后分别给一次疏散，反过来可以先疏散、再移动最大盘、交换两根禁柱后倒放。因此
+$$
+ d_5(n+1)=2V_5(n)+1.
+$$
+
+#### 2. 新斜率的归纳目标
+
+前稿已给全局下界 $V_5(n)\ge32n-1249$。设
+$$
+ V_5(n)\ge64n-3905
+ \tag{1}
+$$
+在 $n\le95$ 中有反例，取盘数最少者及其一条最短路径。由两条直线在 $n=83$ 相交，$84\le n\le95$。每盘至多走 63 步，否则删去这一盘就得到更小反例。
+
+终态非空允许柱的底盘中，取最早完成最后一次移动的盘，记为 $D_*$，该步为 $H:u_0\to x$。截至该步已经启动的盘必是最小的某 $k+1$ 枚，除 $D_*$ 外其余 $k$ 枚为旧盘。没有启动的 $r$ 枚为新盘，故 $k+r=n-1\le94$。在 $H$ 后，新盘都比 $D_*$ 大，不能再用 $x$，因而构成四柱疏散。$H$ 以前含该步的路径长度为 $P$，以后旧盘、新盘的费用分别为 $Q,L$。第 $k+1$ 枚盘首动前，较小 $k$ 枚已完成一次疏散，故
+$$
+ P\ge1+V_5(k)\ge1+\max(32k-1249,64k-3905).
+$$
+记 $\Delta=L-64r+1344$。若能证
+$$
+ Q+\Delta\ge32k-1249,
+ \tag{2}
+$$
+则 $P+Q+L\ge 64k+64r-3841=64n-3905$。零次或一次覆盖还允许把 $H$ 时回到 $A$ 的旧盘数从前段另计，这时直接使用相应分支的总费用结论。
+
+#### 3. 穷尽覆盖次数
+
+将另两根允许柱记为 $y,z$，$y$ 是新盘较早末用者。未使用视为在 $H$ 末用。从首个新盘动作起扫描至 $y$ 末用当步。每次用齐四根外柱 $A,B,y,z$ 就记一次覆盖，并把完成动作同时作为下一次扫描的首步。没有动作时覆盖数取零。记总数为 $b$。
+
+| $b$ | 数学论证 | 已足够的条件 |
+|---|---|---|
+| 0 | [尾段补盘和静止盘递推](research/next64/zero.md) | 最少盘数反例，不限制 $n$ |
+| 1 | [一次覆盖的两块拼接与费用](research/next64/one.md) | 最少盘数反例，不限制 $n$ |
+| 2 | [小新盘数的权重](research/next64/two.md)与[两次覆盖的逐步预算](research/next64/height-two-all.md) | 最少盘数反例，不限制 $n$ |
+| 3、4 | [块长范围和预算](research/next64/height-budget.md) | 最少盘数反例，不限制 $n$ |
+| 5 至 8 | [双向区间费用](research/next64/height-edge.md) | $k+r\le94$ |
+| 9 及以上 | [永久底段和来访盘](research/next64/persistent-94.md) | $k+r\le94$ |
+
+前两行排除相应的最小反例。第三行在 $r\le11$ 时用十五步权重，其余使用区间预算。三、四次覆盖同样用至多 83 枚旧盘，配合前段的两条下界排除反例。最后两行直接给 (2)。相关递推见[盘数递推](research/next64/height.md)、[一般区间](research/next64/persistent-extra.md)、[反向合并](research/next64/height-tail.md)和[永久底段](research/next64/persistent.md)。其共同输入为[三目标分配上界](research/next64/height-split.md)、[后段并盘](research/next64/splice.md)与[短块节省](research/next64/height-saving.md)。四柱费用使用 [Bousch 的四柱定理](https://www.imo.universite-paris-saclay.fr/~thierry.bousch/preprints/)及 [Grosu 引理 12、16](https://arxiv.org/pdf/1508.04272)。各行的覆盖范围都包括本文的 $n,k+r$，故不存在反例。
+
+#### 4. 整塔构造与未证区间
+
+对于 $83\le n\le119$，取 $a=\max(56,n-35)$，$v=n-a$。先在五柱将最小 $a$ 枚转移到一根允许柱，再在其余四柱疏散 $v$ 枚。此处 $56\le a\le84$，$27\le v\le35$。已知构造的总费用为
+$$
+ (64a-2561)+(64v-1344)=64n-3905.
+$$
+结合 (1) 即得表中全部等式。$\square$
+
+这个构造对整塔 120 盘给出 7423 步上界。96 盘以后，本文的分支范围还不齐全，构造本身不能给出最少步数。
+
+#### 5. 如何复核
+
+仓库根目录运行 **python -B research/check/verify_96.py**，需 Python 3 和 Node.js，不要开启 Python 的优化模式。该[总核验程序](research/check/verify_96.py)依次运行至 84 盘的核验、分支用到的整数计算和构造公式检查。三目标分配用四柱小图广度优先搜索，低覆盖部分用路径权重或状态递推，九次以上部分核对 255 组参数。程序不遍历整个五柱汉诺塔图。路径切分、投影条件、分组下界和递推为何覆盖所有合法路径，均依赖上述数学证明。
+
 ## (b) 未证完或仅为猜测 · Open questions and evidence
 
 ### B1. Main problem and the stronger set conjecture
@@ -9144,3 +9214,7 @@ A99 的分支中，三四次覆盖最先遇到限制。尝试将两次覆盖的�
 ### D26. 斜率 64 尚余的中间分支
 
 A63–A64、A100、A102、A101 已在最少盘数反例的假设下排除 $b\le4$ 或 $b\ge16$。集中检查 $5\le b\le15$，每个分支用至多 83 枚旧盘。
+
+### D27. 从 97 盘继续
+
+A105 给出至 96 盘的合并稿。结合 A104，余下需要核对的是七至十五次覆盖。继续研究按入柱顺序截断路径的办法，目标为一般斜率。
