@@ -2,9 +2,9 @@
 
 **Research checkpoint · 2026-12-13** · First log assembled from the surviving files and a literature search. There was no earlier progress log in this directory. All original files have been preserved.
 
-**当前进度 · 2026-12-16。** 设 $N_p=\binom{p+1}3$，$N$ 为整塔盘数，$n=N-1$ 为疏散盘数。A14、A17、A18、A22、A24 给出至 $N_p+5$ 的推导。A25 将 $p\ge5$ 的候选证明范围推进到 $N_p+6$，其中六柱 39、40、41 盘分别为 273、289、305 步。A19–A20 给出五柱至 35 盘的计算机辅助证明稿。A23 提供该证明中有限计算的纸笔替代。A27、A29 把五柱候选证明推进到 40 盘。A21 对更一般的分组给出条件性下界。新增推导尚未形式化或经同行评审，未核实优先权。
+**当前进度 · 2026-12-16。** 设 $N_p=\binom{p+1}3$，$N$ 为整塔盘数，$n=N-1$ 为疏散盘数。A14、A17、A18、A22、A24 给出至 $N_p+5$ 的推导。A25 将 $p\ge5$ 的候选证明范围推进到 $N_p+6$，其中六柱 39、40、41 盘分别为 273、289、305 步。A19–A20 给出五柱至 35 盘的计算机辅助证明稿。A23 提供该证明中有限计算的纸笔替代。A27、A29 及后续至 A32 把五柱候选证明推进到 41 盘。A21 对更一般的分组给出条件性下界。新增推导尚未形式化或经同行评审，未核实优先权。
 
-**阅读顺序。** 从[原有 Lean 证明的中文还原](Frame-Stewart-Lean-2026-12-08/Frame-Stewart-H1-完整中文证明.md)开始，再看[五柱至 35 盘的完整研究稿](research/五柱汉诺塔-至35盘的最优性证明.md)及 A23。要继续研究一般柱数，先读 A15 和[各组用柱齐全的证明](research/general/所有组用柱齐全的斜率八.md)，再读[第四个相邻盘数](research/general/第四个相邻盘数.md)、[第五个相邻盘数](research/general/第五个相邻盘数-候选.md)和[第六个相邻盘数](research/general/第六个相邻盘数-候选.md)。五柱方向续读 A26–A29 和 D11。
+**阅读顺序。** 从[原有 Lean 证明的中文还原](Frame-Stewart-Lean-2026-12-08/Frame-Stewart-H1-完整中文证明.md)开始，再看[五柱至 35 盘的完整研究稿](research/五柱汉诺塔-至35盘的最优性证明.md)及 A23。要继续研究一般柱数，先读 A15 和[各组用柱齐全的证明](research/general/所有组用柱齐全的斜率八.md)，再读[第四个相邻盘数](research/general/第四个相邻盘数.md)、[第五个相邻盘数](research/general/第五个相邻盘数-候选.md)和[第六个相邻盘数](research/general/第六个相邻盘数-候选.md)。五柱方向续读 A26–A32 和 D12。
 
 **Scope.** Ordinary unrestricted Hanoi moves on the complete graph of pegs. A move transfers one top disk onto an empty peg or a larger disk. The search covered the algorithm, exact ranges, lower bounds, critical configurations, computational verification and closely related claimed proofs. It used the supplied documents, journal and author pages, arXiv and public formalizations. This is a dated search record, with no claim of exhaustive coverage or priority.
 
@@ -1390,6 +1390,52 @@ $$
 
 $b=3$ 时，首行给 $\Omega-97\le23+E=\Delta$。$b=4,5,6,7$ 时，(7) 依次给 $\Delta\ge18,13,8,7$。$8\le b\le11$ 时 $\Delta\ge3$，$b\ge12$ 时 $\Delta\ge0$。均得 (2)，故 (1) 成立。$\square$
 
+### A32. 五柱整塔 41 盘（2026-12-16）
+
+这是我的推断，不是文献里的原话。见[合并稿](research/next/五柱41盘-合并证明.md)，其中低覆盖和高覆盖分支的独立证明均附链接。
+
+#### 1. 要证的数值
+
+沿用前稿的 $n=N-1$ 和 $V_5(n)$。要证明 $d_5(41)=543$，只需证明 $V_5(40)=271$。把最小 20 盘移到一根允许柱，花 111 步，余下 20 盘作四柱疏散，花 $V_4(20)=160$ 步。这给出 271 步的上界。
+
+反设有更短路径，取最短的一条。依前稿第 2 节，每盘至多走十五步，全体最大盘只走一步。最早定底的一柱记为 $x$，定底时刻为 $H$。除定底盘外，有 $k$ 枚旧盘及 $r=39-k$ 枚新盘。沿用 $P\ge8k-96$、$M=P+Q+L$ 及覆盖数 $b$ 的定义。
+
+#### 2. 四类路径
+
+**零次覆盖。** [零覆盖的改进](research/next/zero-40.md)第 1–4 节给 $M\ge271$。其关键是在第一批新盘中最大盘首动时，将旧盘按三根可用柱分组。中间柱的前后直达数给 $3$ 或 $4$ 步改进。其余两组若在未计方向费用不足四步，则至少一组的静止小盘限制另一组的可用柱，改用四柱下界补足四步。
+
+**一次覆盖。** 设 $t_1$ 是完成覆盖的时刻。记在 $t_1$ 两根空闲外柱上的旧盘中，$H$ 至 $t_1$ 只走一步的有 $I$ 枚，$t_1$ 后只走一步的有 $J$ 枚。两段每枚外盘各至少走一步。在 $x$ 上的盘倒放至 $H$，按 $4s-21$ 计费，故
+$$
+ Q\ge4k-21-I-J .
+$$
+由[首块长度引理](research/next/two-41.md)第 2 节和[末段直达分析](research/next/two-short.md)第 4 节，$I\le4,\ J\le5$。首块长度为 $u$ 时，$I\le 2+(3-u)_+$。令
+$$
+ A=(I-2)_+,\qquad B=(J-3)_+.
+$$
+
+先插入三枚或六枚最小盘，在三个块前各作一次整塔转移，得到 $L\ge8r-39$ 或 $16r-115$。这里分别用 $V_4(r+3)\ge8(r+3)-48$ 及 $V_4(r+6)\ge16(r+6)-160$。
+
+若 $u=1$ 或 $t_1=T$，单动作块使插入费用分别节省至少 2、10 步。于是
+$$
+ L-12r\ge\max(-4r-37,4r-105)\ge-69 .
+$$
+最后一步用 $r\le8$ 或 $r\ge9$。因 $A+B\le4$，这至少为 $-75+A+B$。
+
+否则 $u\ge2,t_1<T$，有 $A,B\le1$。若 $A=1$ 则首块仅两步，前两次转移分别可省至少 1、5 步。若 $B=1$ 则 $J=4$，按末段直达分析，第二块未用柱在尾段也始终未用且不是允许柱。虚拟盘原可一直停在那里，最后只需将塔疏散到 $y,z$，以 $V_4(3)=4,V_4(6)=12$ 替代 $5,17$，分别省 1、5 步。前一修改仍将盘聚到指定柱，故两处可相加。因此
+$$
+ L-12r\ge \max(-4r-39,4r-115)+A+B\ge-75+A+B .
+$$
+这里用 $r\le9$ 或 $r\ge10$。两种情形都有 $I+J\le5+A+B$，所以
+$$
+ M\ge 8k-96+4k-26+12r-75=12n-209=271 .
+$$
+
+**两次覆盖。** [两次覆盖的对半加权](research/next/two-41.md)第 1–4 节给 $M\ge16n-369=271$。该论证同时适用于 $n=41$ 的这一分支。
+
+**至少三次覆盖。** [三次及更多覆盖的纸笔稿](research/next/forty-many.md)逐项给出 $M\ge271$，其中 $b\ge12$ 的部分引用[有序落位稿](research/next/ordered.md)的小枚举。还可以独立使用[统一轨迹估计](research/next/trajectories.md)式 (1)。当 $k\le34$ 时，它与 $P\ge8k-96$ 直接给出所需界。当 $k>34$ 时，对较小盘数用归纳界 $P\ge16k-368$，并用 $Q+L-16r+160\ge175$ 即得。后者有[整数证书](research/next/trajectory_weights.txt)、[逐盘枚举](research/next/check_trajectories.py)及[动态规划交叉复核](research/check/verify_trajectories_dp.py)。
+
+四种情形均矛盾，故 $V_5(40)=271$。用整塔恒等式得 $d_5(41)=2\cdot271+1=543$。$\square$
+
 ## (b) 未证完或仅为猜测 · Open questions and evidence
 
 ### B1. Main problem and the stronger set conjecture
@@ -1601,3 +1647,7 @@ A27 之后，尝试在 $b$ 较大时直接证明 $Q\ge8k-97$。只保留旧盘�
 ### D11. 五柱整塔 41 盘
 
 A29 后，$n=40$ 的四柱拆分构造给总疏散费 $111+160=271$，即整塔 543 步。继续按 A29 的覆盖数核对。优先改进一至两次覆盖时切点外盘的费用及可节省的虚拟转移。长期目标是 $34\le n\le55$ 的整段等号，尚未证明。
+
+### D12. 低覆盖分支的剩余范围
+
+A31 已将斜率 16 的问题限制到 $b\le2$。对零次覆盖，比较第一批首动切点前后两组静止盘的大小。一次覆盖要判断最多能有几枚新盘，尤其是 $r=8,9$。两次覆盖中研究相邻两段能否同时存在相反方向的直达盘，并使用切点的有理权重。
