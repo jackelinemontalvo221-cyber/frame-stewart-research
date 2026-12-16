@@ -1684,6 +1684,58 @@ python -B research/check/verify_56.py
 
 权重文件分别为[两次覆盖](research/next/two_trajectory_weights.txt)和[至少三次覆盖](research/next/trajectory_weights.txt)。它们的正确性只需检查非负性、整数内积和右侧上限。无需信任寻找权重的线性规划软件。上述命令不枚举全部五柱路径，也不验证文字中的逻辑归约。建议先独立核对第 3 节的切分、零覆盖稿第 5 节的分堆和两次覆盖稿第 4 节的各列上限，再复算有限部分。
 
+### A37. 五柱疏散斜率 32 的三至九次覆盖（2026-12-16）
+
+[分支稿](research/next32/middle-56.md)。这是我的推断，不是文献里的原话。本节依赖 A36。
+
+#### 1. 旧盘数的系数
+
+要证明五柱疏散 $M\ge32n-1249$。在最早固定底盘处切分，仍有 $k+r=n-1,\ M=P+Q+L,\ P\ge16k-368$。令
+$$
+ \Omega=8k-Q,\qquad \Delta=L-16r+160 .
+$$
+当
+$$
+ \Omega-97\le \Delta+8(75-n-r) \tag{1}
+$$
+时，上述三段相加即得所求。这里 $\Delta$ 仍以四柱斜率 16 为基准。
+
+取 $3\le b\le9$，令 $s=\min(b,8)$。用[至少三次覆盖稿](research/next/trajectories.md)的全部逐盘约束，保留全体 $k$ 枚旧盘中 $H$ 后走至多七步的盘。其他盘各自对 $\Omega$ 的贡献非正。保留盘数上限以 $k$ 代替 34。若 $s=3$，原加权表最末两列改用 $I_1+I_3\le8$ 和 $I_2\le4$，因为每对起终柱只可能用一次，首块的直达也至多四枚。这样无需再为两列预留额外节省。
+
+记 $R_s$ 为该表按上述方式改动末两列、盘数暂取 34 的上限向量。令 $w_{sj}$ 为[权重文件](research/next/trajectory_weights.txt)中相应行各权重除以分母的向量，$c_{sj}$ 为其中盘数列的系数。逐盘不等式没有改变，按实际路径的最小塔高区间 $j$ 相加，得到
+$$
+ \Omega-97\le
+ F_b(k):=\max_{1\le j\le s}\left\lfloor
+ w_{sj}\cdot R_s-97+c_{sj}(k-34)
+ \right\rfloor . \tag{2}
+$$
+取整成立是因为左边为整数，$k<34$ 时同样适用。
+
+#### 2. 与插盘下界比较
+
+在四柱路径中插入 $t$ 枚最小盘，[按块移动](research/next/new-old-small.md)得
+$$
+ \Delta\ge D_b(r):=\max_{t\in\{0,1,3,6\}}
+ \left\{\frac{\Phi_4(r+t+1)-1}{2}-(b+2)\Phi_4(t)-16r+160\right\}.
+$$
+以 [Bousch 四柱定理](https://www.imo.universite-paris-saclay.fr/~thierry.bousch/preprints/)计算疏散费用。在 $0\le r<n$ 逐项取
+$$
+ \min_r \big(D_b(r)+8(75-n-r)-F_b(n-1-r)\big)
+$$
+得到下表。横线表示此处没有利用这个估计排除该组。
+
+| $b$ | $n=56$ | 57 | 58 | 59 |
+|---:|---:|---:|---:|---:|
+| 3 | 27 | 18 | 9 | 0 |
+| 4 | 30 | 22 | 14 | 5 |
+| 5 | 24 | 16 | 8 | 0 |
+| 6 | 16 | 8 | 0 | — |
+| 7 | 18 | 10 | 2 | — |
+| 8 | 19 | 11 | 3 | — |
+| 9 | 14 | 6 | — | — |
+
+[逐项有理数复核](research/next32/check_middle.py)读取原有证书，核对 (1)、(2) 与直接相加所得差值。表中有数字的范围全部满足 (1)，从而达到 $M\ge32n-1249$。$\square$
+
 ## (b) 未证完或仅为猜测 · Open questions and evidence
 
 ### B1. Main problem and the stronger set conjecture
