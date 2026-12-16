@@ -141,9 +141,9 @@ def capacities(obs):
     return caps
 
 
-def verify(tag, j, w):
+def verify(tag, j, w, blocks=5):
     end = len(tag)
-    assert tag[0] == tag[-1] == "+" and tag.count("+") == 5 and set(tag) <= {"+", "-"}
+    assert tag[0] == tag[-1] == "+" and tag.count("+") == blocks and set(tag) <= {"+", "-"}
     assert 1 <= j < end
     assert set(w) <= set(capacities([1 if t == "+" else -1 for t in tag]))
     assert min(w.values()) > 0
