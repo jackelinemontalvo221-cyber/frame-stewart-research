@@ -4,6 +4,17 @@
 
 **2026 年 12 月 16 日的五柱进展**　[35 至 56 盘的总稿](research/五柱汉诺塔-至56盘的最优性证明.md)和[整塔至 84 盘的续稿](research/next32/五柱至84盘-合并证明.md)给出五柱最优性的计算机辅助候选证明。在 $35\le N\le56$ 时得到 $d_5(N)=32N-769$。在 $56\le N\le84$ 时得到 $d_5(N)=64N-2561$，其中 84 盘为 2815 步。各稿列有复现命令。完整的五柱猜想仍未解决。
 
+### 84 盘证明的复审
+
+复审分为[基础引理与 35、56 盘](research/audit84/base.md)、[新盘投影与分块](research/audit84/new.md)、[旧盘计数与两至四次覆盖](research/audit84/paths.md)、[共同切分与五次以上覆盖](research/audit84/high.md)。复审补写了截断及换柱条件，未发现推翻所审主结论的错误。程序核对的是各引理化出的有限问题，路径论证仍需同行审查。
+
+~~~sh
+python -B research/check/verify_84.py
+python -B research/audit84/check_new.py
+python -B research/audit84/check_paths.py
+node research/audit84/check_high.mjs
+~~~
+
 ## 阅读顺序
 
 1. [完整中文证明](Frame-Stewart-Lean-2026-12-08/Frame-Stewart-H1-完整中文证明.md)从原始 Lean 代码还原数学论证，附[上游来源、版本与许可](Frame-Stewart-Lean-2026-12-08/README.md)。R1 和 H1 给出 $p\ge5$、$N\le\binom{p+1}3$ 时的最优性。
