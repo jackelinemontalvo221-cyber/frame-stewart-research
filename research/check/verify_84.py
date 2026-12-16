@@ -8,8 +8,15 @@ from verify_40 import recurrence
 
 def check():
     base = Path(__file__).resolve().parents[1]
-    for script in ("check/verify_67.py", "next32/check_three_many.py",
-                   "next32/check_three_86.py"):
+    # Rerun the base checks and the final cases directly. Intermediate
+    # extensions through 63, 65 and 67 disks have separate scripts.
+    for script in ("covers/phase_bound.py", "check/verify_56.py",
+                   "next32/check_zero_all.py", "next32/check_one_all.py",
+                   "next32/check_two_all.py", "next32/check_two_long.py",
+                   "next32/check_three_small.py", "next32/check_three13.py",
+                   "next32/check_three_still.py", "next32/check_three_many.py",
+                   "next32/check_three_86.py", "next32/check_four_all.py",
+                   "next32/check_five_seven.py", "next32/check_high_all.py"):
         print("Running", script, flush=True)
         subprocess.run([sys.executable, "-B", str(base / script)], check=True)
 
