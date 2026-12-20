@@ -10,6 +10,7 @@
 .codex/
 .agents/
 .vscode/
+/local-verify/
 __pycache__/
 *.pyc
 Thumbs.db

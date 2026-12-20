@@ -2,9 +2,11 @@
 
 **Research checkpoint · 2026-12-13** · First log assembled from the surviving files and a literature search. There was no earlier progress log in this directory. All original files have been preserved.
 
-**当前进度 · 2026-12-16。** 设 $N_p=\binom{p+1}3$，$N$ 为整塔盘数，$n=N-1$ 为疏散盘数。A14、A17、A18、A22、A24 给出至 $N_p+5$ 的推导。A25 将 $p\ge5$ 的候选证明范围推进到 $N_p+6$，其中六柱 39、40、41 盘分别为 273、289、305 步。A19–A20 给出五柱至 35 盘的计算机辅助证明稿。A23 提供该证明中有限计算的纸笔替代。A36 给出五柱整塔至 56 盘的合并稿。A37 至 A57 把五柱候选证明推进到 84 盘。A58–A60 记录复审。A61 至 A112 推进到整塔 120 盘。A116 给出一般情形的条件归约，A120 推进到整塔 121 盘。A21 对更一般的分组给出条件性下界。新增推导尚未形式化或经同行评审，未核实优先权。
+**2026 年 12 月 20 日核验**　[agolkjaoi 的外部 Lean 证明](https://github.com/agolkjaoi/frame-stewart-lean/tree/b9e78a11649fbbb41541add27ec144b9d1f06642)已在本机重编译，并通过导出证明重放与独立题面检查。对于普通全连通汉诺塔，任意 $p\ge3$、任意盘数 $N$ 均有 $d_p(N)=\Phi_p(N)$，其中 $\Phi$ 是 Frame–Stewart 构造费用。参见[核验报告和复现步骤](research/2026-12-20/README.md)、[中文数学证明](research/2026-12-20/towers.md)和[独立 Lean 题面](research/2026-12-20/CheckStatement.lean)。本仓库贡献的是复核、数学重述和交叉检查。 见 A121、B11、C15、D31。以下保留各日期的历史状态。
 
-**阅读顺序。** 从[原有 Lean 证明的中文还原](Frame-Stewart-Lean-2026-12-08/Frame-Stewart-H1-完整中文证明.md)开始，再看[五柱至 35 盘的完整研究稿](research/五柱汉诺塔-至35盘的最优性证明.md)及 A23。要继续研究一般柱数，先读 A15 和[各组用柱齐全的证明](research/general/所有组用柱齐全的斜率八.md)，再读[第四个相邻盘数](research/general/第四个相邻盘数.md)、[第五个相邻盘数](research/general/第五个相邻盘数-候选.md)和[第六个相邻盘数](research/general/第六个相邻盘数-候选.md)。五柱方向续读 A26–A120 和 D30。
+**历史进度 · 2026-12-16。** 设 $N_p=\binom{p+1}3$，$N$ 为整塔盘数，$n=N-1$ 为疏散盘数。A14、A17、A18、A22、A24 给出至 $N_p+5$ 的推导。A25 将 $p\ge5$ 的候选证明范围推进到 $N_p+6$，其中六柱 39、40、41 盘分别为 273、289、305 步。A19–A20 给出五柱至 35 盘的计算机辅助证明稿。A23 提供该证明中有限计算的纸笔替代。A36 给出五柱整塔至 56 盘的合并稿。A37 至 A57 把五柱候选证明推进到 84 盘。A58–A60 记录复审。A61 至 A112 推进到整塔 120 盘。A116 给出一般情形的条件归约，A120 推进到整塔 121 盘。A21 对更一般的分组给出条件性下界。新增推导尚未形式化或经同行评审，未核实优先权。
+
+**历史稿阅读顺序。** 从[原有 Lean 证明的中文还原](Frame-Stewart-Lean-2026-12-08/Frame-Stewart-H1-完整中文证明.md)开始，再看[五柱至 35 盘的完整研究稿](research/五柱汉诺塔-至35盘的最优性证明.md)及 A23。要继续研究一般柱数，先读 A15 和[各组用柱齐全的证明](research/general/所有组用柱齐全的斜率八.md)，再读[第四个相邻盘数](research/general/第四个相邻盘数.md)、[第五个相邻盘数](research/general/第五个相邻盘数-候选.md)和[第六个相邻盘数](research/general/第六个相邻盘数-候选.md)。五柱方向续读 A26–A120 和 D30。
 
 **Scope.** Ordinary unrestricted Hanoi moves on the complete graph of pegs. A move transfers one top disk onto an empty peg or a larger disk. The search covered the algorithm, exact ranges, lower bounds, critical configurations, computational verification and closely related claimed proofs. It used the supplied documents, journal and author pages, arXiv and public formalizations. This is a dated search record, with no claim of exhaustive coverage or priority.
 
@@ -10680,6 +10682,18 @@ $$
 
 程序核验整数递推和有限分支。路径投影、状态含义、归纳前提仍须按文稿检查。
 
+### A121. 外部一般定理的复核（2026 年 12 月 20 日）
+
+**来源与范围。** [agolkjaoi 的 Lean 工程](https://github.com/agolkjaoi/frame-stewart-lean/tree/b9e78a11649fbbb41541add27ec144b9d1f06642)给出所有 $p\ge3$、$n\ge0$ 的 $H_p(n)=\Phi_p(n)$。此外，起点、终点任意且每盘至少移动一次时，最少步数在 $n<p-1$ 时为 $n$，在 $n\ge p-1$ 时为 $(\Phi_p(n)+2p-1)/4$。这些是外部定理。四篇中文重述合起来给出完整推导，各章附原文行号。
+
+1. [整塔稿第 1 至 5 节](research/2026-12-20/towers.md)只用分割上界和二项式恒等式构造供给引理的路径。
+2. [窗口引理](research/2026-12-20/window.md)从实际盘组的合法路径推出删去一枚盘时的局部不等式。两个窗口端点共用一步时，间隙的一单位余量正好抵掉这一步的重复计数。
+3. [区间链](research/2026-12-20/chain.md)给出两种可能。保持整条路径的动作词而严格降低秩，或删除最小盘，令词长与总费用之和至少降低 $2^{t+1}$。
+4. [按盘数与秩的归纳](research/2026-12-20/upgrade.md)从 $K_0(p)=K_t(0)=0$ 和 $K_{t+1}(p+1)=K_{t+1}(p)+2K_t(p+1)+p$ 得到任意全动路径长 $m\ge 2^tn-K_t(p)$。
+5. [整塔稿第 6 至 10 节](research/2026-12-20/towers.md)把任何整塔路径节省的 $d>0$ 步带入更大盘数 $N$ 的全动路径，导出 $\Phi_p(N)+2p-1\le4m\le\Phi_p(N)+2p-1-2d$，矛盾。再按偏移量分配完成全动上界，处理零盘和首段。
+
+**本机证据。** [复算记录](research/2026-12-20/README.md)列出固定版本、内核重放和公理。另写的[核验文件](research/2026-12-20/CheckStatement.lean)重新定义柱顶、一步移动、整塔路径和只允许正分割的递推，证明与源命题的对应，明确给出五柱结论。其最优性部分调用外部证明。旧稿的有限递推没有参与这里的证明。
+
 ## (b) 未证完或仅为猜测 · Open questions and evidence
 
 ### B1. Main problem and the stronger set conjecture
@@ -10745,6 +10759,12 @@ A85 至 A88 不依赖五柱有限盘数的下界，A89 以它们得到相对误�
 ### B10. 120 盘以后
 
 A112 给出了全域斜率 64 的计算机辅助候选证明。斜率 128 尚缺对一般旧盘集和所有覆盖次数的排除。五柱任意盘数的精确等式仍未解决。
+
+### B11. 2026 年 12 月 20 日的外部证明与审查范围
+
+[agolkjaoi 的初版存档](https://doi.org/10.5281/zenodo.25256920)标注 2026 年 12 月 16 日发布。[Palomar v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000099&version=1) 于 12 月 19 日登记，采用 [941154e](https://github.com/agolkjaoi/frame-stewart-lean/tree/941154e5b43051f800da2db9b5345c36c0b02c5d)。[后续提交](https://github.com/agolkjaoi/frame-stewart-lean/compare/941154e5b43051f800da2db9b5345c36c0b02c5d...b9e78a11649fbbb41541add27ec144b9d1f06642)只修订了 README。另见 [Formal Conjectures 议题 10826](https://github.com/google-deepmind/formal-conjectures/issues/10826)与 [Left to Solve 移植请求](https://github.com/lefttosolve2/open-math-agents/pull/324545)。检索时这两项仍开放。移植文件不作为本次编译对象。
+
+本次核验只涉及普通全连通、不同大小、单步移动一个顶盘、费用为一的整塔转移及原工程的全动路径定理。本仓库此前按覆盖次数推进的证明与外部证明独立。即使最终公式相同，旧稿中每个辅助引理的有效性仍需分开审查。作者优先权与期刊同行评审情况未核实。
 
 ## (c) 已排除的思路 · Excluded arguments
 
@@ -10877,6 +10897,10 @@ $$
 ### C14. 只取前 31 个区间的局限
 
 A120 中若对 $b\ge30$ 只取 $F_{31}$ 和 $I(0,r,0)$，则 $r=32,\ldots,38$ 仍分别缺 $33,65,97,129,94,62,30$ 步。它们是估计差额，不能视为存在可行路径。第 4 节用永久底段及未来来访的约束补足了这七项。
+
+### C15. 不把旧版的说明顺序当作 Lean 的依赖顺序
+
+[Palomar 审查记录](https://data.palomar-registry.org/entries/PALOMAR-2026-12-19-000099-v1.json)提示初版 README 的同盘数说明与主证明顺序不同。若先假设整塔最优再反推同盘数公式，就不能用这个公式证回整塔最优。核验时沿源码的增盘构造追踪到全动路径下界，不需假定整塔最优。若另行独立证明截取不等式，同盘数比较也成立，见 A121 整塔稿第 8 节。
 
 ## (d) 下一步计划 · Next step
 
@@ -11039,3 +11063,7 @@ A116 只需对指数 $a=6,\ldots,255$ 分别建立从 $2^a$ 到 $2^{a+1}$ 的全
 ### D30. 新斜率与有限归约
 
 A120 把第一个待证盘数移到 122。先对 $V_5(121)\ge3967$ 逐项检查一次覆盖的上限和区间分拆，再考虑用同一参数递推涵盖到 165 盘。一般情形仍需缩小 A116 的充分上限或补齐其有限前提。
+
+### D31. 本次工作止于验证
+
+五柱任意盘数已经由 A121 所核验的外部定理覆盖。D30 是此前独立路线的历史计划。本次没有把外部证明归入本项目原创成果，也没有继续逐盘攻关。

@@ -1,0 +1,138 @@
+Local verification 2026-12-20
+agolkjaoi/frame-stewart-lean b9e78a11649fbbb41541add27ec144b9d1f06642
+Lean 4.36.0 / lean4lean d0d21c1f65677ea6b6cbf302e3c5f4b5d55c1436
+Selected local outputs. In control.log, rejection of the altered copy is expected.
+
+[core-audit.log]
+Hanoi.frame_stewart_exact (p n : Nat) (hp : 3 ≤ p) (a b : Fin p) (ab : a ≠ b) :
+  (∃ ms,
+      Hanoi.LegalPath (fun x => a) ms ∧ (Hanoi.run (fun x => a) ms = fun x => b) ∧ ms.length = Hanoi.frameStewart p n) ∧
+    ∀ (ms : List (Hanoi.Move n p)),
+      Hanoi.LegalPath (fun x => a) ms → (Hanoi.run (fun x => a) ms = fun x => b) → Hanoi.frameStewart p n ≤ ms.length
+Hanoi.frameStewart_recurrence : Hanoi.FrameStewartRecurrence Hanoi.frameStewart
+Hanoi.grosu_exact (p n : Nat) (hp : 3 ≤ p) :
+  ∃ f,
+    (if n < p - 1 then f = n else 4 * f = Hanoi.frameStewart p n + 2 * p - 1) ∧
+      (∃ c ms, Hanoi.LegalPath c ms ∧ (∀ (j : Fin n), Hanoi.Essential.Visits ms j) ∧ ms.length = f) ∧
+        ∀ (c : Hanoi.Board n p) (ms : List (Hanoi.Move n p)),
+          Hanoi.LegalPath c ms → (∀ (j : Fin n), Hanoi.Essential.Visits ms j) → f ≤ ms.length
+'Hanoi.Replay.AllPegWitness.upgrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.AllPegWitness.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.frameStewart_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.frame_stewart_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.grosu_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_five_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[core-replay.log]
+replaying HanoiAllExact with --fresh
+
+[core-export.log]
+Lean default kernel accepts the solution
+
+[statement.log]
+'Arxiv.«2505.12941».frame_stewart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameStewart.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentAudit.nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentAudit.all_pegs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentAudit.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[solution-export.log]
+Lean default kernel accepts the solution
+
+[audit-export.log]
+Lean default kernel accepts the solution
+
+[control.log]
+Unchanged proof accepted
+Lean default kernel rejects the solution: while replaying declaration 'FrameStewart.optimal':
+(kernel) declaration type mismatch, 'FrameStewart.optimal' has type
+  Type
+but it is expected to have type
+  forall (p : Nat) (n : Nat), (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3)) p) -> (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) n) -> (forall (s : Fin p) (t : Fin p), (Ne.{1} (Fin p) s t) -> (IsLeast.{0} Nat instLENat (Arxiv.2505.12941.transferLengths p n s t) (Arxiv.2505.12941.frameStewart p n)))
+
+Negative control passed
+
+[recheck.log]
+HanoiAllExact 0 checked 24 declarations
+HanoiAllPegWitness 0 checked 90 declarations
+HanoiBousch 0 checked 91 declarations
+HanoiEssential 0 checked 152 declarations
+HanoiEvacuation 0 checked 84 declarations
+HanoiFivePeg 0 checked 12 declarations
+HanoiFourPeg 0 checked 144 declarations
+HanoiFrameLevels 0 checked 90 declarations
+HanoiGrosu 0 checked 104 declarations
+HanoiGrosuCut 0 checked 67 declarations
+HanoiGrosuFour 0 checked 44 declarations
+HanoiIntervalBag 0 checked 93 declarations
+HanoiIntervalBound 0 HanoiIntervalBound:thmDecl _private.HanoiIntervalBound.0.Hanoi.IntervalBound.checked_rows: lean4lean took 1176 checked 89 declarations
+HanoiIntervalChain 0 checked 50 declarations
+HanoiIntervalUpgrade 0 checked 13 declarations
+HanoiIntervalWalk 0 checked 30 declarations
+HanoiIntervalWindow 0 checked 52 declarations
+HanoiPreparation 0 checked 13 declarations
+HanoiPropagation 0 checked 166 declarations
+HanoiReplay 0 checked 75 declarations
+HanoiReplayBalance 0 checked 13 declarations
+HanoiReplayClip 0 checked 63 declarations
+HanoiReplayCut 0 checked 117 declarations
+HanoiReplayEarly 0 checked 31 declarations
+HanoiReplayEvents 0 checked 22 declarations
+HanoiReplayFive 0 checked 38 declarations
+HanoiReplayFiveCases 0 checked 38 declarations
+HanoiReplayFiveExact 0 checked 10 declarations
+HanoiReplayFocus 0 checked 28 declarations
+HanoiReplayFour 0 checked 50 declarations
+HanoiReplayFourExact 0 checked 25 declarations
+HanoiReplayGates 0 checked 42 declarations
+HanoiReplayGather 0 checked 54 declarations
+HanoiReplayGeneral 0 checked 79 declarations
+HanoiReplayGeometry 0 checked 65 declarations
+HanoiReplayLast 0 checked 15 declarations
+HanoiReplayLine 0 checked 43 declarations
+HanoiReplayMixed 0 checked 39 declarations
+HanoiReplayObservation 0 checked 45 declarations
+HanoiReplayPrefix 0 checked 38 declarations
+HanoiReplayRecover 0 checked 40 declarations
+HanoiReplayRegular 0 checked 36 declarations
+HanoiReplayRoute 0 checked 37 declarations
+HanoiReplaySavings 0 checked 28 declarations
+HanoiReplaySelect 0 checked 64 declarations
+HanoiReplaySupport 0 checked 12 declarations
+HanoiReplayThree 0 checked 33 declarations
+HanoiReplayTower 0 checked 25 declarations
+HanoiReplayTransfer 0 checked 13 declarations
+HanoiReplayWindow 0 checked 44 declarations
+HanoiRoundTrip 0 checked 101 declarations
+HanoiTowerClip 0 checked 44 declarations
+HanoiTracking 0 checked 168 declarations
+Solution 0 checked 59 declarations
+
+[statement-recheck.log]
+checked 31 declarations
+
+[towers.log]
+Constants for p=0..14, t=0..13 and split costs for p=3..12, n=0..220 passed.
+All concrete extension and clipping examples passed.
+p n level e FS(n) N FS(N) Gamma(N) Gamma(n)
+5 27 4 7 223 42 575 146 58
+5 120 8 0 7423 165 18943 4738 1858
+5 121 8 1 7679 166 19455 4866 1922
+5 122 8 2 7935 167 19967 4994 1986
+5 165 9 0 18943 220 47103 11778 4738
+Both exact minima checked by BFS for p=3..5, n=0..6.
+
+[window.log]
+request words 4681 walks 4665
+one-sided projections 14568 windows 2592273 shared deletion 139872
+Each test used weights (1, 2, 4, 8)
+
+[chain.log]
+pair words: 364
+essential words including optional prefix and empty word: 1093
+t bags divisions absorbed_halves active idle
+0 18001 2040 1032 48846 321
+1 18001 2040 1032 48846 321
+2 18001 2040 1032 48846 321
+3 18001 2040 1032 48846 321
+4 18001 2040 1032 48846 321
