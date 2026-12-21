@@ -1,6 +1,6 @@
 # 多柱汉诺塔与 Frame–Stewart 猜想
 
-**最优路径结构研究 · 2026 年 12 月 21 日**　从[五柱的严格下降证明](research/paths/next/descent.md)到[九柱的收塔递推](research/paths/next/nine.md)，对 $5\le p\le9$ 已给出所有盘数的中点分类。当 $N\ge\binom p2$，每条最短路的中点都按连续盘号成塔。五柱 98 盘和 120 盘分别有 96 个和 6 个带标号中点。[研究总览](research/paths/README.md)列出一般柱数的有限归约、小盘数分类、稳定性与整路计数。[复审报告](research/paths/next/review.md)记录了对早期证明的独立检查。这些结构推导尚未经同行评审或 Lean 形式化。
+**最优路径结构研究 · 2026 年 12 月 21 日**　[任意柱数统一证明](research/paths/next/all.md)给出所有 $p\ge3$ 的中点结构。当 $N\ge\binom p2$，每条最短路的中点都按连续盘号成塔。当 $N\ge\binom{p+1}3$，每组在下一组底盘首动前已经归齐。五柱 98 盘和 120 盘分别有 96 个和 6 个带标号中点。参见[研究总览](research/paths/README.md)、[较小盘数分类](research/paths/short.md)和[早期证明复审](research/paths/next/review.md)。结构推导尚未经同行评审或完整 Lean 形式化。
 
 本仓库记录多柱汉诺塔最短路径的研究。用 $p$ 表示柱数，$N$ 表示整塔盘数，$n=N-1$ 表示疏散盘数。把 $n$ 枚盘从同一根柱上移开，最终让起柱和另一根指定柱都为空，所需最少步数记为 $V_p(n)$。整塔最短距离满足 $d_p(N)=2V_p(N-1)+1$。
 

@@ -1,6 +1,6 @@
 # Frame–Stewart optimality for five or more pegs
 
-**最优路径结构研究 · 2026 年 12 月 21 日**　[总览与证明索引](research/paths/README.md)收录[复审记录](research/paths/next/review.md)和 A151–A157。对 $p=5,\ldots,9$，每条最短路在 $N\ge\binom p2$ 时均按连续盘号成塔。见[五柱一般证明](research/paths/next/descent.md)至[九柱证明](research/paths/next/nine.md)。五柱 98 盘有 96 个带标号中点，120 盘有 6 个。任意固定柱数只剩有限多层需要处理。参见 B18、D37。结构结论尚未经同行评审或 Lean 形式化。
+**最优路径结构研究 · 2026 年 12 月 21 日**　[任意柱数统一证明](research/paths/next/all.md)及[研究总览](research/paths/README.md)。对 $p\ge3$，每条最短整塔路径在 $N\ge\binom p2$ 时均按连续盘号成塔，在 $N\ge\binom{p+1}3$ 时每组均在下一组底盘首动前停稳。五柱 98 盘有 96 个带标号中点，120 盘有 6 个。见[复审记录](research/paths/next/review.md)及 A151–A158、B18。结构结论是研究稿，尚未经同行评审或完整 Lean 形式化。
 
 **Research checkpoint · 2026-12-13** · First log assembled from the surviving files and a literature search. There was no earlier progress log in this directory. All original files have been preserved.
 
@@ -10916,6 +10916,12 @@ $$
 
 **这是我的推断，不是文献里的原话。** [两个引理的完整证明](research/paths/next/two-cuts.md)。若 $\ell\ge5$ 时第一组错位，删去 $1,\ldots,g$ 后倒放余盘，启动余量 $D$ 至少为 $p-1$。否则各反向柱对区间都用遍全部柱，连同起始星形段给 $\rho\le g-t$。选首次归柱最晚的一枚跟踪或同时插入始终在外的盘，扣除其余盘的归柱和让位，得 $\rho\ge\lambda-2+g-t$，矛盾。再按后段一步盘的起讫位置分类，或在盘 $g$ 归柱前跟随它搬虚拟塔，或在最终最大错位盘留在组柱期间跟随挡住它的大盘，可得 $B\ge 2g-t+\mu-1$。如果 $g\le p-1$，切口补塔只需 $2g-t$ 步，因此 $g\ge p$。
 
+### A158. 任意柱数的连续分组、停稳时刻与柱对顺序
+
+**这是我的推断，不是文献里的原话。** [统一证明全文](research/paths/next/all.md)。对任何 $p\ge3$，自 $N=\binom p2$ 起每条最短整塔路径的每座中点塔都按连续盘号分组，组长恰由 A122 以后的柱底区间与总和条件给出。自 $N=\binom{p+1}3$ 起，每组在下一组底盘首动前已全部停稳。低于连续性门槛时使用[短段判据](research/paths/short.md)。
+
+证明从截取后的最短全动路径 $W$ 出发。若第二组底盘首动时最大在外盘为 $g>0$，它日后必进第一组柱，否则重排其相对大小并删去前缀可缩短 $W$。于是 $B\ge g$。在第一组底盘首动时，按上一层归纳把外盘分回若干初塔。若比某初塔底盘大的外盘来访，取最大者，把它在 $W$ 的初态改到该柱并删去到访为止的动作，仍全动，矛盾。故每座初塔有相应的柱数限制。对每塔数底盘首动前的半程、已回柱大盘从后倒读的半程和其余盘在每个完整柱对区间的强制步数，总得 $B\le g$。取等要求初塔底盘一步直达，前 $g$ 枚此后每段各动一步，必在内外之间换侧。第四段起完整段数是奇数，故到切口时它们应全在组柱上，矛盾。第三段直接逐初柱计费，取等时若中点仍错位，给内盘插一枚新最小盘只需一步，违反全动增量。最后用本层第一组最短转移的两半及各内组终柱星形构出下一层所需的柱对顺序，归纳无须一般柱对链不等式。
+
 ## (b) 未证完或仅为猜测 · Open questions and evidence
 
 ### B1. Main problem and the stronger set conjecture
@@ -11014,7 +11020,7 @@ B14、B16 已由 A134、A139 解决。五柱 84 至 120 盘中，A150 尚余 $70
 
 ### B18. 任意柱数的中间分段
 
-B17 中五柱问题由 A152 解决，六柱由 A153 解决，七柱由 A154 解决，八柱由 A155 解决，九柱由 A156 解决。剩余任务是对 $p\ge10,\ell\ge5$ 且 $s_p(\ell)>2^{\ell-3}$ 的分段，排除第一组错位或提供反例。对任意固定柱数，这只有有限多分段，尚无统一证明。
+A152–A156 先处理了五至九柱。A158 进一步给出全部柱数、全部高段的统一证明。本条原有的中点连续性问题在研究稿中已解决。需要对新的归纳和起点修改独立复核，检查较低分段能否精确确定下一组底盘首动后仍未归位的盘。
 
 ## (c) 已排除的思路 · Excluded arguments
 
