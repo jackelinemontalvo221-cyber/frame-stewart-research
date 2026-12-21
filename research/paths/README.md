@@ -48,8 +48,8 @@ $$
 |---|---|---|
 | $N\le p-1$ | 全部小盘各占一柱 | [唯一性](stability.md) |
 | $p-1\le N\le\binom p2$ | 设 $c_i$ 为按底盘递增的第 $i$ 根柱的高度。指定中点可达当且仅当各柱非空且 $b_{p+1-i}-\sum_{k<i}c_k\le p-i$。当 $p\le N<\binom p2$ 时存在盘 1、2 从未在辅助柱相聚的最短路 | [逐盘判据和生成规则](short.md) |
-| $\binom p2\le N\le\binom{p+1}3$ | 必为连续组 | [一次盘与两次盘](clip/rigidity.md) |
-| $\binom{p+1}3\le N\le\binom{p+2}4$ | 必为连续组，下一柱底启动后，上组每枚盘至多再动一次 | [主证明](clip/level4.md)和[另一证法](chain/layer4.md) |
+| $\binom p2\le N\le\binom{p+1}3$ | 必为连续组 | [一次盘与两次盘](clip/rigidity.md)、[精确延迟量](next/delay.md) |
+| $\binom{p+1}3\le N\le\binom{p+2}4$ | 必为连续组，下一柱底启动时，上组已停稳 | [早期证明](clip/level4.md)和[统一证明](next/all.md) |
 | $N=s_p(\ell),\ \ell\ge3$ | 必为连续组，只能相邻组交错，逐组停稳时刻有上界 | [再次截取](clip/breakpoints.md) |
 | $\ell\ge3$，盘数距所在段任一端点至多三盘 | 必为连续组。文中还有对单个分组表的更强判据 | [额外盘](extra-disk.md)与[插回缺盘](high/three.md) |
 | 四柱任意 $N\ge6$ | 必为连续组。三角数盘量只有两个带标号中点，其余有四个 | [四柱证明及 22 个整数的计数递推](four.md) |
