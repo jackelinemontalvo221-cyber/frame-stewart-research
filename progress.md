@@ -1,6 +1,6 @@
 # Frame–Stewart optimality for five or more pegs
 
-**最优路径结构研究 · 2026 年 12 月 21 日**　[五柱一般证明](research/paths/next/descent.md)覆盖所有 $N\ge10$ 盘的连续分组。98 盘有 96 个带标号中点，120 盘有 6 个。任意固定柱数只剩有限多层需要处理。[上轮复审](research/paths/next/review.md)另列文献核对和复算结果。参见 A151–A152、B18、D36 与[总览](research/paths/README.md)。结构证明尚未经同行评审或 Lean 形式化。
+**最优路径结构研究 · 2026 年 12 月 21 日**　[五柱一般证明](research/paths/next/descent.md)覆盖所有 $N\ge10$ 盘的连续分组。[六柱一般证明](research/paths/next/six.md)覆盖所有 $N\ge15$ 盘。98 盘有 96 个带标号中点，120 盘有 6 个。任意固定柱数只剩有限多层需要处理。[上轮复审](research/paths/next/review.md)另列文献核对和复算结果。参见 A151–A153、B18、D36 与[总览](research/paths/README.md)。结构证明尚未经同行评审或 Lean 形式化。
 
 **Research checkpoint · 2026-12-13** · First log assembled from the surviving files and a literature search. There was no earlier progress log in this directory. All original files have been preserved.
 
@@ -10892,6 +10892,12 @@ $$
 
 固定 $g=G(H)$，每次下降前 $1,\ldots,g$ 同时在外，故每个全柱对区间中它们都要移动，只走一步的盘不能同时有入组柱和出组柱两个方向，否则对应的一对柱始终有一根被占。因此每段至少走 $2g-(p-3)$ 步。起柱星形段至少走 $2g-\binom{p-1}2$ 步。共有 $\mu-1$ 个全柱对区间，$\lambda=2\mu=2^{\ell-2}$。删掉这 $g$ 枚再倒放，得它们的总步数加 $B$ 至多 $\lambda g$，故 $B\le\binom{p-1}2+(\mu-1)(p-3)$。五柱 $\ell\ge5$ 时这至多 $3\mu$，与三单位预算引理矛盾。结合低段，五柱所有 $N\ge10$ 盘均按连续盘号成塔。对固定任意 $p$，$s_p(\ell)\le 2^{\ell-3}$ 时仅由严格下降即可得到结论，至多余有限多层。
 
+### A153. 同柱起点与六柱一般情形
+
+**这是我的推断，不是文献里的原话。** [六柱证明](research/paths/next/six.md)。令 $g=G(H)$，$h$ 为 $H$ 时在外盘数。前 $g$ 盘在 $H$ 后全要动，在 $H$ 前又各已走至少 $\mu$ 步，故 $\Gamma_p(g)\le B\le\mu h$。若上个分段已经分类，比较 A152 的上界与 $\Gamma_p(s_p(\ell-2))$，得前 $g$ 枚在 $H_p$ 时同柱。最低层 $\ell=5$ 先允许至多 $p-4$ 枚在塔外，再计首段得到同样结论。首段一步盘至多 $p-2$ 枚，故 $B\le(p-3)\mu+1$。
+
+将 $E$ 切成 $c$ 个完整覆盖段，插入一枚及两枚新盘给 $x+c\ge2\mu$、$x+3c\ge4\mu$。若首次独留发生在第 $j$ 个切口，删掉独留盘倒放，由它此前的 $\mu$ 步得 $j\ge\mu$。逐段计起点在外盘的第一步和另一步离柱，是否独留都得到 $B\ge3\mu+h-1$，于是 $h\ge4$ 且 $B\ge3\mu+3$。六柱上界为 $3\mu+1$，矛盾。按分段归纳再用 A152，六柱 $N\ge15$ 全部连续分组。
+
 ## (b) 未证完或仅为猜测 · Open questions and evidence
 
 ### B1. Main problem and the stronger set conjecture
@@ -10990,7 +10996,7 @@ B14、B16 已由 A134、A139 解决。五柱 84 至 120 盘中，A150 尚余 $70
 
 ### B18. 任意柱数的中间分段
 
-B17 中五柱问题由 A152 解决。剩余任务是对 $p\ge6,\ell\ge5$ 且 $s_p(\ell)>2^{\ell-3}$ 的分段，排除第一组错位或提供反例。对任意固定柱数，这只有有限多分段，尚无统一证明。
+B17 中五柱问题由 A152 解决，六柱由 A153 解决。剩余任务是对 $p\ge7,\ell\ge5$ 且 $s_p(\ell)>2^{\ell-3}$ 的分段，排除第一组错位或提供反例。对任意固定柱数，这只有有限多分段，尚无统一证明。
 
 ## (c) 已排除的思路 · Excluded arguments
 
