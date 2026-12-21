@@ -1,6 +1,6 @@
 # Frame–Stewart optimality for five or more pegs
 
-**最优路径结构研究 · 2026 年 12 月 21 日**　[任意柱数统一证明](research/paths/next/all.md)及[研究总览](research/paths/README.md)。对 $p\ge3$，每条最短整塔路径在 $N\ge\binom p2$ 时均按连续盘号成塔，在 $N\ge\binom{p+1}3$ 时每组均在下一组底盘首动前停稳。五柱 98 盘有 96 个带标号中点，120 盘有 6 个。见[复审记录](research/paths/next/review.md)及 A151–A162、B19。[连续中点必要性已通过 Lean 核验](research/paths/formal/README.md)。研究稿尚未经同行评审。
+**最优路径结构研究 · 2026 年 12 月 21 日**　[任意柱数统一证明](research/paths/next/all.md)及[研究总览](research/paths/README.md)。对 $p\ge3$，每条最短整塔路径在 $N\ge\binom p2$ 时均按连续盘号成塔，在 $N\ge\binom{p+1}3$ 时每组均在下一组底盘首动前停稳。五柱 98 盘有 96 个带标号中点，120 盘有 6 个。见[复审记录](research/paths/next/review.md)及 A151–A163、B19。[中点分类与五柱计数已通过 Lean 核验](research/paths/formal/README.md)。研究稿尚未经同行评审。
 
 **Research checkpoint · 2026-12-13** · First log assembled from the surviving files and a literature search. There was no earlier progress log in this directory. All original files have been preserved.
 
@@ -10943,6 +10943,10 @@ $$
 
 **这是我的推断，不是文献里的原话。** [形式化说明](research/paths/formal/README.md)和[整塔总定理](research/paths/formal/Main.lean)。给定 $p=i+3$、$N\ge\binom p2$、起终柱不同、合法的整塔转移和对所有同端点合法路径的长度极小性，证明最大盘恰在正中移动一次，各辅助柱恰持有非空连续盘段，组长满足 A158 的式 (1)。完整证明从 [Global.levels](research/paths/formal/Induction.lean) 追溯。关键是内盘投影先只继承截取等号。第一组归齐后，才从两个费用下界相加取等恢复投影最短性。首批完整核验共 23 个模块，Lean4Lean 逐模块检查 1029 项声明，选定 76 项通过依赖公理检查和内核重放。复现程序及最新日志见形式化说明。
 
+### A163. 中点可达性与五柱任意分段的计数已形式化
+
+**这是我的推断，不是文献里的原话。** [Converse.realized](research/paths/formal/Converse.lean) 对任意允许的标签与长度给出最短整路。[同码当且仅同盘面](research/paths/formal/Unique.lean)结合[编码计数](research/paths/formal/CountFive.lean)，推出[五柱实际盘面数](research/paths/formal/Positions.lean)。在 $98\le N\le112$ 为 96，在 $113\le N\le120$ 为 $6(241-2N)$。公理、Lean4Lean 逐模块复查及 98 项声明导出重放通过。本项只计算中点。
+
 ## (b) 未证完或仅为猜测 · Open questions and evidence
 
 ### B1. Main problem and the stronger set conjecture
@@ -11045,7 +11049,7 @@ A152–A156 先处理了五至九柱。A158 进一步给出全部柱数、全部
 
 ### B19. 统一定理的形式化范围
 
-A160 的截取与归纳缺口已由 A162 补齐。中点实现、全部组的停稳界和中点计数的机器证明单列，不由中点必要性直接推出。
+A160 的截取与归纳缺口已由 A162 补齐。中点实现和五柱中点计数见 A163。全部组的停稳界与任意柱数的计数单列。
 
 ## (c) 已排除的思路 · Excluded arguments
 

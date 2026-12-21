@@ -32,11 +32,16 @@ TARGETS = {
     "Splice": ["joined"],
     "Terms": ["parent"],
     "Father": ["grow", "early", "layout"],
-    "Base": ["tight", "ordered", "pattern", "initial"],
+    "Base": ["tightAt", "tight", "ordered", "pattern", "initial"],
     "Joining": ["make", "Joint.stage"],
     "Induction": ["settle", "extend", "rows", "levels"],
     "Endpoints": ["occupied", "ranks", "slice", "exactColumns"],
     "Main": ["midpoint", "minimum_iff", "ofLeastLength"],
+    "Five": ["sizes", "levelSeven", "five_98_120", "five_98", "five_120"],
+    "Converse": ["Admissible.ofExact", "Admissible.cell", "assemble", "half", "extend", "realized"],
+    "CountFive": ["codes", "triples98", "triples120"],
+    "Unique": ["uniqueColumns", "sameCodes"],
+    "Positions": ["count", "countFive", "count98to120", "count98", "count120"],
 }
 
 
@@ -75,7 +80,8 @@ def main():
         for module, targets in TARGETS.items():
             run("lean", "-t0", "-DwarningAsError=true", "-R", HERE,
                 "-o", out / (module + ".olean"), HERE / (module + ".lean"))
-            namespace = {"Gather": "GatherStage", "Induction": "Global"}.get(module, module)
+            namespace = {"Gather": "GatherStage", "Induction": "Global",
+                         "Five": "FivePegs", "Unique": "Converse"}.get(module, module)
             names.extend("Hanoi.Replay." + namespace + "." + a for a in targets)
             if args.lean4lean:
                 run(args.lean4lean.resolve(), module)

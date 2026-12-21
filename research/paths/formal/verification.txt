@@ -35,7 +35,7 @@ checked 12 declarations
 compiled Terms
 checked 22 declarations
 compiled Father
-checked 107 declarations
+checked 108 declarations
 compiled Base
 checked 31 declarations
 compiled Joining
@@ -45,6 +45,16 @@ checked 42 declarations
 compiled Endpoints
 checked 14 declarations
 compiled Main
+checked 14 declarations
+compiled Five
+checked 73 declarations
+compiled Converse
+checked 76 declarations
+compiled CountFive
+checked 10 declarations
+compiled Unique
+checked 24 declarations
+compiled Positions
 'Hanoi.Replay.Visitor.record_move_is_last' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hanoi.Replay.Visitor.no_heavier_visitors' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hanoi.Replay.Shortcut.parked' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -104,6 +114,7 @@ compiled Main
 'Hanoi.Replay.Father.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hanoi.Replay.Father.early' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hanoi.Replay.Father.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Base.tightAt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hanoi.Replay.Base.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hanoi.Replay.Base.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hanoi.Replay.Base.pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -121,5 +132,26 @@ compiled Main
 'Hanoi.Replay.Main.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hanoi.Replay.Main.minimum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hanoi.Replay.Main.ofLeastLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.FivePegs.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.FivePegs.levelSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.FivePegs.five_98_120' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.FivePegs.five_98' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.FivePegs.five_120' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Converse.Admissible.ofExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Converse.Admissible.cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Converse.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Converse.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Converse.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Converse.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.CountFive.codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.CountFive.triples98' depends on axioms: [propext, Quot.sound]
+'Hanoi.Replay.CountFive.triples120' depends on axioms: [propext, Quot.sound]
+'Hanoi.Replay.Converse.uniqueColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Converse.sameCodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Positions.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Positions.countFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Positions.count98to120' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Positions.count98' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Positions.count120' depends on axioms: [propext, Classical.choice, Quot.sound]
 Lean default kernel accepts the solution
-kernel replay passed for 76 declarations
+kernel replay passed for 98 declarations

@@ -54,7 +54,7 @@ theorem ordered (h : MetricHalf 0 P X m xs)
   obtain ⟨Y, _, _, all⟩ := home (ofShortest h.last h.idle h.legal large h.value) large
   exact Columns.three lo hi all
 
-private theorem price (u : Nat) :
+theorem price (u : Nat) :
     distance 0 (u+1) = 2*distance 0 u + 1 := by
   have := Nat.two_pow_pos u
   rw [threeValue, threeValue, Nat.pow_succ]
@@ -414,20 +414,22 @@ private theorem toPrefix {d : Fin n} {pre tail : List (Move n 3)}
 
 /-- The active suffix and the pattern through its first action.
 The extra coverage on the suffix is needed only for metric halves. -/
-theorem tight (h : Half 0 P X m xs) (ht : 3 ≤ t)
+theorem tightAt {d : Fin n} {pre tail : List (Move n 3)}
+    (cut : ThreeCut P X Y m d xs pre tail)
+    (h : Half 0 P X m xs) (ht : 3 ≤ t)
     (lo : start 0 t ≤ n) (hi : n ≤ start 0 (t+1)) :
     let w := word (fun _ => P) (xs ++ [(m,X)])
-    ∃ a V, a < w.length ∧ Active 0 n (fun _ => True) w a V ∧
+    let a := pre.length
+    ∃ V, a < w.length ∧ Active 0 n (fun _ => True) w a V ∧
       Pattern (read (w.take (a+1))) (fun _ => True) P (2^(t-3)-1) 0 (a+1) ∧
       (distance 0 n = 2*xs.length+1 → Full (read w) (fun _ => True) a w.length) := by
   rw [start] at lo hi
-  obtain ⟨d,Y,pre,tail,cut⟩ := threeCut h (by omega)
   have rank := cut.rank
   obtain ⟨first,letters⟩ := toPrefix h cut
   have lt : pre.length < (word (fun _ => P) (xs ++ [(m,X)])).length := by
     rw [cut.eq]
     simp
-  refine ⟨_,_,lt,cut.active,?_,?_⟩
+  refine ⟨_,lt,cut.active,?_,?_⟩
   · have pat := pattern (t := t-1) first (by omega)
       (by rw [start]; omega) (by rw [start]; omega)
     dsimp only at pat
@@ -436,6 +438,15 @@ theorem tight (h : Half 0 P X m xs) (ht : 3 ≤ t)
   · intro cost
     exact full ⟨h.last,h.idle,h.legal,cost⟩ (by omega)
       (by rw [show n-1 = d.val+1 by omega,cut.price])
+
+theorem tight (h : Half 0 P X m xs) (ht : 3 ≤ t)
+    (lo : start 0 t ≤ n) (hi : n ≤ start 0 (t+1)) :
+    let w := word (fun _ => P) (xs ++ [(m,X)])
+    ∃ a V, a < w.length ∧ Active 0 n (fun _ => True) w a V ∧
+      Pattern (read (w.take (a+1))) (fun _ => True) P (2^(t-3)-1) 0 (a+1) ∧
+      (distance 0 n = 2*xs.length+1 → Full (read w) (fun _ => True) a w.length) := by
+  obtain ⟨d,Y,pre,tail,cut⟩ := threeCut h (by rw [start] at lo; omega)
+  exact ⟨pre.length, tightAt cut h ht lo hi⟩
 
 private theorem firstEdge {p : Nat} {A D E : Fin p} {d : Fin n}
     {ys as bs : List (Move n p)}
