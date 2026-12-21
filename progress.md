@@ -1,6 +1,6 @@
 # Frame–Stewart optimality for five or more pegs
 
-**最优路径结构研究 · 2026 年 12 月 21 日**　[五柱一般证明](research/paths/next/descent.md)覆盖所有 $N\ge10$ 盘的连续分组。[六柱一般证明](research/paths/next/six.md)覆盖所有 $N\ge15$ 盘。98 盘有 96 个带标号中点，120 盘有 6 个。任意固定柱数只剩有限多层需要处理。[上轮复审](research/paths/next/review.md)另列文献核对和复算结果。参见 A151–A153、B18、D36 与[总览](research/paths/README.md)。结构证明尚未经同行评审或 Lean 形式化。
+**最优路径结构研究 · 2026 年 12 月 21 日**　[五柱一般证明](research/paths/next/descent.md)覆盖所有 $N\ge10$ 盘的连续分组。[六柱一般证明](research/paths/next/six.md)覆盖所有 $N\ge15$ 盘，[七柱证明](research/paths/next/neighbors.md)覆盖所有 $N\ge21$ 盘。98 盘有 96 个带标号中点，120 盘有 6 个。任意固定柱数只剩有限多层需要处理。[上轮复审](research/paths/next/review.md)另列文献核对和复算结果。参见 A151–A154、B18、D36 与[总览](research/paths/README.md)。结构证明尚未经同行评审或 Lean 形式化。
 
 **Research checkpoint · 2026-12-13** · First log assembled from the surviving files and a literature search. There was no earlier progress log in this directory. All original files have been preserved.
 
@@ -10898,6 +10898,10 @@ $$
 
 将 $E$ 切成 $c$ 个完整覆盖段，插入一枚及两枚新盘给 $x+c\ge2\mu$、$x+3c\ge4\mu$。若首次独留发生在第 $j$ 个切口，删掉独留盘倒放，由它此前的 $\mu$ 步得 $j\ge\mu$。逐段计起点在外盘的第一步和另一步离柱，是否独留都得到 $B\ge3\mu+h-1$，于是 $h\ge4$ 且 $B\ge3\mu+3$。六柱上界为 $3\mu+1$，矛盾。按分段归纳再用 A152，六柱 $N\ge15$ 全部连续分组。
 
+### A154. 相邻区间的一步盘约束与七柱一般情形
+
+**这是我的推断，不是文献里的原话。** [证明](research/paths/next/neighbors.md)。对 $H$ 时在外的 $h$ 枚，记 $c=p-3$，$z_i$ 为第 $i$ 个完整柱对区间中 $2h$ 减去它们的步数。入柱一步盘不能占段首最大在外盘所在柱，故至多 $c-1$ 枚。若有 $c$ 枚出柱一步盘，前段不可能有入柱一步盘。否则固定的最大在外盘须在两段交界附近占过三根不同的柱，三柱都避开这 $c$ 枚的终柱，违反柱数。若前段也有出柱一步盘，在最大盘首次归位前，恰走两步并归位的盘须避开一步盘的落柱与归位盘的来柱，故 $z_{i-1}\le1$。将 $z_i=c$ 与左邻配对，就得 $\sum z_i\le(p-4)(\mu-1)+1$。星形段各至少一步，倒放其余盘得 $B-h\le\sum z_i$，而 A153 给 $B-h\ge3\mu-1$。七柱矛盾，故 $N\ge21$ 全部按连续组分类。
+
 ## (b) 未证完或仅为猜测 · Open questions and evidence
 
 ### B1. Main problem and the stronger set conjecture
@@ -10996,7 +11000,7 @@ B14、B16 已由 A134、A139 解决。五柱 84 至 120 盘中，A150 尚余 $70
 
 ### B18. 任意柱数的中间分段
 
-B17 中五柱问题由 A152 解决，六柱由 A153 解决。剩余任务是对 $p\ge7,\ell\ge5$ 且 $s_p(\ell)>2^{\ell-3}$ 的分段，排除第一组错位或提供反例。对任意固定柱数，这只有有限多分段，尚无统一证明。
+B17 中五柱问题由 A152 解决，六柱由 A153 解决，七柱由 A154 解决。剩余任务是对 $p\ge8,\ell\ge5$ 且 $s_p(\ell)>2^{\ell-3}$ 的分段，排除第一组错位或提供反例。对任意固定柱数，这只有有限多分段，尚无统一证明。
 
 ## (c) 已排除的思路 · Excluded arguments
 
