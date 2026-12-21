@@ -105,6 +105,40 @@ def check(p, n, moves, end):
             h = moves.index((b, 0, col))
             tail = Counter(d for d, x, y in moves[h:] if low < d <= b)
             assert Counter(tail.values()) == Counter({1: q - 1, 2: r - q + 1})
+        if levels:
+            assert all(comb(l + q - 4, q - 2) <= r <= comb(l + q - 3, q - 2)
+                       for l in levels)
+        if q > 3 and levels:
+            pivot = moves.index((b, 0, col))
+            b_next, col_next = bottoms[i+1]
+            start = moves.index((b_next, 0, col_next))
+            after = Counter(d for d, _, _ in moves[start:] if low < d <= b)
+            retained = Counter(d for d, _, _ in moves[pivot:] if low < d <= b)
+            if 4 in levels:
+                assert end[low:b] == (col,) * r
+                assert sum(freq[d] for d in range(low + 1, b + 1)) == phi(q, r)
+                assert all(retained[d] == 4 and count == 1
+                           for d, count in after.items())
+                # Both subwords, sharing the first full-cover move, must cover.
+                board = {0, 1} | {y for _, y in bottoms[i+1:]}
+                word = [(x, y) for d, x, y in moves[:start+1] if b < d <= b_next]
+                seen = set()
+                for j, pair in enumerate(word):
+                    seen.update(pair)
+                    if seen == board:
+                        break
+                assert seen == board == {v for pair in word[j:] for v in pair}
+            for l in levels:
+                # When earlier groups have already been removed, apply the
+                # one-extra-disk estimate only if the residual is optimal.
+                if 2*sum(freq[d] for d in range(low+1, n+1))-1 != phi(q, n-low):
+                    continue
+                excess = r - comb(l+q-4, q-2)
+                shortfall = comb(l+q-4, q-3) - (b_next-b)
+                x = sum(freq[d] for d in range(b+1, n+1))-(phi(q-1, n-b)+1)//2
+                assert 0 <= x and x + sum(after.values()) <= (1 << (l-3))*min(excess, shortfall)
+                if min(excess, shortfall) <= 2:
+                    assert x == 0 and end[low:b] == (col,) * r
         if q == 3 and n >= comb(p, 2):
             k = r + 1
             assert end[low:b] == (col,) * r
@@ -162,6 +196,30 @@ def constructed(groups, rng):
         offset += size
     tower(n - 1, 1, 0, 1, [0, 1])
     check(p, n, moves, tuple(pos[:-1]))
+    # Replay the same group words, always taking the largest available
+    # group first. This keeps each projection fixed but permits shuffling.
+    buckets = []
+    first = 0
+    for size in groups + [1]:
+        buckets.append(deque(m for m in moves if first < m[0] <= first + size))
+        first += size
+    shuffled = []
+    state = [0] * n
+    while len(shuffled) < len(moves):
+        for bucket in reversed(buckets):
+            if not bucket:
+                continue
+            d, x, y = bucket[0]
+            assert state[d-1] == x
+            if {x, y}.isdisjoint(state[:d-1]):
+                state[d-1] = y
+                shuffled.append(bucket.popleft())
+                break
+        else:
+            raise AssertionError("No legal next step")
+    assert state == pos
+    check(p, n, shuffled, tuple(state[:-1]))
+    return moves != shuffled
 
 
 if __name__ == "__main__":
@@ -173,6 +231,7 @@ if __name__ == "__main__":
                 for n in range(p - 1, last + 1))
     rng = Random(20261220)
     examples = 0
+    changed = 0
     for p in range(3, 9):
         for level in range(3, 9):
             lo = [comb(level + q - 4, q - 2) for q in range(p, 2, -1)]
@@ -181,6 +240,7 @@ if __name__ == "__main__":
                 continue
             for e in range(6):
                 sizes = [rng.randint(a, b) for a, b in zip(lo, hi)]
-                constructed(lo if e == 0 else hi if e == 1 else sizes, rng)
+                changed += constructed(lo if e == 0 else hi if e == 1 else sizes, rng)
                 examples += 1
     print(f"OK: {total} BFS halves, {examples} recursive samples")
+    print(f"Changed order in {changed} samples; checked all shuffled replays.")

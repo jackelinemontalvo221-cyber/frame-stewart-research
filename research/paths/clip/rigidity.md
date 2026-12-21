@@ -172,6 +172,7 @@ python -B research/paths/clip/check_rigidity.py
 
 ~~~text
 OK: 17697 BFS halves, 156 recursive samples
+Changed order in 114 samples; checked all shuffled replays.
 ~~~
 
-其中只有广搜部分穷尽了相应范围内的全部最短半程。递归样例只检查公式和盘号对应。两项检验均不能替代一般证明。
+其中只有广搜部分穷尽了相应范围内的全部最短半程。递归样例再按较大组优先的规则重放，156 例中 114 例发生交错。程序也检查[额外盘判据](../extra-disk.md)的余量、[下一段](level4.md)的双重覆盖和逐盘时序。大规模样例只检查这些构造，不能替代一般证明。
