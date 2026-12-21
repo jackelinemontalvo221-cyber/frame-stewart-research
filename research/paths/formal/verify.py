@@ -46,6 +46,12 @@ TARGETS = {
     "Schedule": ["fromSplit", "Timed.lift", "front", "freeze", "earlyRanks"],
     "Timing": ["three", "next", "rows", "half"],
     "Shuffle": ["combine", "decompose", "interleave", "Side.metric", "pair", "characterize"],
+    "Projection": ["Minimum.transfer", "ofTiming", "interleave", "projected", "characterize"],
+    "Locks": ["fromSchedules", "allPairs", "five", "five98", "five120"],
+    "ShortCore": ["bottom_spec", "price"],
+    "ShortLower": ["necessary"],
+    "ShortBuild": ["backward"],
+    "Short": ["criterion", "sufficient", "byColumns", "triangular", "sparse"],
 }
 
 
@@ -85,7 +91,8 @@ def main():
             run("lean", "-t0", "-DwarningAsError=true", "-R", HERE,
                 "-o", out / (module + ".olean"), HERE / (module + ".lean"))
             namespace = {"Gather": "GatherStage", "Induction": "Global",
-                         "Five": "FivePegs", "Unique": "Converse"}.get(module, module)
+                         "Five": "FivePegs", "Unique": "Converse", "ShortCore": "Short",
+                         "ShortLower": "Short", "ShortBuild": "Short"}.get(module, module)
             names.extend("Hanoi.Replay." + namespace + "." + a for a in targets)
             if args.lean4lean:
                 run(args.lean4lean.resolve(), module)

@@ -63,6 +63,18 @@ checked 30 declarations
 compiled Timing
 checked 53 declarations
 compiled Shuffle
+checked 28 declarations
+compiled Projection
+checked 41 declarations
+compiled Locks
+checked 39 declarations
+compiled ShortCore
+checked 34 declarations
+compiled ShortLower
+checked 70 declarations
+compiled ShortBuild
+checked 33 declarations
+compiled Short
 'Hanoi.Replay.Visitor.record_move_is_last' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hanoi.Replay.Visitor.no_heavier_visitors' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hanoi.Replay.Shortcut.parked' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -181,5 +193,24 @@ compiled Shuffle
 'Hanoi.Replay.Shuffle.Side.metric' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hanoi.Replay.Shuffle.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hanoi.Replay.Shuffle.characterize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Projection.Minimum.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Projection.ofTiming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Projection.interleave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Projection.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Projection.characterize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Locks.fromSchedules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Locks.allPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Locks.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Locks.five98' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Locks.five120' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Short.bottom_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Short.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Short.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Short.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Short.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Short.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Short.byColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Short.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Short.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
 Lean default kernel accepts the solution
-kernel replay passed for 118 declarations
+kernel replay passed for 137 declarations

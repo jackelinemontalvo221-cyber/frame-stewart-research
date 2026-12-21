@@ -1,6 +1,6 @@
 # Frame–Stewart optimality for five or more pegs
 
-**最优路径结构研究 · 2026 年 12 月 21 日**　[任意柱数统一证明](research/paths/next/all.md)及[研究总览](research/paths/README.md)。对 $p\ge3$，每条最短整塔路径在 $N\ge\binom p2$ 时均按连续盘号成塔，在 $N\ge\binom{p+1}3$ 时每组均在下一组底盘首动前停稳。五柱 98 盘有 96 个带标号中点，120 盘有 6 个。见[复审记录](research/paths/next/review.md)及 A151–A165、B19。[中点、计数、时序及交织判据已通过 Lean 核验](research/paths/formal/README.md)。研究稿尚未经同行评审。
+**最优路径结构研究 · 2026 年 12 月 21 日**　[任意柱数统一证明](research/paths/next/all.md)及[研究总览](research/paths/README.md)。对 $p\ge3$，每条最短整塔路径在 $N\ge\binom p2$ 时均按连续盘号成塔，在 $N\ge\binom{p+1}3$ 时每组均在下一组底盘首动前停稳。五柱 98 盘有 96 个带标号中点，120 盘有 6 个。见[复审记录](research/paths/next/review.md)及 A151–A166、B19。[中点、计数、时序及交织判据已通过 Lean 核验](research/paths/formal/README.md)。研究稿尚未经同行评审。
 
 **Research checkpoint · 2026-12-13** · First log assembled from the surviving files and a literature search. There was no earlier progress log in this directory. All original files have been preserved.
 
@@ -10956,6 +10956,10 @@ $$
 **这是我的推断，不是文献里的原话。** 固定允许中点和相容的大组疏散。一个前缀能在前面 $u$ 盘完成之前执行，当且仅当它能分成不超过 $\ell-2+\mathbf1_{\{u>s_p(\ell-1)\}}$ 个连续块，每个块至少漏掉一根大组柱。见[充要条件与次项证明](research/paths/next/advance.md)。固定柱数时，最长提前步数为 $\Theta_p(\ell(\log(\ell+1))^{p-4})$，合法交织数的最大二进对数为 $\Theta_p(\ell^2(\log(\ell+1))^{p-4})$。由此得到 A161 的更小误差和断点处的完整多项式。
 
 [五柱精确极值](research/paths/next/prefix.md)及[两套构图核对](research/paths/next/check_prefix.py)。98 盘按第二组长度 $21,\ldots,28$，可提前的步数上限依次为 $18,26,34,40,40,40,40,18$。120 盘上限为 18。两套图在四柱小问题的 42 个表项上一致。此项尚未形式化。
+
+### A166. 全盘数的中点判据和实际投影的双向等价
+
+**这是我的推断，不是文献里的原话。** [短段判据](research/paths/formal/Short.lean)由最少步数推出每个中点的柱底数和容量条件。逆向按从大到小拆各塔，证明每个符合条件的盘面均可达。因此每个 $p\ge3,N\ge1$ 的中点集合均有充要判据。[Projection.characterize](research/paths/formal/Projection.lean) 把 A164 的费用条件改写成保留每一步的真实最优分组转移。[Locks.allPairs](research/paths/formal/Locks.lean) 证明第四段起从后组底盘首次至末次移动的整个区间，前组在所有盘面上均停在规定柱。通过逐模块复查及 137 项声明导出重放。
 
 ## (b) 未证完或仅为猜测 · Open questions and evidence
 

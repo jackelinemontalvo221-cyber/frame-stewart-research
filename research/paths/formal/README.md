@@ -2,7 +2,7 @@
 
 2026 年 12 月 21 日。**这是我的推断，不是文献里的原话。** 本目录核验[统一证明](../next/all.md)中的整塔最短路中点分类。使用 [agolkjaoi 的固定版本](https://github.com/agolkjaoi/frame-stewart-lean/tree/b9e78a11649fbbb41541add27ec144b9d1f06642)中真实的盘面、合法移动和全动定义。参见[基础定理的复核](../../2026-12-20/README.md)与[统一稿逐项复审](../next/all-review.md)。
 
-**适用范围。** [Main.ofLeastLength](Main.lean) 从任意合法、同端点整塔转移中长度最小的路径，证明每根辅助柱在最大盘唯一移动时恰持有一段连续盘号，并给出长度范围。这里不预设截取等号、柱底首动顺序、全动最短性或分段编号。原作者的长度定理是上游依赖，本目录给出新的结构证明。[构造](Converse.lean)和[编码唯一性](Unique.lean)同时给出充分性。[中点数](CountAll.lean)涵盖所有柱数。另见[每组的原路径时序](Timing.lean)和[两侧交织的充要判据](Shuffle.lean)。
+**适用范围。** [Main.ofLeastLength](Main.lean) 从任意合法、同端点整塔转移中长度最小的路径，证明每根辅助柱在最大盘唯一移动时恰持有一段连续盘号，并给出长度范围。这里不预设截取等号、柱底首动顺序、全动最短性或分段编号。原作者的长度定理是上游依赖，本目录给出新的结构证明。[构造](Converse.lean)和[编码唯一性](Unique.lean)同时给出充分性。[中点数](CountAll.lean)涵盖所有柱数。另见[每组的原路径时序](Timing.lean)和[两侧交织的充要判据](Projection.lean)。小盘数也已覆盖，分界以下使用不同判据。
 
 ## 如何检查定理的含义
 
@@ -37,6 +37,9 @@
 | [CountAll.lean](CountAll.lean) | 用自然数卷积定义多项式系数，给出任意柱数的计数公式 |
 | [Schedule.lean](Schedule.lean)、[Timing.lean](Timing.lean) | 每个组的底盘只动一次，所有更大的盘不用它的柱。原表中过了后组底盘动作不能再动前组的盘（第四段起） |
 | [Shuffle.lean](Shuffle.lean) | 倒放真实动作表，两侧在同一中点拼接。得到按组投影长度刻画全部最短路径的充要条件 |
+| [Projection.lean](Projection.lean) | 每组投影在精确柱集上重编号后，逐步等于一条真正的最短整塔转移 |
+| [Locks.lean](Locks.lean) | 从原整路中后组底盘第一次到最后一次动作，前组始终在其归位柱。五柱 98、120 盘有专门的推论 |
+| [ShortCore.lean](ShortCore.lean)、[ShortLower.lean](ShortLower.lean)、[ShortBuild.lean](ShortBuild.lean)、[Short.lean](Short.lean) | 低于分界时的任意中点判据，用反向拆塔证明可达性 |
 
 ### 哪些盘面计入总数
 
@@ -54,6 +57,16 @@
 - `Budget.settled` 在 `CostWindow` 和 `Arrangement` 下证明所有外盘在 $H$ 已位于 $Y$ 且此后不动。附加输入包括 $p\ge4$，内盘至少 $p-2$ 枚，$t=\ell-3\ge1$，初段依次清空其余各柱，此后 $2^t-1$ 个完整区间，及初始各塔的盘号分割、柱数、长度范围和可以重标柱名的条件。它不假定任何未归位盘的数量界。完整区间可以由 `Coverage.project_pattern` 从内盘的柱对顺序提取。
 
 [Induction.lean](Induction.lean) 的 `Global.rows` 先对仅满足截取等号的半程提供可重放子序列和观察前缀。只有在额外满足最短半程长度时才断言真实盘面的形状。这样使用内层归纳时，无须预先知道内盘投影已最短。`Global.levels` 再从最短半程导出所需的等号。
+
+更强的 `Projection.characterize` 用实际逐组的最短移动列表取代长度条件，要求重标后升回与原表过滤所得动作逐步一致。核对整条路径中持续不动的区间可读 `Locks.allPairs`、`Locks.five98` 和 `Locks.five120`。
+
+### 分界和分界以下
+
+在 $1\le N\le\binom p2$，`Short.criterion` 给出一个盘面恰为某条最短路的中点所需的充要条件。最大盘在起柱，其余盘避开起终柱。令 $f(x)$ 为与盘 $x$ 同柱的最大盘，含最大盘在内的柱底数须为 $\min(N,p-1)$。每个非最大盘的柱底 $d$ 还须满足
+$
+ \#\{x<d:f(x)=x\text{ 或 }f(x)\ge d\}+2\le p .
+$
+`Short.triangular` 与 `Short.sparse` 分别给出[短段原判据](../short.md)及小盘数时的简化形式。零盘没有最大盘动作，不定义本文所讨论的中点。
 
 ## 如何重跑
 
