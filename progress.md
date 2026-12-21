@@ -1,6 +1,6 @@
 # Frame–Stewart optimality for five or more pegs
 
-**最优路径结构研究 · 2026 年 12 月 21 日**　[任意柱数统一证明](research/paths/next/all.md)及[研究总览](research/paths/README.md)。对 $p\ge3$，每条最短整塔路径在 $N\ge\binom p2$ 时均按连续盘号成塔，在 $N\ge\binom{p+1}3$ 时每组均在下一组底盘首动前停稳。五柱 98 盘有 96 个带标号中点，120 盘有 6 个。见[复审记录](research/paths/next/review.md)及 A151–A164、B19。[中点、计数、时序及交织判据已通过 Lean 核验](research/paths/formal/README.md)。研究稿尚未经同行评审。
+**最优路径结构研究 · 2026 年 12 月 21 日**　[任意柱数统一证明](research/paths/next/all.md)及[研究总览](research/paths/README.md)。对 $p\ge3$，每条最短整塔路径在 $N\ge\binom p2$ 时均按连续盘号成塔，在 $N\ge\binom{p+1}3$ 时每组均在下一组底盘首动前停稳。五柱 98 盘有 96 个带标号中点，120 盘有 6 个。见[复审记录](research/paths/next/review.md)及 A151–A165、B19。[中点、计数、时序及交织判据已通过 Lean 核验](research/paths/formal/README.md)。研究稿尚未经同行评审。
 
 **Research checkpoint · 2026-12-13** · First log assembled from the surviving files and a literature search. There was no earlier progress log in this directory. All original files have been preserved.
 
@@ -10950,6 +10950,12 @@ $$
 ### A164. 任意柱数的中点计数、时序及交织充要条件
 
 **这是我的推断，不是文献里的原话。** [CountAll.countBoards](research/paths/formal/CountAll.lean) 以区间卷积和阶乘给出 A158 中点数直至真实盘面的双射。[Timing.half](research/paths/formal/Timing.lean) 按原动作表证明所有组的底盘唯一首动、限制柱和费用。对 $\ell\ge4$，任一后组底盘或比它大的盘移动以后都不能再动前组盘。核心是给每个递归证书标记实际的柱底首动，核对删柱后序号与原路径的内盘动作计数。[Shuffle.characterize](research/paths/formal/Shuffle.lean) 则按合法性、各组终点与长度取等以及两侧共用中点刻画全部最短路。32 个模块逐个通过 Lean4Lean 复核，118 项选定声明通过公理检查和内核重放。
+
+### A165. 大组能提前多少步，以及最短路计数的次项
+
+**这是我的推断，不是文献里的原话。** 固定允许中点和相容的大组疏散。一个前缀能在前面 $u$ 盘完成之前执行，当且仅当它能分成不超过 $\ell-2+\mathbf1_{\{u>s_p(\ell-1)\}}$ 个连续块，每个块至少漏掉一根大组柱。见[充要条件与次项证明](research/paths/next/advance.md)。固定柱数时，最长提前步数为 $\Theta_p(\ell(\log(\ell+1))^{p-4})$，合法交织数的最大二进对数为 $\Theta_p(\ell^2(\log(\ell+1))^{p-4})$。由此得到 A161 的更小误差和断点处的完整多项式。
+
+[五柱精确极值](research/paths/next/prefix.md)及[两套构图核对](research/paths/next/check_prefix.py)。98 盘按第二组长度 $21,\ldots,28$，可提前的步数上限依次为 $18,26,34,40,40,40,40,18$。120 盘上限为 18。两套图在四柱小问题的 42 个表项上一致。此项尚未形式化。
 
 ## (b) 未证完或仅为猜测 · Open questions and evidence
 
