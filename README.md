@@ -2,6 +2,8 @@
 
 **最优路径结构研究 · 2026 年 12 月 21 日**　[任意柱数统一证明](research/paths/next/all.md)给出所有 $p\ge3$ 的中点结构。当 $N\ge\binom p2$，每条最短路的中点都按连续盘号成塔。当 $N\ge\binom{p+1}3$，每组在下一组底盘首动前已经归齐。五柱 98 盘和 120 盘分别有 96 个和 6 个带标号中点。参见[研究总览](research/paths/README.md)、[较小盘数分类](research/paths/short.md)和[早期证明复审](research/paths/next/review.md)。[中点与时序定理已通过 Lean 核验](research/paths/formal/README.md)。研究稿尚未经同行评审。
 
+[五柱 10 至 120 盘的最短路径数](research/paths/next/count120.md)和[完整整数表](research/paths/next/counts120.txt)。固定起终柱，辅助柱带标号。98 盘共 96 个中点，整条最短路径数有 617 位。120 盘共 6 个中点，路径数有 531 位。另见[最多能提前多少步](research/paths/next/prefix.md)。
+
 本仓库记录多柱汉诺塔最短路径的研究。用 $p$ 表示柱数，$N$ 表示整塔盘数，$n=N-1$ 表示疏散盘数。把 $n$ 枚盘从同一根柱上移开，最终让起柱和另一根指定柱都为空，所需最少步数记为 $V_p(n)$。整塔最短距离满足 $d_p(N)=2V_p(N-1)+1$。
 
 **2026 年 12 月 20 日核验**　[agolkjaoi 的外部 Lean 证明](https://github.com/agolkjaoi/frame-stewart-lean/tree/b9e78a11649fbbb41541add27ec144b9d1f06642)已在本机重编译，并通过导出证明重放与独立题面检查。对于普通全连通汉诺塔，任意 $p\ge3$、任意盘数 $N$ 均有 $d_p(N)=\Phi_p(N)$，其中 $\Phi$ 是 Frame–Stewart 构造费用。参见[核验报告和复现步骤](research/2026-12-20/README.md)、[中文数学证明](research/2026-12-20/towers.md)和[独立 Lean 题面](research/2026-12-20/CheckStatement.lean)。本仓库贡献的是复核、数学重述和交叉检查。

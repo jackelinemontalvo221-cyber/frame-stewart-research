@@ -1,6 +1,6 @@
 # Frame–Stewart optimality for five or more pegs
 
-**最优路径结构研究 · 2026 年 12 月 21 日**　[任意柱数统一证明](research/paths/next/all.md)及[研究总览](research/paths/README.md)。对 $p\ge3$，每条最短整塔路径在 $N\ge\binom p2$ 时均按连续盘号成塔，在 $N\ge\binom{p+1}3$ 时每组均在下一组底盘首动前停稳。五柱 98 盘有 96 个带标号中点，120 盘有 6 个。见[复审记录](research/paths/next/review.md)及 A151–A166、B19。[中点、计数、时序及交织判据已通过 Lean 核验](research/paths/formal/README.md)。研究稿尚未经同行评审。
+**最优路径结构研究 · 2026 年 12 月 21 日**　[任意柱数统一证明](research/paths/next/all.md)及[研究总览](research/paths/README.md)。对 $p\ge3$，每条最短整塔路径在 $N\ge\binom p2$ 时均按连续盘号成塔，在 $N\ge\binom{p+1}3$ 时每组均在下一组底盘首动前停稳。五柱 98 盘有 96 个带标号中点，120 盘有 6 个。见[复审记录](research/paths/next/review.md)及 A151–A167、B19。[中点、其计数、时序及交织判据已通过 Lean 核验](research/paths/formal/README.md)。[五柱 10 至 120 盘整路数](research/paths/next/count120.md)另用整数递推。研究稿尚未经同行评审。
 
 **Research checkpoint · 2026-12-13** · First log assembled from the surviving files and a literature search. There was no earlier progress log in this directory. All original files have been preserved.
 
@@ -10960,6 +10960,12 @@ $$
 ### A166. 全盘数的中点判据和实际投影的双向等价
 
 **这是我的推断，不是文献里的原话。** [短段判据](research/paths/formal/Short.lean)由最少步数推出每个中点的柱底数和容量条件。逆向按从大到小拆各塔，证明每个符合条件的盘面均可达。因此每个 $p\ge3,N\ge1$ 的中点集合均有充要判据。[Projection.characterize](research/paths/formal/Projection.lean) 把 A164 的费用条件改写成保留每一步的真实最优分组转移。[Locks.allPairs](research/paths/formal/Locks.lean) 证明第四段起从后组底盘首次至末次移动的整个区间，前组在所有盘面上均停在规定柱。通过逐模块复查及 137 项声明导出重放。
+
+### A167. 五柱 10 至 120 盘的最短整路精确计数
+
+**这是我的推断，不是文献里的原话。** [带标记递推](research/paths/next/count120.md)、[四柱插入权证明](research/paths/next/inner4.md)、[程序](research/paths/next/count120.py)和[整数表](research/paths/next/counts120.txt)。每次以第一组柱底动作为界，倒序读取归位段，期间插入的动作词一定遗漏归位柱。只需枚举至多三柱的连续标记词。合并四柱实际前缀图后，转移要么推进四柱盘面，要么消费一个不碰占用柱的标记。记录图读完时按四柱剩余后缀计费。各内部中点分别配对两半，外层按带标号中点将疏散数平方求和。
+
+共 1126 种组长、111 个盘数，98 盘最短整路数 617 位，120 盘 531 位。旧表 356 类及 84、120 断点完全吻合。带标记表中 2416 项另用真实盘面乘积验证。已从本次计算的中间整数重新合成全表，逐字相同。未在 Lean 中验证大整数表，也没有独立复算每个非断点整路数。
 
 ## (b) 未证完或仅为猜测 · Open questions and evidence
 
