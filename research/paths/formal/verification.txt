@@ -55,6 +55,14 @@ checked 10 declarations
 compiled Unique
 checked 24 declarations
 compiled Positions
+checked 73 declarations
+compiled CountAll
+checked 49 declarations
+compiled Schedule
+checked 30 declarations
+compiled Timing
+checked 53 declarations
+compiled Shuffle
 'Hanoi.Replay.Visitor.record_move_is_last' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hanoi.Replay.Visitor.no_heavier_visitors' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hanoi.Replay.Shortcut.parked' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -153,5 +161,25 @@ compiled Positions
 'Hanoi.Replay.Positions.count98to120' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hanoi.Replay.Positions.count98' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hanoi.Replay.Positions.count120' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.CountAll.codes_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.CountAll.codes_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.CountAll.codes_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.CountAll.countCodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.CountAll.countBoards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Schedule.fromSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Schedule.Timed.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Schedule.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Schedule.freeze' depends on axioms: [propext, Quot.sound]
+'Hanoi.Replay.Schedule.earlyRanks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Timing.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Timing.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Timing.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Timing.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Shuffle.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Shuffle.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Shuffle.interleave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Shuffle.Side.metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Shuffle.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Shuffle.characterize' depends on axioms: [propext, Classical.choice, Quot.sound]
 Lean default kernel accepts the solution
-kernel replay passed for 98 declarations
+kernel replay passed for 118 declarations

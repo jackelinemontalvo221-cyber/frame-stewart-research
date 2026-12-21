@@ -42,6 +42,10 @@ TARGETS = {
     "CountFive": ["codes", "triples98", "triples120"],
     "Unique": ["uniqueColumns", "sameCodes"],
     "Positions": ["count", "countFive", "count98to120", "count98", "count120"],
+    "CountAll": ["codes_unique", "codes_mem", "codes_length", "countCodes", "countBoards"],
+    "Schedule": ["fromSplit", "Timed.lift", "front", "freeze", "earlyRanks"],
+    "Timing": ["three", "next", "rows", "half"],
+    "Shuffle": ["combine", "decompose", "interleave", "Side.metric", "pair", "characterize"],
 }
 
 

@@ -1,6 +1,6 @@
 # Frame–Stewart optimality for five or more pegs
 
-**最优路径结构研究 · 2026 年 12 月 21 日**　[任意柱数统一证明](research/paths/next/all.md)及[研究总览](research/paths/README.md)。对 $p\ge3$，每条最短整塔路径在 $N\ge\binom p2$ 时均按连续盘号成塔，在 $N\ge\binom{p+1}3$ 时每组均在下一组底盘首动前停稳。五柱 98 盘有 96 个带标号中点，120 盘有 6 个。见[复审记录](research/paths/next/review.md)及 A151–A163、B19。[中点分类与五柱计数已通过 Lean 核验](research/paths/formal/README.md)。研究稿尚未经同行评审。
+**最优路径结构研究 · 2026 年 12 月 21 日**　[任意柱数统一证明](research/paths/next/all.md)及[研究总览](research/paths/README.md)。对 $p\ge3$，每条最短整塔路径在 $N\ge\binom p2$ 时均按连续盘号成塔，在 $N\ge\binom{p+1}3$ 时每组均在下一组底盘首动前停稳。五柱 98 盘有 96 个带标号中点，120 盘有 6 个。见[复审记录](research/paths/next/review.md)及 A151–A164、B19。[中点、计数、时序及交织判据已通过 Lean 核验](research/paths/formal/README.md)。研究稿尚未经同行评审。
 
 **Research checkpoint · 2026-12-13** · First log assembled from the surviving files and a literature search. There was no earlier progress log in this directory. All original files have been preserved.
 
@@ -10947,6 +10947,10 @@ $$
 
 **这是我的推断，不是文献里的原话。** [Converse.realized](research/paths/formal/Converse.lean) 对任意允许的标签与长度给出最短整路。[同码当且仅同盘面](research/paths/formal/Unique.lean)结合[编码计数](research/paths/formal/CountFive.lean)，推出[五柱实际盘面数](research/paths/formal/Positions.lean)。在 $98\le N\le112$ 为 96，在 $113\le N\le120$ 为 $6(241-2N)$。公理、Lean4Lean 逐模块复查及 98 项声明导出重放通过。本项只计算中点。
 
+### A164. 任意柱数的中点计数、时序及交织充要条件
+
+**这是我的推断，不是文献里的原话。** [CountAll.countBoards](research/paths/formal/CountAll.lean) 以区间卷积和阶乘给出 A158 中点数直至真实盘面的双射。[Timing.half](research/paths/formal/Timing.lean) 按原动作表证明所有组的底盘唯一首动、限制柱和费用。对 $\ell\ge4$，任一后组底盘或比它大的盘移动以后都不能再动前组盘。核心是给每个递归证书标记实际的柱底首动，核对删柱后序号与原路径的内盘动作计数。[Shuffle.characterize](research/paths/formal/Shuffle.lean) 则按合法性、各组终点与长度取等以及两侧共用中点刻画全部最短路。32 个模块逐个通过 Lean4Lean 复核，118 项选定声明通过公理检查和内核重放。
+
 ## (b) 未证完或仅为猜测 · Open questions and evidence
 
 ### B1. Main problem and the stronger set conjecture
@@ -11049,7 +11053,7 @@ A152–A156 先处理了五至九柱。A158 进一步给出全部柱数、全部
 
 ### B19. 统一定理的形式化范围
 
-A160 的截取与归纳缺口已由 A162 补齐。中点实现和五柱中点计数见 A163。全部组的停稳界与任意柱数的计数单列。
+A160 的截取与归纳缺口已由 A162 补齐。中点实现和五柱中点计数见 A163。全部组的停稳界、任意柱数的计数和最短性充要条件见 A164。第三段的延迟向量及路径数渐近尚未形式化。
 
 ## (c) 已排除的思路 · Excluded arguments
 

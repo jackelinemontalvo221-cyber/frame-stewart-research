@@ -2,7 +2,7 @@
 
 2026 年 12 月 21 日。**这是我的推断，不是文献里的原话。** 本目录核验[统一证明](../next/all.md)中的整塔最短路中点分类。使用 [agolkjaoi 的固定版本](https://github.com/agolkjaoi/frame-stewart-lean/tree/b9e78a11649fbbb41541add27ec144b9d1f06642)中真实的盘面、合法移动和全动定义。参见[基础定理的复核](../../2026-12-20/README.md)与[统一稿逐项复审](../next/all-review.md)。
 
-**适用范围。** [Main.ofLeastLength](Main.lean) 从任意合法、同端点整塔转移中长度最小的路径，证明每根辅助柱在最大盘唯一移动时恰持有一段连续盘号，并给出长度范围。这里不预设截取等号、柱底首动顺序、全动最短性或分段编号。原作者的长度定理是上游依赖，本目录给出新的结构证明。[构造](Converse.lean)和[编码唯一性](Unique.lean)同时给出充分性。[五柱精确中点数](Positions.lean)包含 98 至 120 盘。
+**适用范围。** [Main.ofLeastLength](Main.lean) 从任意合法、同端点整塔转移中长度最小的路径，证明每根辅助柱在最大盘唯一移动时恰持有一段连续盘号，并给出长度范围。这里不预设截取等号、柱底首动顺序、全动最短性或分段编号。原作者的长度定理是上游依赖，本目录给出新的结构证明。[构造](Converse.lean)和[编码唯一性](Unique.lean)同时给出充分性。[中点数](CountAll.lean)涵盖所有柱数。另见[每组的原路径时序](Timing.lean)和[两侧交织的充要判据](Shuffle.lean)。
 
 ## 如何检查定理的含义
 
@@ -34,10 +34,19 @@
 | [Endpoints.lean](Endpoints.lean)、[Main.lean](Main.lean) | 证明每根辅助柱都非空且组与柱一一对应，得到整塔定理 |
 | [Converse.lean](Converse.lean)、[Unique.lean](Unique.lean) | 给定柱标签和长度清单，构造真实的整塔最短路径。证明代码与盘面一一对应 |
 | [Five.lean](Five.lean)、[CountFive.lean](CountFive.lean)、[Positions.lean](Positions.lean) | 五柱区间、清单总数、将清单计数转为实际盘面计数 |
+| [CountAll.lean](CountAll.lean) | 用自然数卷积定义多项式系数，给出任意柱数的计数公式 |
+| [Schedule.lean](Schedule.lean)、[Timing.lean](Timing.lean) | 每个组的底盘只动一次，所有更大的盘不用它的柱。原表中过了后组底盘动作不能再动前组的盘（第四段起） |
+| [Shuffle.lean](Shuffle.lean) | 倒放真实动作表，两侧在同一中点拼接。得到按组投影长度刻画全部最短路径的充要条件 |
 
 ### 哪些盘面计入总数
 
-[Positions.Midpoint](Positions.lean) 直接取合法整塔最短路径走完前半步数向下取整时的盘面。最大盘仍在起柱。[CountFive.Exactly](CountFive.lean) 的含义是存在来自 $\mathrm{Fin}(k)$ 的单射，其像恰为这些盘面。计数模块与构造模块的参数 $t$ 是正文分段号 $\ell$ 减二。这里的 `count98to120` 固定任意两根不同的起终柱，逐盘给出精确盘面数。
+[Positions.Midpoint](Positions.lean) 直接取合法整塔最短路径走完前半步数向下取整时的盘面。最大盘仍在起柱。[CountFive.Exactly](CountFive.lean) 的含义是存在来自 $\mathrm{Fin}(k)$ 的单射，其像恰为这些盘面。计数模块与构造模块的参数 $t$ 是正文分段号 $\ell$ 减二。这里的 `count98to120` 固定任意两根不同的起终柱，逐盘给出精确盘面数。一般定理 `CountAll.countBoards` 以 $i+1=p-2$ 个因子的整数卷积系数乘 $(i+1)!$，给出到同一类物理盘面的双射。
+
+### 时序与合法交织
+
+`Timing.half` 对实际最短半程给出分组、盘面和逐步时序。`Schedule.Before` 比较原路径按时间选取的任意两步。较早一步移动后组底盘或更大的盘时，较晚一步不能移动前组盘。`Timed.locks` 在 $\ell\ge4$ 对所有顺序不同的前后组施加这一要求。结合终态，前组在该动作前已全部归位。较低的 $\ell=3$ 不主张这一点。
+
+`Shuffle.characterize` 只给分段、起终柱不同和最大盘秩，左侧为合法最短整路，右侧为存在一个允许的共同中点、两条各组均到位且投影长度取等的合法疏散，以及二者与最大盘一步的精确拼接。两侧方向都是从各自的整塔出发。
 
 重点可从下列两个声明反查前提，命名空间为 `Hanoi.Replay`。
 
