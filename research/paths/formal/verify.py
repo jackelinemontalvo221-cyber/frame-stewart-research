@@ -21,6 +21,22 @@ TARGETS = {
     "Insert": ["oneMore", "noFreeCut", "thirdSettles", "physicalThirdSettles"],
     "Third": ["cap", "outerCost", "settles", "ofObserved"],
     "Budget": ["half_cost", "price_drop", "settled"],
+    "Arranged": ["observedWindow", "ofObserved", "ordered"],
+    "Columns": ["front", "layout", "prepend", "three"],
+    "Metric": ["project", "splitFull", "returnHalf"],
+    "FirstSplit": ["ofShortest", "Half.firstCut", "Cut.cells", "Cut.upperHalf"],
+    "Bridge": ["weave", "splice_exists", "cheapest", "asStage", "price_up"],
+    "Lift": ["active", "pattern", "fullEnd"],
+    "Gather": ["settled", "original", "originalAt"],
+    "Halves": ["firstHalf", "prices", "afterHome"],
+    "Splice": ["joined"],
+    "Terms": ["parent"],
+    "Father": ["grow", "early", "layout"],
+    "Base": ["tight", "ordered", "pattern", "initial"],
+    "Joining": ["make", "Joint.stage"],
+    "Induction": ["settle", "extend", "rows", "levels"],
+    "Endpoints": ["occupied", "ranks", "slice", "exactColumns"],
+    "Main": ["midpoint", "minimum_iff", "ofLeastLength"],
 }
 
 
@@ -33,6 +49,8 @@ def main():
     parser.add_argument("--bin", type=Path)
     parser.add_argument("--repo", type=Path,
                         default=ROOT / "local-verify" / "frame-stewart-lean")
+    parser.add_argument("--lean4lean", type=Path,
+                        help="Optionally recheck each local module with Lean4Lean")
     args = parser.parse_args()
     repo = args.repo.resolve()
     if args.bin:
@@ -57,7 +75,10 @@ def main():
         for module, targets in TARGETS.items():
             run("lean", "-t0", "-DwarningAsError=true", "-R", HERE,
                 "-o", out / (module + ".olean"), HERE / (module + ".lean"))
-            names.extend("Hanoi.Replay." + module + "." + a for a in targets)
+            namespace = {"Gather": "GatherStage", "Induction": "Global"}.get(module, module)
+            names.extend("Hanoi.Replay." + namespace + "." + a for a in targets)
+            if args.lean4lean:
+                run(args.lean4lean.resolve(), module)
             print("compiled", module, flush=True)
         audit = out / "AuditStructure.lean"
         code = "".join("import " + m + "\n" for m in TARGETS)

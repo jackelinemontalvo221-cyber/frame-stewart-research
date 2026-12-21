@@ -1,8 +1,17 @@
 # 连续分组与停稳的 Lean 复核
 
-2026 年 12 月 21 日。**这是我的推断，不是文献里的原话。** 本目录核验[统一证明](../next/all.md)的若干数学步骤。使用 [agolkjaoi 的固定版本](https://github.com/agolkjaoi/frame-stewart-lean/tree/b9e78a11649fbbb41541add27ec144b9d1f06642)中真实的盘面、合法移动和全动定义。参见[基础定理的复核](../../2026-12-20/README.md)与[统一稿逐项复审](../next/all-review.md)。
+2026 年 12 月 21 日。**这是我的推断，不是文献里的原话。** 本目录核验[统一证明](../next/all.md)中的整塔最短路中点必要性定理。使用 [agolkjaoi 的固定版本](https://github.com/agolkjaoi/frame-stewart-lean/tree/b9e78a11649fbbb41541add27ec144b9d1f06642)中真实的盘面、合法移动和全动定义。参见[基础定理的复核](../../2026-12-20/README.md)与[统一稿逐项复审](../next/all-review.md)。
 
-**适用范围。** 现在可以从给定的截取等号条件形式化推出第一组的归位。尚缺从任意最短整塔路径提取所有这些输入并完成两层归纳的总定理。原作者关于最短长度的形式化证明不包括本项目的路径结构定理。
+**适用范围。** [Main.ofLeastLength](Main.lean) 从任意合法、同端点整塔转移中长度最小的路径，证明每根辅助柱在最大盘唯一移动时恰持有一段连续盘号，并给出长度范围。这里不预设截取等号、柱底首动顺序、全动最短性或分段编号。原作者的长度定理是上游依赖，本目录给出新的结构证明。中点可达性、所有柱底的停稳时刻、计数和渐近式的机器核验进度分别记录。
+
+## 如何检查定理的含义
+
+令 $i=p-3$，$n=N$，$t=\ell$。上游的 $\operatorname{start}(i,t)$ 以 $\operatorname{start}(0,t)=t$ 起步，按帕斯卡恒等式递推，即 $\binom{t+i}{i+1}$。最小盘的秩为 0。以下为人工对照，Lean 中直接使用递推。
+
+1. 在 [Main.lean](Main.lean) 查看 `ofLeastLength`。起终柱相异，两端都是常值盘面。最短性对**所有**合法整塔转移量化。盘数假设为 $N\ge\operatorname{start}(i,3)=\binom p2$。`midpoint` 也允许自行指定任一含 $N$ 的闭分段。
+2. 返回的分解是原动作表 `left ++ (m,T) :: right`。秩 $m=N-1$ 的盘在左右均未动，左右等长，中点用实际执行左段的盘面定义。
+3. [Arranged.Ordered](Arranged.lean) 要求柱索引从 $i$ 到 0，底盘属于该组且为组内最大，每个索引 $j$ 的组长介于 $\operatorname{start}(j,t-1)$ 和 $\operatorname{start}(j,t)$。这里 $j+3$ 才是中文稿公式 (1) 的柱数。
+4. [Endpoints.Exact](Endpoints.lean) 要求各组标签两两不同，恰好取遍起、终柱以外的柱子。每组的盘恰为该柱所有盘。令 $h$ 为此前各组总长，$u$ 为本组长度，该组恰为所有秩满足 $h\le d<h+u$ 的盘。
 
 ## 文件与前提
 
@@ -17,13 +26,19 @@
 | [Insert.lean](Insert.lean) | 给内盘仅插入一步的构造及费用矛盾 |
 | [Third.lean](Third.lean) | 第三段从星形覆盖与截取最短性推出全组最终归位。用全动下界取等时每盘至多两步的另一种计费 |
 | [Budget.lean](Budget.lean) | 每座初塔的真实盘投影、前后半程下界和费用相加。排除非零最大在外盘，得第四段起切口前停稳 |
+| [FirstSplit.lean](FirstSplit.lean)、[Metric.lean](Metric.lean) | 从整塔到两个最短半程，从截取等号获得第一组的实际首动、支撑线取等和删柱后保留真实盘号的投影 |
+| [Bridge.lean](Bridge.lean)、[Joining.lean](Joining.lean)、[Lift.lean](Lift.lean) | 重放内盘全动子序列，按原顺序保留外盘动作。把观察区间与重放区间对齐到同一次内盘动作 |
+| [Arranged.lean](Arranged.lean)、[Columns.lean](Columns.lean)、[Gather.lean](Gather.lean) | 从初塔的有序分组产生计费所需的柱和盘集合，将停稳结论传回原路径 |
+| [Halves.lean](Halves.lean)、[Splice.lean](Splice.lean)、[Terms.lean](Terms.lean)、[Father.lean](Father.lean) | 归齐后才证明内盘半程最短，拼接两端覆盖，恢复父问题的分组与柱对顺序 |
+| [Base.lean](Base.lean)、[Induction.lean](Induction.lean) | 三柱与第二段起步，分段和柱数的两层归纳 |
+| [Endpoints.lean](Endpoints.lean)、[Main.lean](Main.lean) | 证明每根辅助柱都非空且组与柱一一对应，得到整塔定理 |
 
 重点可从下列两个声明反查前提，命名空间为 `Hanoi.Replay`。
 
 - `Third.ofObserved` 要求外盘初态相符、原路径合法、下一组的起柱星形覆盖、第三段盘数范围，以及 `Parity.Stage`。后者包括 $W$ 合法、全动、在所有起终配置自由的全动路径中最短，外盘初避 $Y$，规定段只有外盘移动，后段内盘避开 $Y$ 且用遍其余柱。结论是每个外盘在末态均位于 $Y$。
 - `Budget.settled` 在 `CostWindow` 和 `Arrangement` 下证明所有外盘在 $H$ 已位于 $Y$ 且此后不动。附加输入包括 $p\ge4$，内盘至少 $p-2$ 枚，$t=\ell-3\ge1$，初段依次清空其余各柱，此后 $2^t-1$ 个完整区间，及初始各塔的盘号分割、柱数、长度范围和可以重标柱名的条件。它不假定任何未归位盘的数量界。完整区间可以由 `Coverage.project_pattern` 从内盘的柱对顺序提取。
 
-目前将[正文第 2 节](../next/all.md)的数学截取过程与归纳得到的初塔和柱对数据代入上述引理，仍需人工核对。`Coverage.splice` 证明的是有输入区间、时间映射和剩余柱对覆盖时的拼接，未宣称 Lean 已从任意最短路构造这些输入。
+[Induction.lean](Induction.lean) 的 `Global.rows` 先对仅满足截取等号的半程提供可重放子序列和观察前缀。只有在额外满足最短半程长度时才断言真实盘面的形状。这样使用内层归纳时，无须预先知道内盘投影已最短。`Global.levels` 再从最短半程导出所需的等号。
 
 ## 如何重跑
 
@@ -31,6 +46,10 @@
 
 ~~~sh
 python -B research/paths/formal/verify.py
+# 另用固定版本的 Lean4Lean 逐一复查本地模块
+python -B research/paths/formal/verify.py --lean4lean local-verify/lean4lean/.lake/build/bin/lean4lean
 ~~~
 
 [复核程序](verify.py)在临时目录逐个编译，开启警告作错误。检查各选定声明的公理依赖不超过 `propext`、`Classical.choice`、`Quot.sound`，再用 `leanexport` 导出依赖闭包并用 `leanchecker-paranoid --from-export` 从导出文件重放。[实测输出](verification.txt)列出各个声明，包含不依赖任何公理的情形。默认信任预先生成的上游模块进行编译，重放时另行检查导出内容。
+
+本机另按[上游核验步骤](../../2026-12-20/README.md)从固定源码编译 Lean4Lean，在 Windows 上用 `lean4lean.exe` 检查每个本地模块的新增声明。日志中各行 `checked` 是这一项结果。它使用已导入环境。与此独立，最后一项重放检查选定声明的导出依赖闭包。两项均不替代对题意与定义的人工核对。

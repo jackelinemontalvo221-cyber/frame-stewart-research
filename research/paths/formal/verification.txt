@@ -1,11 +1,50 @@
 Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+checked 20 declarations
 compiled Visitor
+checked 103 declarations
 compiled Shortcut
+checked 49 declarations
 compiled Parity
+checked 54 declarations
 compiled Coverage
+checked 33 declarations
 compiled Insert
+checked 40 declarations
 compiled Third
+checked 162 declarations
 compiled Budget
+checked 20 declarations
+compiled Arranged
+checked 38 declarations
+compiled Columns
+checked 35 declarations
+compiled Metric
+checked 99 declarations
+compiled FirstSplit
+checked 61 declarations
+compiled Bridge
+checked 9 declarations
+compiled Lift
+checked 8 declarations
+compiled Gather
+checked 20 declarations
+compiled Halves
+checked 25 declarations
+compiled Splice
+checked 12 declarations
+compiled Terms
+checked 22 declarations
+compiled Father
+checked 107 declarations
+compiled Base
+checked 31 declarations
+compiled Joining
+checked 25 declarations
+compiled Induction
+checked 42 declarations
+compiled Endpoints
+checked 14 declarations
+compiled Main
 'Hanoi.Replay.Visitor.record_move_is_last' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hanoi.Replay.Visitor.no_heavier_visitors' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hanoi.Replay.Shortcut.parked' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -32,5 +71,55 @@ compiled Budget
 'Hanoi.Replay.Budget.half_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hanoi.Replay.Budget.price_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hanoi.Replay.Budget.settled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Arranged.observedWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Arranged.ofObserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Arranged.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Columns.front' depends on axioms: [propext, Quot.sound]
+'Hanoi.Replay.Columns.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Columns.prepend' depends on axioms: [propext, Quot.sound]
+'Hanoi.Replay.Columns.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Metric.project' depends on axioms: [propext, Quot.sound]
+'Hanoi.Replay.Metric.splitFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Metric.returnHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.FirstSplit.ofShortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.FirstSplit.Half.firstCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.FirstSplit.Cut.cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.FirstSplit.Cut.upperHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Bridge.weave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Bridge.splice_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Bridge.cheapest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Bridge.asStage' depends on axioms: [propext, Quot.sound]
+'Hanoi.Replay.Bridge.price_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Lift.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Lift.pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Lift.fullEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.GatherStage.settled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.GatherStage.original' depends on axioms: [propext, Quot.sound]
+'Hanoi.Replay.GatherStage.originalAt' depends on axioms: [propext, Quot.sound]
+'Hanoi.Replay.Halves.firstHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Halves.prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Halves.afterHome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Splice.joined' depends on axioms: [propext, Quot.sound]
+'Hanoi.Replay.Terms.parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Father.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Father.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Father.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Base.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Base.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Base.pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Base.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Joining.make' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Joining.Joint.stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Global.settle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Global.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Global.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Global.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Endpoints.occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Endpoints.ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Endpoints.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Endpoints.exactColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Main.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Main.minimum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Main.ofLeastLength' depends on axioms: [propext, Classical.choice, Quot.sound]
 Lean default kernel accepts the solution
-kernel replay passed for 26 declarations
+kernel replay passed for 76 declarations

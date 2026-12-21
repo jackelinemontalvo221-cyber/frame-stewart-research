@@ -1,6 +1,6 @@
 # 多柱汉诺塔最短路的连续分组与停稳时刻
 
-2026 年 12 月 21 日。**这是我的推断，不是文献里的原话。** 这是研究证明，尚未经同行评审，未核实优先权。出发点是 agolkjaoi 的[整塔和全动精确值](https://github.com/agolkjaoi/frame-stewart-lean/blob/b9e78a11649fbbb41541add27ec144b9d1f06642/Hanoi/HanoiAllExact.lean)。下述结构结论没有随原 Lean 定理获得形式化验证。
+2026 年 12 月 21 日。**这是我的推断，不是文献里的原话。** 这是研究证明，尚未经同行评审，未核实优先权。出发点是 agolkjaoi 的[整塔和全动精确值](https://github.com/agolkjaoi/frame-stewart-lean/blob/b9e78a11649fbbb41541add27ec144b9d1f06642/Hanoi/HanoiAllExact.lean)。本项目另行完成了[连续中点必要性的 Lean 证明](../formal/README.md)，具体核验范围见该页。
 
 ## 1. 定理
 
