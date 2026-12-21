@@ -1,6 +1,6 @@
 # Frame–Stewart optimality for five or more pegs
 
-**最优路径结构研究 · 2026 年 12 月 21 日**　[任意柱数统一证明](research/paths/next/all.md)及[研究总览](research/paths/README.md)。对 $p\ge3$，每条最短整塔路径在 $N\ge\binom p2$ 时均按连续盘号成塔，在 $N\ge\binom{p+1}3$ 时每组均在下一组底盘首动前停稳。五柱 98 盘有 96 个带标号中点，120 盘有 6 个。见[复审记录](research/paths/next/review.md)及 A151–A160、B19。结构结论是研究稿，尚未经同行评审或完整 Lean 形式化。
+**最优路径结构研究 · 2026 年 12 月 21 日**　[任意柱数统一证明](research/paths/next/all.md)及[研究总览](research/paths/README.md)。对 $p\ge3$，每条最短整塔路径在 $N\ge\binom p2$ 时均按连续盘号成塔，在 $N\ge\binom{p+1}3$ 时每组均在下一组底盘首动前停稳。五柱 98 盘有 96 个带标号中点，120 盘有 6 个。见[复审记录](research/paths/next/review.md)及 A151–A161、B19。结构结论是研究稿，尚未经同行评审或完整 Lean 形式化。
 
 **Research checkpoint · 2026-12-13** · First log assembled from the surviving files and a literature search. There was no earlier progress log in this directory. All original files have been preserved.
 
@@ -10929,6 +10929,15 @@ $$
 ### A160. 对统一归纳的逐行复核与 Lean 局部证明
 
 **这是我的推断，不是文献里的原话。** 对 A158、A159 的[逐项复审](research/paths/next/all-review.md)未发现实质漏洞。已经把最大访客、峰值返回、严格下降、奇偶计费、真实路径中观察空柱的投影、单步插盘、第三段归位及更高分段的两端计费写为 [Lean 模块](research/paths/formal/README.md)。首批七个文件选定 26 项声明，编译、依赖公理检查和[导出内核重放](research/paths/formal/verification.txt)通过。第三段还可从 $W$ 费用恰为 $2N-\binom p2$ 直接计费。每个柱对至多承载一枚只走一步的盘，其余全动盘至少两步，取等后每盘至多两步。外盘中只走一步者至多 $p-1$，故内盘费用恰取等，若有滞留则可插入一步，矛盾。机器证明的准确前提见模块说明。
+
+### A161. 全部最短整路数的增长率与归一化极限
+
+**这是我的推断，不是文献里的原话。** [四柱极限和五柱证明](research/paths/next/growth-five.md)、[任意固定柱数](research/paths/next/growth.md)、[按步数归一化的全部聚点](research/paths/next/growth-rate.md)、[常数区间复算](research/paths/next/check_growth.py)。固定 $p\ge4$，$G_p(N)$ 为带标号最短路径数，$H=\Phi_p(N)$。对 $N\to\infty$，
+$$
+ \log_2\log_2 G_p(N)=((p-2)!N)^{1/(p-2)}+
+ \frac{p-4}{p-2}\log_2 N+O_p(1).
+$$
+连续分组使首组整塔转移与余组疏散的交织可以单独计算。记录每个非初始时刻起柱以外的占用集合，合并被迫只能用同一柱对的相邻记录。相同柱对不能连续走两步，单柱记录另有斐波那契上界。据此证明交织对归一化对数的贡献是次级项。按组长把计数转为最大值递推，展开成有容量限制的四柱各段之和，用至多两个支撑点的分布和逐行取整控制误差。进一步 $(\log_2 G_p)(\log_2 H)/H$ 的下极限与上极限分别是 $(p-3)L_0$ 与 $(p-3)m$，其中 $L_0$ 约为 $0.948108$，$m$ 约为 $2.301503$。$p\ge5$ 的全部聚点填满该闭区间。数值区间另用四柱整数递推的向外取整验证。
 
 ## (b) 未证完或仅为猜测 · Open questions and evidence
 
