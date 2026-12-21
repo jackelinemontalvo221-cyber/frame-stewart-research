@@ -63,10 +63,32 @@
 ### 分界和分界以下
 
 在 $1\le N\le\binom p2$，`Short.criterion` 给出一个盘面恰为某条最短路的中点所需的充要条件。最大盘在起柱，其余盘避开起终柱。令 $f(x)$ 为与盘 $x$ 同柱的最大盘，含最大盘在内的柱底数须为 $\min(N,p-1)$。每个非最大盘的柱底 $d$ 还须满足
-$
+$$
  \#\{x<d:f(x)=x\text{ 或 }f(x)\ge d\}+2\le p .
-$
-`Short.triangular` 与 `Short.sparse` 分别给出[短段原判据](../short.md)及小盘数时的简化形式。零盘没有最大盘动作，不定义本文所讨论的中点。
+$$
+`Short.triangular` 与 `Short.sparse` 分别给出[短段原判据](../short.md)及小盘数时的简化形式。零盘没有最大盘动作。[Classification.classify](Classification.lean) 把第零步的唯一空盘面也列作平凡情形。该总入口按盘面给出任意柱数 $p\ge3$、任意盘数的中点充要判据，无需提供分段号。
+
+### 中点计数在哪些盘数最大
+
+这里用正文的分段号 $\ell\ge3$。记 $s_j(h)=\binom{h+j-3}{j-2}$，$w_j(h)=s_j(h+1)-s_j(h)$。写 $N=s_p(\ell)+x$，$W=w_p(\ell)$，$D=w_p(\ell-1)$，$0\le x\le W$。
+
+[Profile.lean](Profile.lean) 证明带标号中点数关于 $x\mapsto W-x$ 对称，在峰值区间之前严格递增，之后严格递减。峰值区间恰为
+$$
+ [L,W-L],\qquad L=\min(\lfloor W/2\rfloor,W-D).
+$$
+[Plateau.lean](Plateau.lean) 证明峰值达到独立选择后面各组所得的上界
+$$
+ (p-2)!\prod_{j=3}^{p-1}(w_j(\ell-1)+1)
+$$
+当且仅当 $\ell\ge p-3$。例如五柱第七段 $W=36,D=28$，故恰在 92 至 112 盘时有 96 个带标号中点。这里的取值范围只比较同一段内的盘数。
+
+### 第一组停稳前的其他动作
+
+设 $p\ge4$，$\ell\ge3$，第一组有 $u$ 枚盘。令 $e$ 为从一端开始，直到第一组最后一个动作完成时，较大盘已走的步数。[Early.necessary](Early.lean) 证明在删除第一组归位柱后的柱集上，这些动作按时间至多分成 $r=\ell-2+\mathbf 1_{\{u>s_p(\ell-1)\}}$ 块，每块都至少有一根柱未用。[Advance.upper](Advance.lean) 利用必须覆盖各柱的初段和随后各完整区间，得到只要 $2\le h\le\ell$ 且 $r\le2^{h-2}$，就有
+$$
+ 2e+1\le\Phi_{p-1}(s_{p-1}(h+1)).
+$$
+这里 $\Phi$ 表示整塔最短长度。[Advance.five](Advance.lean) 在五柱 84 至 120 盘证明统一上界 $e\le160$。更精确的[提前步数](../next/prefix.md)使用数学论证和有限图核对。[整路整数表](../next/count120.md)及[整路数的渐近估计](../next/growth.md)也在本目录形式化范围之外。
 
 ## 如何重跑
 

@@ -52,6 +52,11 @@ TARGETS = {
     "ShortLower": ["necessary"],
     "ShortBuild": ["backward"],
     "Short": ["criterion", "sufficient", "byColumns", "triangular", "sparse"],
+    "Classification": ["realize", "atLevel", "classify"],
+    "Profile": ["count", "endpoints", "breakpoint", "reflected", "weak", "riseAt", "maximum"],
+    "Plateau": ["ratio", "dominant", "saturation", "peak", "peakBoards"],
+    "Early": ["compressed", "forward", "necessary"],
+    "Advance": ["block_bound", "initial", "limit", "upper", "five"],
 }
 
 

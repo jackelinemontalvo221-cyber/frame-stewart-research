@@ -75,6 +75,16 @@ checked 70 declarations
 compiled ShortBuild
 checked 33 declarations
 compiled Short
+checked 18 declarations
+compiled Classification
+checked 132 declarations
+compiled Profile
+checked 76 declarations
+compiled Plateau
+checked 57 declarations
+compiled Early
+checked 56 declarations
+compiled Advance
 'Hanoi.Replay.Visitor.record_move_is_last' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hanoi.Replay.Visitor.no_heavier_visitors' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hanoi.Replay.Shortcut.parked' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -212,5 +222,28 @@ compiled Short
 'Hanoi.Replay.Short.byColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hanoi.Replay.Short.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hanoi.Replay.Short.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Classification.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Classification.atLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Classification.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Profile.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Profile.endpoints' depends on axioms: [propext, Quot.sound]
+'Hanoi.Replay.Profile.breakpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Profile.reflected' depends on axioms: [propext, Quot.sound]
+'Hanoi.Replay.Profile.weak' depends on axioms: [propext, Quot.sound]
+'Hanoi.Replay.Profile.riseAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Profile.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Plateau.ratio' depends on axioms: [propext, Quot.sound]
+'Hanoi.Replay.Plateau.dominant' depends on axioms: [propext, Quot.sound]
+'Hanoi.Replay.Plateau.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Plateau.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Plateau.peakBoards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Early.compressed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Early.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Early.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Advance.block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Advance.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Advance.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Advance.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Advance.five' depends on axioms: [propext, Classical.choice, Quot.sound]
 Lean default kernel accepts the solution
-kernel replay passed for 137 declarations
+kernel replay passed for 160 declarations

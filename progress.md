@@ -1,6 +1,6 @@
 # Frame–Stewart optimality for five or more pegs
 
-**最优路径结构研究 · 2026 年 12 月 21 日**　[任意柱数统一证明](research/paths/next/all.md)及[研究总览](research/paths/README.md)。对 $p\ge3$，每条最短整塔路径在 $N\ge\binom p2$ 时均按连续盘号成塔，在 $N\ge\binom{p+1}3$ 时每组均在下一组底盘首动前停稳。五柱 98 盘有 96 个带标号中点，120 盘有 6 个。见[复审记录](research/paths/next/review.md)及 A151–A167、B19。[中点、其计数、时序及交织判据已通过 Lean 核验](research/paths/formal/README.md)。[五柱 10 至 120 盘整路数](research/paths/next/count120.md)另用整数递推。研究稿尚未经同行评审。
+**最优路径结构研究 · 2026 年 12 月 21 日**　[任意柱数统一证明](research/paths/next/all.md)及[研究总览](research/paths/README.md)。对 $p\ge3$，每条最短整塔路径在 $N\ge\binom p2$ 时均按连续盘号成塔，在 $N\ge\binom{p+1}3$ 时每组均在下一组底盘首动前停稳。五柱 98 盘有 96 个带标号中点，120 盘有 6 个。见[复审记录](research/paths/next/review.md)及 A151–A168、B19。[中点、其计数、时序及交织判据已通过 Lean 核验](research/paths/formal/README.md)。[五柱 10 至 120 盘整路数](research/paths/next/count120.md)另用整数递推。研究稿尚未经同行评审。
 
 **Research checkpoint · 2026-12-13** · First log assembled from the surviving files and a literature search. There was no earlier progress log in this directory. All original files have been preserved.
 
@@ -10967,6 +10967,16 @@ $$
 
 共 1126 种组长、111 个盘数，98 盘最短整路数 617 位，120 盘 531 位。旧表 356 类及 84、120 断点完全吻合。带标记表中 2416 项另用真实盘面乘积验证。已从本次计算的中间整数重新合成全表，逐字相同。未在 Lean 中验证大整数表，也没有独立复算每个非断点整路数。
 
+### A168. 中点总判据、峰值区间和提前步数上界的 Lean 复核
+
+**这是我的推断，不是文献里的原话。** [Classification.classify](research/paths/formal/Classification.lean) 合并空盘、短段和一般段，无需指定分段号。固定相异起终柱，取 $p\ge3$，$\ell\ge3$，记 $w_j(h)=s_j(h+1)-s_j(h)$。在 $N=s_p(\ell)+x$、$0\le x\le W=w_p(\ell)$ 上，令 $D=w_p(\ell-1)$，$L=\min(\lfloor W/2\rfloor,W-D)$。中点数在 $[L,W-L]$ 达到峰值，两侧依次严格递增和严格递减。五柱第七段恰在 92 至 112 盘有 96 个带标号中点。
+
+[Profile](research/paths/formal/Profile.lean) 对每个组长取区间内的反射得到对称性。按第一组长度求和，相邻两项之差是后面各组在滑动窗口两端的系数差。对柱数归纳比较这两端，得到严格上升的终点 $L$。[Plateau](research/paths/formal/Plateau.lean) 证明窗口同时包含两个端点时才能把后面各组的所有独立选择计入。这样的窗口存在当且仅当 $\ell\ge p-3$。
+
+[Early](research/paths/formal/Early.lean) 和 [Advance](research/paths/formal/Advance.lean) 从任一最短半程提取第一组最后一次动作之前的所有大盘动作。每一遗漏块均无法单独容纳起柱星形或一个用遍柱对的完整区间。依次对这些区间计数，得到[显式上界](research/paths/formal/README.md)，五柱 84 至 120 盘统一为 160。A165 的精确上限和 A167 的完整路径数仍依赖书面证明及有限计算。
+
+[核验记录](research/paths/formal/verification.txt)由 [verify.py](research/paths/formal/verify.py) 从空的本地编译目录生成。43 个本地模块编译成功，Lean4Lean 逐模块合计检查 2016 个声明。选定 160 个声明通过公理依赖检查和导出后的内核重放。
+
 ## (b) 未证完或仅为猜测 · Open questions and evidence
 
 ### B1. Main problem and the stronger set conjecture
@@ -11412,3 +11422,7 @@ A120 把第一个待证盘数移到 122。先对 $V_5(121)\ge3967$ 逐项检查�
 ### D38. 从必要性转向可达性与时序
 
 D35–D37 关于 98 盘与一般分组的数学问题已由 A152 至 A159 解决。下一步核验给定长度与柱排列后如何构造真实路径，及各组底盘首动前在原动作表中禁止哪些交织。
+
+### D39. 复算非断点的完整路径数，形式化精确的提前步数
+
+D38 的构造、交织判据及一般停稳时序已有 Lean 证明。优先对 98 盘 16 种组长另写一套计数程序，逐个比较指定中点的疏散数，避免两种算法共用带标记表。将遗漏块的充分性构造、四柱前缀有限图及其认证接入 Lean，使 120 盘的精确上限 18 也能由内核重放。整理可独立审读的论文稿，继续核查优先权。

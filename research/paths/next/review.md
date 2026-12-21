@@ -47,4 +47,4 @@ python -B research/paths/high/count38.py
 python -B research/paths/high/count56.py --boards
 ~~~
 
-两份计数结果逐行匹配 [38 盘表](../high/counts38.txt)与 [10 至 56 盘表](../high/counts56.txt)，其中 10 至 35 盘也按实际盘面核对。另重跑同目录的 check_sharp4、check_shells、check_three、check_all8、check_next16、check_61、check_pairs16、check_pairs32、check_pairs、check_nearby 和 prefix84，均正常通过。未发现需撤回原范围的错误。以上是数学复读与有限计算核对，结构证明尚未形式化，未经过同行评审。
+两份计数结果逐行匹配 [38 盘表](../high/counts38.txt)与 [10 至 56 盘表](../high/counts56.txt)，其中 10 至 35 盘也按实际盘面核对。另重跑同目录的 check_sharp4、check_shells、check_three、check_all8、check_next16、check_61、check_pairs16、check_pairs32、check_pairs、check_nearby 和 prefix84，均正常通过。未发现需撤回原范围的错误。以上是对旧稿的数学复读与有限计算核对。本次复审完成后，统一结构定理又有了 [Lean 证明](../formal/README.md)。研究稿仍未经过同行评审。
