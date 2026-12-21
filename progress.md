@@ -1,6 +1,6 @@
 # Frame–Stewart optimality for five or more pegs
 
-**最优路径结构研究 · 2026 年 12 月 21 日**　[任意柱数统一证明](research/paths/next/all.md)及[研究总览](research/paths/README.md)。对 $p\ge3$，每条最短整塔路径在 $N\ge\binom p2$ 时均按连续盘号成塔，在 $N\ge\binom{p+1}3$ 时每组均在下一组底盘首动前停稳。五柱 98 盘有 96 个带标号中点，120 盘有 6 个。见[复审记录](research/paths/next/review.md)及 A151–A159、B18。结构结论是研究稿，尚未经同行评审或完整 Lean 形式化。
+**最优路径结构研究 · 2026 年 12 月 21 日**　[任意柱数统一证明](research/paths/next/all.md)及[研究总览](research/paths/README.md)。对 $p\ge3$，每条最短整塔路径在 $N\ge\binom p2$ 时均按连续盘号成塔，在 $N\ge\binom{p+1}3$ 时每组均在下一组底盘首动前停稳。五柱 98 盘有 96 个带标号中点，120 盘有 6 个。见[复审记录](research/paths/next/review.md)及 A151–A160、B19。结构结论是研究稿，尚未经同行评审或完整 Lean 形式化。
 
 **Research checkpoint · 2026-12-13** · First log assembled from the surviving files and a literature search. There was no earlier progress log in this directory. All original files have been preserved.
 
@@ -10926,6 +10926,10 @@ $$
 
 **这是我的推断，不是文献里的原话。** [完整证明及最小例子](research/paths/next/delay.md)、[独立回放程序](research/paths/next/check_delay.py)。设 $L=\binom p2\le N\le U=\binom{p+1}3$。第 $j$ 组在下一组底盘首动时尚未归位的盘必为该组最小的 $d_j$ 枚，各余一步且早于再下一底盘。固定组长时，所有 $d_j$ 可独立取 $0$ 至 $\min(j-3,u_j-j+1,\binom{j-1}2-u_{j-1})$。必要性来自一步、两步盘及其占用的无序柱对，充分性由逐组分块、核对临时空柱数的同时构造给出。固定盘数时等价于 $0\le d_j\le j-3,\ \sum d_j\le\min(N-L,U-N)$，因为允许的各组长度区间相加无空缺。因此 $p\ge4$ 时每个内部盘数都有延迟例，$U$ 是此后永远停稳的最小门槛。三至七柱的全部 256,975 个组长和延迟量组合均已构造并逐步回放，八至十三柱各另试 128 个样本。
 
+### A160. 对统一归纳的逐行复核与 Lean 局部证明
+
+**这是我的推断，不是文献里的原话。** 对 A158、A159 的[逐项复审](research/paths/next/all-review.md)未发现实质漏洞。已经把最大访客、峰值返回、严格下降、奇偶计费、真实路径中观察空柱的投影、单步插盘、第三段归位及更高分段的两端计费写为 [Lean 模块](research/paths/formal/README.md)。首批七个文件选定 26 项声明，编译、依赖公理检查和[导出内核重放](research/paths/formal/verification.txt)通过。第三段还可从 $W$ 费用恰为 $2N-\binom p2$ 直接计费。每个柱对至多承载一枚只走一步的盘，其余全动盘至少两步，取等后每盘至多两步。外盘中只走一步者至多 $p-1$，故内盘费用恰取等，若有滞留则可插入一步，矛盾。机器证明的准确前提见模块说明。
+
 ## (b) 未证完或仅为猜测 · Open questions and evidence
 
 ### B1. Main problem and the stronger set conjecture
@@ -11025,6 +11029,10 @@ B14、B16 已由 A134、A139 解决。五柱 84 至 120 盘中，A150 尚余 $70
 ### B18. 任意柱数的中间分段
 
 A152–A156 先处理了五至九柱。A158 进一步给出全部柱数、全部高段的统一证明。本条原有的中点连续性问题在研究稿中已解决。需要对新的归纳和起点修改独立复核，第三段的延迟分类见 A159。
+
+### B19. 统一定理的完整形式化
+
+在 A160 的机器核验中，截取得到的最短全动路径、相应的内盘柱对顺序以及较小问题产生的初塔是输入。尚未在 Lean 中从标准整塔最短路径的题面一并构造这些输入、完成归纳并涵盖全部中点计数。此项与结构定理本身的纸笔证明区分。
 
 ## (c) 已排除的思路 · Excluded arguments
 

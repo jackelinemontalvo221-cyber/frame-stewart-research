@@ -1,0 +1,86 @@
+"""Recompile and replay the local lemmas against the pinned Hanoi modules.
+
+Pass --bin if the Lean 4.36.0 programs are not on PATH. Only checked-out
+sources from this project and the prebuilt upstream modules are required.
+"""
+from argparse import ArgumentParser
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+PIN = "b9e78a11649fbbb41541add27ec144b9d1f06642"
+TARGETS = {
+    "Visitor": ["record_move_is_last", "no_heavier_visitors"],
+    "Shortcut": ["parked", "strictDescent", "peakReturns"],
+    "Parity": ["single_switch", "forced_every", "strict_cost", "odd_blocks"],
+    "Coverage": ["map_pattern", "add_star", "pair", "splice", "number", "project_pattern"],
+    "Insert": ["oneMore", "noFreeCut", "thirdSettles", "physicalThirdSettles"],
+    "Third": ["cap", "outerCost", "settles", "ofObserved"],
+    "Budget": ["half_cost", "price_drop", "settled"],
+}
+
+
+def run(*args, **kw):
+    return subprocess.run(args, check=True, **kw)
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--bin", type=Path)
+    parser.add_argument("--repo", type=Path,
+                        default=ROOT / "local-verify" / "frame-stewart-lean")
+    args = parser.parse_args()
+    repo = args.repo.resolve()
+    if args.bin:
+        os.environ["PATH"] = str(args.bin.resolve()) + os.pathsep + os.environ["PATH"]
+    rev = run("git", "-C", repo, "rev-parse", "HEAD", capture_output=True).stdout
+    if rev.decode().strip() != PIN:
+        raise RuntimeError(f"Expected the upstream commit {PIN}")
+    run("git", "-C", repo, "diff", "--quiet", "HEAD", "--", "Hanoi")
+    version = run("lean", "--version", capture_output=True).stdout.decode()
+    if "version 4.36.0" not in version:
+        raise RuntimeError(version)
+    print(version.strip(), flush=True)
+    built = repo / ".lake" / "build" / "lib" / "lean"
+    if not (built / "HanoiReplay.olean").is_file():
+        raise RuntimeError("Build HanoiAllExact first")
+    work = ROOT / "local-verify"
+    work.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="check-paths-", dir=work) as tmp:
+        out = Path(tmp)
+        os.environ["LEAN_PATH"] = os.pathsep.join([str(out), str(built)])
+        names = []
+        for module, targets in TARGETS.items():
+            run("lean", "-t0", "-DwarningAsError=true", "-R", HERE,
+                "-o", out / (module + ".olean"), HERE / (module + ".lean"))
+            names.extend("Hanoi.Replay." + module + "." + a for a in targets)
+            print("compiled", module, flush=True)
+        audit = out / "AuditStructure.lean"
+        code = "".join("import " + m + "\n" for m in TARGETS)
+        code += "".join("#print axioms " + t + "\n" for t in names)
+        audit.write_text(code, encoding="utf-8")
+        checks = run("lean", "-t0", "-R", out, "-o", out / "AuditStructure.olean",
+                     audit, capture_output=True)
+        report = checks.stdout.decode("utf-8")
+        for name in names:
+            if f"'{name}' does not depend on any axioms" in report.splitlines():
+                continue
+            match = re.search(re.escape("'" + name + "' depends on axioms: [")
+                              + r"([^\]]*)\]", report)
+            if match is None or not set(match[1].split(", ")) <= {
+                    "propext", "Classical.choice", "Quot.sound"}:
+                raise RuntimeError(f"Inspect the axioms of {name}\n{report}")
+        print(report.strip(), flush=True)
+        export = out / "paths.ndjson"
+        with export.open("wb") as output:
+            run("leanexport", "AuditStructure", "--", *names, stdout=output)
+        run("leanchecker-paranoid", "--from-export", export)
+        print("kernel replay passed for", len(names), "declarations", flush=True)
+
+
+if __name__ == "__main__":
+    main()

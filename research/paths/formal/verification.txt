@@ -1,0 +1,36 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+compiled Visitor
+compiled Shortcut
+compiled Parity
+compiled Coverage
+compiled Insert
+compiled Third
+compiled Budget
+'Hanoi.Replay.Visitor.record_move_is_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Visitor.no_heavier_visitors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Shortcut.parked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Shortcut.strictDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Shortcut.peakReturns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Parity.single_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Parity.forced_every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Parity.strict_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Parity.odd_blocks' depends on axioms: [propext, Quot.sound]
+'Hanoi.Replay.Coverage.map_pattern' does not depend on any axioms
+'Hanoi.Replay.Coverage.add_star' depends on axioms: [propext, Quot.sound]
+'Hanoi.Replay.Coverage.pair' depends on axioms: [propext, Quot.sound]
+'Hanoi.Replay.Coverage.splice' depends on axioms: [propext, Quot.sound]
+'Hanoi.Replay.Coverage.number' depends on axioms: [propext, Quot.sound]
+'Hanoi.Replay.Coverage.project_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Insert.oneMore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Insert.noFreeCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Insert.thirdSettles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Insert.physicalThirdSettles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Third.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Third.outerCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Third.settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Third.ofObserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Budget.half_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Budget.price_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanoi.Replay.Budget.settled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean default kernel accepts the solution
+kernel replay passed for 26 declarations
