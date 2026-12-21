@@ -1,6 +1,6 @@
 # Frame–Stewart optimality for five or more pegs
 
-**最优路径结构研究 · 2026 年 12 月 21 日**　[总览与证明索引](research/paths/README.md)收录[复审记录](research/paths/next/review.md)和 A151–A156。对 $p=5,\ldots,9$，每条最短路在 $N\ge\binom p2$ 时均按连续盘号成塔。见[五柱一般证明](research/paths/next/descent.md)至[九柱证明](research/paths/next/nine.md)。五柱 98 盘有 96 个带标号中点，120 盘有 6 个。任意固定柱数只剩有限多层需要处理。参见 B18、D36。结构结论尚未经同行评审或 Lean 形式化。
+**最优路径结构研究 · 2026 年 12 月 21 日**　[总览与证明索引](research/paths/README.md)收录[复审记录](research/paths/next/review.md)和 A151–A157。对 $p=5,\ldots,9$，每条最短路在 $N\ge\binom p2$ 时均按连续盘号成塔。见[五柱一般证明](research/paths/next/descent.md)至[九柱证明](research/paths/next/nine.md)。五柱 98 盘有 96 个带标号中点，120 盘有 6 个。任意固定柱数只剩有限多层需要处理。参见 B18、D37。结构结论尚未经同行评审或 Lean 形式化。
 
 **Research checkpoint · 2026-12-13** · First log assembled from the surviving files and a literature search. There was no earlier progress log in this directory. All original files have been preserved.
 
@@ -10912,6 +10912,10 @@ $$
 
 **这是我的推断，不是文献里的原话。** [九柱证明](research/paths/next/nine.md)，[九行整数表复核](research/paths/next/check_nine.py)。对于 $\mu=4,8,16$，利用 $H$ 时组柱上的 $y=g-h$ 枚小盘此后都要离柱，若曾独留还至少有 $y-1$ 枚回柱，比较前后费用与两根非目标空柱给出的收塔上界，排除错位。对于 $\mu\ge32$，从 $H$ 的 $B\ge99$ 开始，每倒退一个完整柱对区间，最大在外盘号 $n$ 严格增大，预算至少增加 $\max(2n-6,4n-192)$。前项来自一步盘上限，后项来自插入二十八枚一次盘。以切口补塔费用作上界，倒推八次得 $n\ge109$，预算至少 1267。此前的星形段与完整段已使这 $n$ 枚盘走了足够多步，倒放其余盘得到预算至多 $63n-23(4n-192)\le1255$，矛盾。因此九柱从 36 盘起全部连续分组。
 
+### A157. 任意柱数下从两个切口估计错位的必要代价
+
+**这是我的推断，不是文献里的原话。** [两个引理的完整证明](research/paths/next/two-cuts.md)。若 $\ell\ge5$ 时第一组错位，删去 $1,\ldots,g$ 后倒放余盘，启动余量 $D$ 至少为 $p-1$。否则各反向柱对区间都用遍全部柱，连同起始星形段给 $\rho\le g-t$。选首次归柱最晚的一枚跟踪或同时插入始终在外的盘，扣除其余盘的归柱和让位，得 $\rho\ge\lambda-2+g-t$，矛盾。再按后段一步盘的起讫位置分类，或在盘 $g$ 归柱前跟随它搬虚拟塔，或在最终最大错位盘留在组柱期间跟随挡住它的大盘，可得 $B\ge 2g-t+\mu-1$。如果 $g\le p-1$，切口补塔只需 $2g-t$ 步，因此 $g\ge p$。
+
 ## (b) 未证完或仅为猜测 · Open questions and evidence
 
 ### B1. Main problem and the stronger set conjecture
@@ -11156,6 +11160,10 @@ A120 中若对 $b\ge30$ 只取 $F_{31}$ 和 $I(0,r,0)$，则 $r=32,\ldots,38$ �
 
 97 盘参数上限下，按宽度四合并时末轮还剩一个状态。它仅满足放宽后的必要条件。把合并宽度缩至一，按同一组数学不等式重新计算，末轮归零。不能把宽松合并后的存活状态当作可实现的最短路。
 
+### C18. 倒放大盘时必须核对大小关系
+
+只删除切口时在外的 $h$ 枚，就可能留下比它们小的盘。这些小盘可使用在外盘所在的柱，不能据其动作断言在外盘挡住了某一对柱。A157 统一删去前 $g$ 枚，再对确实较大的盘使用柱对定理。同一初柱也可能有多枚盘先后一步直达目标柱，只有把先到者以后必须让位的步数计进来，才能按初柱数限制总节省。
+
 ## (d) 下一步计划 · Next step
 
 ### D1. One target with a four-move gap (historical, settled in A11)
@@ -11341,3 +11349,7 @@ A120 把第一个待证盘数移到 122。先对 $V_5(121)\ge3967$ 逐项检查�
 ### D36. 加强全柱对区间的计费
 
 在第一组启动时利用较小盘数的中点分类，研究前 $G(H)$ 枚是否来自同柱。再从 $H$ 逐段倒推，比较补成第一组整塔所需的步数与全柱对区间中必付的费用。
+
+### D37. 比较首次入柱前后及倒退各切口的费用
+
+把 A157 与盘 $g$ 首次进入 $Y$ 前一刻全体较小盘都在外这一事实结合，分别考察早于和晚于首个用遍区间的情形。较高分段则在倒推的每一层使用全动下界，寻找不依赖固定柱数的截止条件。
