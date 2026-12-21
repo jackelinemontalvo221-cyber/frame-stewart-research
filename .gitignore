@@ -3,6 +3,7 @@
 /AGENTS.md
 /4柱诺塔讲义/
 *.pdf
+!/output/pdf/shortest-paths-zh.pdf
 *.docx
 *.doc
 *.zip

@@ -1,5 +1,7 @@
 # 多柱汉诺塔与 Frame–Stewart 猜想
 
+**[中文论文初稿《多柱汉诺塔整塔最短路径的中点结构与停稳时刻》](output/pdf/shortest-paths-zh.pdf)**　[LaTeX 源稿](research/paths/paper/shortest-paths-zh.tex) · [阅读与复核说明](research/paths/paper/README.md)。研究稿尚未经同行评审，未核实优先权。
+
 **最优路径结构研究 · 2026 年 12 月 21 日**　[任意柱数统一证明](research/paths/next/all.md)给出所有 $p\ge3$ 的中点结构。当 $N\ge\binom p2$，每条最短路的中点都按连续盘号成塔。当 $N\ge\binom{p+1}3$，每组在下一组底盘首动前已经归齐。五柱 98 盘和 120 盘分别有 96 个和 6 个带标号中点。参见[研究总览](research/paths/README.md)、[较小盘数分类](research/paths/short.md)和[早期证明复审](research/paths/next/review.md)。[中点与时序定理已通过 Lean 核验](research/paths/formal/README.md)。研究稿尚未经同行评审。
 
 [五柱 10 至 120 盘的最短路径数](research/paths/next/count120.md)和[完整整数表](research/paths/next/counts120.txt)。固定起终柱，辅助柱带标号。98 盘共 96 个中点，整条最短路径数有 617 位。120 盘共 6 个中点，路径数有 531 位。另见[最多能提前多少步](research/paths/next/prefix.md)。

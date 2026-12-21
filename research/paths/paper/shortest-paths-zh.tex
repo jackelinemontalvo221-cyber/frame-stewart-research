@@ -1,0 +1,556 @@
+% !TeX program = xelatex
+% Run XeLaTeX twice from this directory. No external illustrations or bibliography files.
+\documentclass[UTF8,a4paper,zihao=-4,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[top=25mm,bottom=25mm,left=26mm,right=26mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,unicode-math}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setmathfont{texgyretermes-math.otf}
+\usepackage{booktabs,tabularx,enumitem,fancyhdr,needspace,tikz,caption}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{133E55}
+\definecolor{accent}{HTML}{076D70}
+\definecolor{note}{HTML}{435966}
+\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=accent,urlcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={多柱汉诺塔整塔最短路径的中点结构与停稳时刻},pdfsubject={连续分组、合法交织与带标号的中点计数},pdfkeywords={汉诺塔，最短路径，Frame-Stewart，组合计数}}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=1.25em plus .2em,afterskip=.55em},
+subsection={format=\normalsize\bfseries\color{ink},beforeskip=.9em,afterskip=.32em}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{note}多柱汉诺塔整塔最短路径的中点结构与停稳时刻}
+\fancyhead[R]{\small\color{note}研究稿\quad 2026 年 12 月}
+\fancyfoot[C]{\small\color{note}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{2em}
+\linespread{1.21}
+\raggedbottom
+\setlist[enumerate]{label=(\roman*),leftmargin=2.5em,topsep=.2em,itemsep=.22em,parsep=0pt}
+\newtheoremstyle{cn}{.6em}{.4em}{\normalfont}{0pt}{\color{ink}\bfseries}{}{.8em}{\thmname{#1}\thmnumber{ #2}\thmnote{（#3）}}
+\theoremstyle{cn}
+\newtheorem{thm}{定理}
+\newtheorem{lem}{引理}
+\newtheorem{prop}{命题}
+\newtheorem{cor}{推论}
+\renewcommand{\proofname}{\normalfont\bfseries 证明}
+\renewcommand{\refname}{参考文献}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,skip=4pt}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{#1}\quad}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\LL}{L_p}
+\newcommand{\UU}{U_p}
+\newcommand{\sourcebase}[1]{https://github.com/jackelinemontalvo221-cyber/frame-stewart-research/#1/d44c07bb12cc81420d8632cb6a88923d5a1a49a6/research/paths/formal}
+\newcommand{\repo}{\sourcebase{tree}}
+\newcommand{\upstream}{https://github.com/agolkjaoi/frame-stewart-lean/tree/b9e78a11649fbbb41541add27ec144b9d1f06642}
+\newcommand{\lean}[2]{\href{\sourcebase{blob}/#1.lean}{\texttt{#1.#2}}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{19pt}{25pt}\selectfont\bfseries\color{ink}多柱汉诺塔整塔最短路径的中点结构与停稳时刻\par}
+\vspace{.48em}
+{\large Midpoints and settling times on shortest tower transfers\\[-.12em]
+in the multi-peg Tower of Hanoi\par}
+\vspace{.4em}
+{\small\color{note}中文研究稿\quad 2026 年 12 月 21 日\quad 未经同行评审}
+\end{center}
+\begin{quotation}\small
+\noindent\textbf{摘要}\quad
+在全连通的 $p$ 柱汉诺塔中，固定整塔的起柱和终柱。我们刻画最短路径在最大盘移动前一刻可能出现的全部盘面。利用整塔距离和自由端点全动距离的精确公式，证明当盘数 $N\ge\binom p2$ 时，各辅助柱恰好承载连续盘号的区间，区间长度的上下界与总和构成可达的充要条件。对给定中点，两侧的走法恰由各组在指定柱集上的最短整塔转移合法交织而成。当 $N\ge\binom{p+1}3$ 时，每组在下一组底盘首动前已经停稳。对 $p\ge4$，这两个门槛均不能降低。证明的关键是在原路径中观察一对柱何时可用，再在另一条具有自由端点的最短路径中实施缩短。我们还给出小盘数的逐盘判据及带标号中点数的精确峰值区间。
+
+\smallskip\noindent\textbf{关键词}\quad 汉诺塔\quad Frame--Stewart 递推\quad 最短路径\quad 取等条件\quad 中点计数
+\end{quotation}
+
+\section{引言}
+五柱 120 盘的整塔最短转移需要 7423 步。只知道这个长度，能否说出第 3712 步之前每枚盘在哪里？本文证明，除三根辅助柱的重命名外，答案唯一。最大盘仍在起柱，三座辅助塔分别由盘 $1$ 至 $84$、$85$ 至 $112$、$113$ 至 $119$ 组成。更早的时候，一旦盘 $112$ 准备第一次移动，最小的 $84$ 枚盘就已经在自己的中点柱上。相同的问题在五柱 98 盘有不同的答案，允许的组长共有 $16$ 种。
+
+Frame 和 Stewart 的递归构造 \cite{fs} 给出了一族整塔转移。Klavžar 等 \cite[定义 2.2--2.4]{kmp} 讨论了按连续盘号分组并逐组减少可用柱数的构造。本文关心其逆向问题，即给定一条任意的最短路径，能否从中恢复这样的组，并确定组间允许的交织。这里按底盘号排序，不要求组长递减。Bousch \cite{bousch} 证明了四柱情形的最优性。Grosu \cite{grosu} 研究了起终盘面自由、每盘至少移动一次的路径。本文使用公开 Lean 工程 \cite{ag} 中上述两类距离对一般柱数的精确值，并沿用其中按各柱到访盘号截取路径的想法。我们把这两个精确值列为外部输入，在其基础上研究任意最短路径必须满足的取等条件。
+
+最大盘在中间只动一次的性质见 Hinz 与 Parisse \cite[引理 2]{hp}。Jörgensen \cite[第 5、7--8 页]{jorg} 讨论了非连续堆叠，并按栈高合并中点。本文区分每一枚盘的位置和每一根柱的标号。即使固定这样的中点，各盘的移动次数仍可能不同，四柱 11 盘的实例见 Bousch 等 \cite[命题 1 的证明]{note}。因此下文分别说明哪些中点能出现，以及经过某个中点时各组动作怎样穿插。
+
+\section{模型与主定理}\label{sec:main}
+有 $p\ge3$ 根带标号的柱，任意两柱相通。盘 $1,\ldots,N$ 从小到大编号，$N\ge1$。一个盘面给每枚盘指定一根柱，同柱从上到下盘号递增。每步移动一枚盘到另一根柱，要求起落两柱都没有更小的盘。所有步的费用均为一。固定相异的起柱 $S$ 和终柱 $T$，初态与终态分别是这两柱上的整塔。
+
+一条整塔最短路径中最大盘的唯一动作把它从 $S$ 移到 $T$，证明见引理~\ref{lem:half}。称这一步\emph{之前}的盘面为\textbf{中点}。小盘在该步前后的位置相同。从任一端出发，走到且包括最大盘这一步，称为一个\textbf{半程}。删去其末步后称为\textbf{疏散}。从终端倒读时，把 $S,T$ 的角色互换。路径在一组盘上的投影保留且只保留这些盘的动作，次序不变。
+
+对 $j\ge3$，令
+\begin{equation}\label{eq:levels}
+ s_j(t)=\binom{t+j-3}{j-2}\quad(t\ge0),\qquad
+ \LL=s_p(3)=\binom p2,\qquad \UU=s_p(4)=\binom{p+1}3 .
+\end{equation}
+约定 $s_j(0)=0$。第 $\ell$ 段指闭区间 $[s_p(\ell),s_p(\ell+1)]$。共用端点时可按两段分别使用结论，使用第四段的时序性质时取 $\ell\ge4$。
+
+\begin{thm}[中点、投影与停稳]\label{thm:main}
+设 $N\ge\LL$，取 $\ell\ge3$ 使 $s_p(\ell)\le N\le s_p(\ell+1)$。对任一最短整塔路径，中点的 $p-2$ 根辅助柱均非空。按其底盘号从小到大记为 $Y_p,Y_{p-1},\ldots,Y_3$。记 $Y_j$ 的底盘为 $b_j$，令 $b_{p+1}=0$，并定义
+\[
+ I_j=\{b_{j+1}+1,\ldots,b_j\},\qquad
+ u_j=b_j-b_{j+1},\qquad P_j=\{S,T,Y_3,\ldots,Y_j\}.
+\]
+\begin{enumerate}
+\item \textbf{中点。}柱 $Y_j$ 上的盘集恰为 $I_j$。所有可达中点由辅助柱的任意排列和下列全部整数解给出
+\begin{equation}\label{eq:range}
+ s_j(\ell-1)\le u_j\le s_j(\ell)\quad(3\le j\le p),\qquad
+ \sum_{j=3}^p u_j=N-1 .
+\end{equation}
+\item \textbf{投影。}每侧疏散在 $I_j$ 上的投影是 $P_j$ 上从该侧起柱到 $Y_j$ 的最短整塔转移。反之，任取这样的投影，保持各自内部次序作逐步合法的交织，即得最短疏散。两侧可以独立选择，只须辅助柱上的逐盘配置一致。
+\item \textbf{停稳。}若 $N\ge\UU$，从任一端读起，记 $H_j$ 为 $b_j$ 的首次移动，$H_2$ 为最大盘移动，$H_{p+1}$ 为开始前的时刻。$I_j$ 的所有疏散动作都严格位于 $H_{j+1}$ 与 $H_{j-1}$ 之间。在整路中，从下一组底盘首次移动到其末次移动，前一组一直完整留在自己的中点柱上。
+\end{enumerate}
+\end{thm}
+每个投影只在 $j$ 根柱上搬运至多 $s_j(\ell)$ 枚盘，位于低一段。定理因而给出递归描述。交织时应按照实际盘面检查合法性，不能任意交换相邻两步。第~\ref{sec:short} 节给出 $N\le\LL$ 的完整判据，第~\ref{sec:sharp} 节考察停稳的界限。
+\section{两个距离与截取等号}\label{sec:clip}
+记 $\Phi_j(n)$ 为 $j$ 柱 $n$ 盘的整塔最短距离，$\Phi_j(0)=0$。若路径的起终盘面均可自由选取，只要求每枚盘至少移动一次，称为\textbf{全动路径}。用 $\Gamma_j(n)$ 表示这类路径的最短长度。这里允许某枚盘最终回到原柱。本文使用 \cite{ag} 中的下列两个精确值
+\begin{align}
+ \Phi_j(n+1)-\Phi_j(n)&=2^t &&\bigl(s_j(t)\le n<s_j(t+1),\ t\ge0\bigr),\label{eq:diff}\\
+ 4\Gamma_j(n)&=\Phi_j(n)+2j-1 &&(n\ge j-1).\label{eq:gamma}
+\end{align}
+其中全动公式的四柱情形及一般情形的猜想分别见 \cite[定理 5、猜想 6]{grosu}。下文只从 \eqref{eq:diff} 和 \eqref{eq:gamma} 出发，不需要关于最短路径形状的额外假设。
+
+\begin{lem}[半程]\label{lem:half}
+从 $j$ 柱 $n$ 盘整塔出发，直到且包括最大盘首次移动，最少需要
+$\alpha_j(n)=(\Phi_j(n)+1)/2$ 步。每条最短整塔路径恰有一次最大盘动作，两侧半程均达到此下界。
+\end{lem}
+\begin{proof}
+设最短的这种前缀长 $a$，末步从 $S$ 到 $X$。此时所有小盘均避开 $S,X$。交换这两根柱名，把前 $a-1$ 步倒放，便补成从 $S$ 到 $X$ 的整塔转移。重命名柱子不影响长度，故 $\Phi_j(n)\le2a-1$。反向估计时，取整路从两端到各自第一次最大盘动作的部分，各至少 $a$ 步，且至多共用一步。总长至少 $2a-1$，取等迫使共用这一步，且两段各长 $a$。
+\end{proof}
+
+\begin{lem}[分组费用]\label{lem:cost}
+若 $\ell\ge2$，$s_p(\ell)\le N\le s_p(\ell+1)$，则对和为 $N-1$ 的任意非负整数组长 $u_p,\ldots,u_3$，
+\[
+ \sum_{j=3}^p\Phi_j(u_j)\ \ge\ \alpha_p(N)-1 .
+\]
+等号成立当且仅当 \eqref{eq:range} 成立，此时还有
+\begin{equation}\label{eq:sum}
+ \alpha_p(N)=1+\sum_{j=3}^p\Phi_j(u_j),\qquad
+ \Gamma_p(N)=1+\sum_{j=3}^p\alpha_j(u_j).
+\end{equation}
+\end{lem}
+\begin{proof}
+令 $D_j(t)=2^t s_j(t)-\Phi_j(s_j(t))$。由 \eqref{eq:diff}，对 $t\ge1$ 有
+$D_j(t)-D_j(t-1)=2^{t-1}s_j(t)$，且 $D_j(0)=0$。帕斯卡恒等式给出
+\[
+ s_p(h)=1+\sum_{j=3}^p s_j(h-1)\quad(h\ge1),\qquad
+ D_p(\ell)=2^\ell-1+2\sum_{j=3}^pD_j(\ell-1).
+\]
+第二式由第一式乘 $2^{h-1}$ 后对 $1\le h\le\ell$ 求和得到。代入 $\Phi_p(N)=2^\ell N-D_p(\ell)$，得
+\[
+ \alpha_p(N)-1=2^{\ell-1}(N-1)-\sum_{j=3}^p D_j(\ell-1).
+\]
+由增量单调，$\Phi_j(v)\ge2^{\ell-1}v-D_j(\ell-1)$，且仅在
+$[s_j(\ell-1),s_j(\ell)]$ 上取等。相加即得第一式及取等条件。再用
+$2\Gamma_p(N)=\alpha_p(N)+p-1$，以及各 $u_j\ge1$，得 \eqref{eq:sum} 的第二式。
+\end{proof}
+
+\subsection{由原路径确定候选分组}
+取任一最短半程 $U$。本节允许 $\ell=2$，此时各组只是按盘号划出的候选区间，尚不能断言它们分别聚在一根柱上。按 \cite{ag} 的截取方法，在最大盘动作之前，对每根仍有小盘的柱 $Z$，记录此前到过 $Z$ 的最大盘号 $m(Z)$。在这些柱中选取 $m(Z)$ 最小的一根为 $Y_p$，置 $b_p=m(Y_p)$。删去盘 $1,\ldots,b_p$ 的动作。更大的盘从未使用过 $Y_p$，故可同时删去该柱。
+
+在余下的投影上重复这一步。剩 $j$ 根柱时选得 $Y_j,b_j$，这一轮删去的盘为 $I_j$。保留原盘号。若只余最大盘则停止，其余未选的辅助柱任意补入，空组长度记零。令 $h$ 为非空组数。对每一非空组，按原时间把本组动作拆成两部分
+\[
+ A_j=\text{底盘候选 $b_j$ 首动前的本组动作},\qquad
+ R_j=\text{从该次首动 $H_j$ 起的本组动作}.
+\]
+构造动作序列 $W$，按 $U$ 的次序保留各 $R_j$ 和最大盘的一步。把各组在各自 $H_j$ 前一刻的位置合并为 $W$ 的初态，盘 $N$ 仍在 $S$。
+
+\begin{lem}[截取取等]\label{lem:clip}
+所有 $p-2$ 组均非空，组长满足 \eqref{eq:range}。对每个 $j$，$A_j$ 接 $H_j$ 是 $P_j$ 上长 $\alpha_j(u_j)$ 的最短半程。$W$ 是最短全动路径。盘 $b_j$ 在 $U$ 中只动一步，从 $S$ 直达 $Y_j$，更大的盘始终避开 $Y_j$。
+\end{lem}
+\begin{proof}
+从整塔出发，各盘的首次移动按盘号严格递增。因此，从 $H_j$ 起，本组与所有较小组在 $W$ 中的位置都和 $U$ 的相应时刻相同。尚未开始重放的较大盘不影响这些动作，故 $W$ 合法。
+
+对任意 $d\in I_j$ 且 $d<b_j$，设 $d$ 在中点位于 $Z$。第 $j$ 轮选择时该柱仍非空，曾有盘 $v\ge b_j$ 到过 $Z$。因 $Z\ne S$，盘 $v$ 到达 $Z$ 的动作不早于 $H_j$，且当时 $d$ 不在 $Z$。故 $d$ 此后必须再到达 $Z$，这一步被保留。各 $b_j$ 和盘 $N$ 的首动也被保留，故 $W$ 全动。
+
+置 $V=\alpha_p(N)-1$。由 $\abs W+\sum_j\abs{A_j}=V+1$ 和 \eqref{eq:gamma}，有恒等式
+\begin{equation}\label{eq:balance}
+\begin{aligned}
+ 0={}&\left(\sum_{j=3}^p\Phi_j(u_j)-V\right)+(p-2-h)\\
+ &+2\sum_{u_j>0}\bigl(\abs{A_j}+1-\alpha_j(u_j)\bigr)
+   +2\bigl(\abs W-\Gamma_p(N)\bigr).
+\end{aligned}
+\end{equation}
+首项由引理~\ref{lem:cost} 非负。第三项非负是因为每一组都从整塔出发，且不用先前已删的柱。另两项由定义非负，故各项分别为零。
+
+若 $b_j$ 在 $H_j$ 之后还会移动，可在 $W$ 中把它初置于首动落柱并删去首动。此前仅有比它小的盘移动，首动之后恢复原状态，且 $b_j$ 仍动过，违反全动最短性。因此它只动一次。它曾到过 $Y_j$，故这一步只能直达 $Y_j$。大于 $b_j$ 的盘均避开该柱，故 $b_j$ 正是其实际底盘。这样选出的各柱与按中点底盘递增得到的顺序一致。
+\end{proof}
+
+至此确定了各柱底盘，但仍可能有某个 $d<b_j$ 在中点落在另一根柱上。要排除这一可能，需要同时使用 $U$ 与 $W$。
+\section{从柱对覆盖到必须移动的盘}\label{sec:pairs}
+\subsection{归纳次序}
+给每一步标上其起落两柱构成的无序对。一个连续动作区间若包含所有形如 $\{S,X\}$ 的柱对，称其覆盖 $S$ 处的星形。若包含柱集的每个无序对，称为完整区间。以下区间均包含两个端点动作，相邻两区间恰共用一个端点动作。
+
+\key{辅助命题 $\mathcal C(t)$}
+第 $t\ge2$ 段的任一最短半程，可依次分成一个覆盖起柱星形的区间和 $2^{t-2}-1$ 个完整区间。
+
+$\mathcal C(2)$ 由引理~\ref{lem:clip} 立即得到。各底盘从起柱直达各辅助柱，最大盘从起柱直达终柱，整个半程覆盖星形。对 $\ell\ge3$，先用 $\mathcal C(\ell-1)$ 和低一段已证的结构结论，按柱数从小到大证明第 $\ell$ 段的结构。再对所有柱数建立 $\mathcal C(\ell)$。在 $\ell=3$ 的起步中，只用 $\mathcal C(2)$，无需假定第二段分组连续。
+
+固定第 $\ell$ 段。三柱时只有一根辅助柱，最大盘动作前其余盘都在这根柱上。该转移长度是 $\alpha_3(N)-1=\Phi_3(N-1)$，停稳条件也成立。以下设 $p\ge4$，先研究最小的第一组盘。记
+\[
+ q=p-1,\qquad u=u_p,\qquad Y=Y_p,\qquad P=P_q,\qquad k=N-u,\qquad H=H_q .
+\]
+称 $1,\ldots,u$ 为外盘，其余为内盘。内盘只使用 $P$。由 $k=1+\sum_{j=3}^q u_j$ 及帕斯卡恒等式，$s_q(\ell)\le k\le s_q(\ell+1)$。
+
+\subsection{同一时刻的两种投影}
+记 $Q$ 为原半程 $U$ 中第 $q$ 组截至 $H$ 的投影，即 $A_q$ 接 $H$。它是 $P$ 上 $u_q$ 盘的最短半程，属于第 $\ell-1$ 段。它的每一步都晚于 $H_p$，且在该动作的原时刻，两端柱都没有外盘。另记 $E$ 为 $W$ 中全部内盘动作。它从 $H$ 开始，是 $P$ 上 $k$ 盘的全动路径。各内组底盘和最大盘的动作合起来用遍 $P$。此处只用 $\abs E\ge\Gamma_q(k)$。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, font=\small]
+\foreach \a/\b in {1.5/H_p,8.5/H,12.5/H_2}{
+  \draw[densely dashed, note!55] (\a,.23)--(\a,-2.03);
+  \node[above,ink] at (\a,.23) {$\b$};
+}
+\foreach \y/\n in {0/U,-.88/Q,-1.76/W}{
+  \node[left] at (.1,\y) {$\n$};
+}
+\draw[thick,note] (.3,0)--(12.5,0);
+\draw[ultra thick,accent] (2.2,-.88)--(8.5,-.88);
+\draw[ultra thick,ink] (1.5,-1.76)--(8.5,-1.76);
+\draw[thick,note] (8.5,-1.76)--(12.5,-1.76);
+\foreach \a in {2.2,3,4.9,5.8,7.45,8.5}{
+ \draw[accent!60] (\a,0)--(\a,-.88);
+ \fill[accent] (\a,0) circle (2pt);
+ \fill[accent] (\a,-.88) circle (2pt);
+}
+\foreach \a in {1.5,3.6,4.24,6.85,8.05}{
+ \fill[ink] (\a,0) circle (2pt);
+ \fill[ink] (\a,-1.76) circle (2pt);
+}
+\foreach \a in {8.5,12.5}{
+ \fill[accent] (\a,-1.76) circle (2pt);
+}
+\node[below,accent] at (5.3,-.88) {观察内盘动作腾出的柱对};
+\node[below,ink] at (5,-1.78) {仅保留外盘动作};
+\node[below,note] at (10.5,-1.78) {$E$ 与余下外盘动作};
+\node[above,note] at (10.5,0) {原半程};
+\end{tikzpicture}
+\caption{截取前后的时间对应。点仅示意动作的位置。$Q$ 的末步是 $E$ 的首步。$H$ 之前，$Q$ 的其他动作在 $W$ 中都已删去。}\label{fig:clock}
+\end{figure}
+
+记 $a$ 为 $H$ 后的外盘动作数，置 $x=\abs E-\Gamma_q(k)$，$B=x+a$。分别对 $p$ 柱与 $q$ 柱使用 \eqref{eq:sum} 得 $\Gamma_p(N)=\alpha_p(u)+\Gamma_q(k)$。从 $\abs W=\Gamma_p(N)$ 中扣去 $\abs E$ 和 $a$，得到
+\begin{equation}\label{eq:budget}
+ \#\{\text{从 $H_p$ 起至 $H$ 前的外盘动作，含 $H_p$}\}=\alpha_p(u)-B .
+\end{equation}
+
+取 $\mu=2^{\ell-3}$。对 $Q$ 使用 $\mathcal C(\ell-1)$，得到星形段和 $\mu-1$ 个完整段。按原时刻拉回这些区间。$H_p$ 后除盘 $u$ 外的外盘都在 $P\setminus\{S\}$，星形段用遍 $P$，于是到星形段末每枚外盘都已在 $W$ 中移动过。相邻区间的共用端点属于内盘，数外盘步时没有重复。
+
+\subsection{尚在归位柱之外的最大盘}
+从 $H_p$ 后开始，记仍在 $P$ 上的最大外盘号为 $G$。若所有外盘都在 $Y$，置 $G=0$。此时盘号大于 $G$ 的外盘已经移动过且全在 $Y$。若它们此后还有动作，在 $W$ 中让这些盘都停在 $Y$，删去其后动作。较小盘不受影响，内盘始终不用 $Y$，全动性仍成立，矛盾。因此这些盘不再移动，$G$ 单调不增。
+
+记 $g=G(H)$，读取 $H$ 前后任一侧都相同。若 $g=0$，第一组已在 $H$ 前停稳。以下直到另作说明均设 $g>0$。
+
+\begin{lem}\label{lem:outside}
+从 $H_p$ 后到 $H$ 之间，任一时刻的最大在外盘日后必进入 $Y$。并且 $B\ge g$。
+\end{lem}
+\begin{proof}
+若某一时刻的最大在外盘从此不进 $Y$，因为更大的外盘已固定，它就是盘 $g$。它在 $H$ 之前已动过。$H$ 时它所在的柱避开 $H$ 的两端，而 $E$ 用遍 $P$，故它在 $H$ 之后也必须动。
+
+只在全动路径 $W$ 中改变次序，把盘 $g$ 改排为最大的外盘，其他盘相对大小不变。把它初置于 $H$ 时的位置，删去其在 $H$ 前的全部动作。此前余下的动作全属于比它小的盘。此后同它交换过大小关系的盘全固定在 $Y$，而它自己不进 $Y$。故余下动作合法且仍全动。重编号后盘数不变，长度严格缩短，与 $W$ 的最短性矛盾。
+
+特别地，盘 $g$ 将进入 $Y$。盘 $1,\ldots,g$ 在 $H$ 时若在 $P$，则被 $E$ 迫使移动，若在 $Y$，则须为盘 $g$ 让路。故 $B\ge a\ge g$。
+\end{proof}
+
+\begin{lem}\label{lem:drop}
+$Q$ 的每个完整区间内，$G$ 严格下降，且盘 $1,\ldots,g$ 各动至少一步。
+\end{lem}
+\begin{proof}
+若 $G$ 在某完整区间恒为 $b$，记盘 $b$ 在区间两端所在柱为 $X,Z$。它若不动，会阻挡使用 $X$ 的动作。若只动一步，则柱对 $\{X,Z\}$ 始终至少有一端被它占据。因此至少动两步。
+
+若 $X=Z$，在 $W$ 中令它保持不动。若 $X\ne Z$，取 $Q$ 在本区间中使用 $\{X,Z\}$ 的一步。此步不可能是任一端点，故严格早于 $H$。在 $W$ 中按已执行的外盘步数找到这一空隙。原来在这里两柱均无外盘，因为此时外盘与 $U$ 同步。现在改为使盘 $b$ 一直等在 $X$，在此空隙从 $X$ 一步到 $Z$，停到段末。其余外盘中更大的均在 $Y$，较小的不受妨碍。此段 $W$ 中还没有内盘动作，静置的内盘又都更大，故改动合法。
+
+两种改法均在段末恢复原盘面。盘 $b$ 后来还要进入 $Y$，所以删去本段原有动作不会破坏全动性。这样便缩短了 $W$，矛盾。于是 $G$ 严格下降。第一次下降时进入 $Y$ 的盘号大于 $g$，就在这一步以前，盘 $1,\ldots,g$ 都在 $P$。其中段首在 $Y$ 的盘必须已离开，段首在 $P$ 的盘则因该段用遍 $P$ 也必须移动。
+\end{proof}
+\section{从两端计步并完成归纳}\label{sec:parity}
+\subsection{第三段的中点}
+先设 $\ell=3$。此时 $p-1\le u\le\binom p2$。由 \eqref{eq:diff} 有 $\alpha_p(u)=2u-p+1$。考察 $H_p$ 后一刻除 $Y,S$ 外的 $p-2$ 根柱。对每根柱单独取出盘号大于 $g$ 的外盘，若有 $n>0$ 枚，它们从一座塔出发，到 $H$ 时均在 $Y$。最大一枚必须移动，其余每枚在这枚盘的首次移动前和末次移动后都须移动，至少共走 $2n-1$ 步。再计入盘 $u$ 的一步和盘 $1,\ldots,g$ 在星形段结束前各自至少一步，得
+\[
+ \alpha_p(u)-B\ \ge\ 1+2(u-1-g)-(p-2)+g
+      =\alpha_p(u)-g .
+\]
+结合引理~\ref{lem:outside}，必有 $B=a=g$，$x=0$。故 $E$ 本身最短，盘 $1,\ldots,g$ 在 $H$ 后各只动一步。
+
+假设中点仍有外盘 $f$ 位于 $P$。我们把 $E$ 切成 $E_1E_2$，找出两根不同的柱 $X,Z\in P$，使 $E_1$ 不用 $X$，$E_2$ 不用 $Z$。
+\begin{enumerate}
+\item 若盘 $f$ 在 $H$ 时已位于 $P$，按它此后唯一一步的时刻切分。取此步的起落柱为 $X,Z$。该步前后盘 $f$ 分别占着这两柱，所需条件成立。
+\item 若盘 $f$ 在 $H$ 时位于 $Y$，则 $f<g$，它须在盘 $g$ 入 $Y$ 前离开。按盘 $g$ 入 $Y$ 的时刻切分。取 $X$ 为盘 $g$ 的原柱，$Z$ 为盘 $f$ 的落柱。若 $X=Z$，盘 $f$ 会阻挡盘 $g$ 离开。盘 $g$ 在切分前占着 $X$，盘 $f$ 在切分后占着 $Z$。
+\end{enumerate}
+给 $E$ 增加一枚新最小盘，初置于 $X$，在两段之间从 $X$ 移到 $Z$，以后不动。这给出长 $\Gamma_q(k)+1$ 的 $k+1$ 盘全动路径。但 $k\ge s_q(3)$，由 \eqref{eq:diff} 和 \eqref{eq:gamma}，$\Gamma_q(k+1)-\Gamma_q(k)\ge2$，矛盾。故在第三段，第一组到中点时一定全部归齐。
+
+\subsection{第四段起的计步}
+设 $\ell\ge4$。用引理~\ref{lem:half} 将 $A_p$ 接 $H_p$ 补成最短整塔转移。对这条低一段的路径用归纳假设，知 $H_p$ 时盘 $1,\ldots,u-1$ 在 $P\setminus\{S\}$ 上形成连续的塔。按底盘号递增把这些柱记为 $X_p,\ldots,X_3$，相应的盘集记为 $J_j$，组长为 $r_j$，底盘号为 $c_j$。这是第一组内部的分组，与中点柱 $Y_j$ 所定义的分组不同。由低一段的结论及 \eqref{eq:sum}，
+\begin{equation}\label{eq:small}
+ s_j(\ell-2)\le r_j\le s_j(\ell-1),\qquad
+ \alpha_p(u)=1+\sum_{j=3}^p\Phi_j(r_j).
+\end{equation}
+
+\begin{lem}\label{lem:visitor}
+从 $H_p$ 到 $H$ 之间，盘号大于 $c_j$ 的外盘不得到访 $X_j$。因而 $J_j$ 中的盘在此期间至多使用 $j$ 根柱。
+\end{lem}
+\begin{proof}
+若有这样的到访，取到过 $X_j$ 的最大外盘 $v>c_j$。它起初不在 $X_j$。在 $W$ 中把盘 $v$ 初置于 $X_j$，删去它直到首次抵达该柱为止的所有动作。在此之前，更大的外盘没用过 $X_j$，更小的盘不受阻碍，内盘尚未移动。抵达时原状态恢复。若 $v$ 一直留到 $H$，则 $E$ 用遍 $P$，它还须移动。若提前离开，也仍有动作。故全动性保留但长度变短，矛盾。
+
+任意 $i>j$ 时，$J_j$ 中每枚盘都大于 $c_i$，因而不能使用 $X_i$。共排除了 $p-j$ 根柱。
+\end{proof}
+
+设 $w_j=\abs{J_j\cap\{1,\ldots,g\}}$，令 $L_j'$ 为 $H_p$ 与 $H$ 之间 $J_j$ 的动作数。因 $g<u$，有 $\sum_j w_j=g$。记 $\tau_j$ 为此过程中底盘 $c_j$ 的第一次移动。星形段中出现柱对 $\{S,X_j\}$ 时，该柱的外盘必须已让开，所以 $\tau_j$ 严格早于星形段的末步。
+
+\begin{lem}[两端计步]\label{lem:charge}
+若 $g>0$，则每个 $j$ 均有 $L_j'\ge\Phi_j(r_j)-w_j$。对包含盘 $g$ 的那座塔，不等号严格成立。
+\end{lem}
+\begin{proof}
+先假设 $w_j<r_j$。从 $H_p$ 后的初塔起，数至并包括 $\tau_j$，引理~\ref{lem:visitor} 和引理~\ref{lem:half} 给出至少 $\alpha_j(r_j)$ 步。从 $H$ 往回看，只保留 $J_j$ 内大于 $g$ 的盘。这 $r_j-w_j$ 枚都在 $Y$，且含 $c_j$。倒数至包括 $c_j$ 的最后一次正向移动，至少有 $\alpha_j(r_j-w_j)$ 步。两项至多重计一次底盘动作。
+
+星形段之后的 $\mu-1$ 个完整区间，各使另 $w_j$ 枚盘至少移动一次。这些步晚于 $\tau_j$，也没有计入倒数项。由 $r_j\le s_j(\ell-1)$，$\alpha_j$ 在 $[1,r_j]$ 内的相邻差至多 $\mu=2^{\ell-3}$。所以
+\begin{equation}\label{eq:charge}
+ \begin{aligned}
+ L_j'&\ge\alpha_j(r_j)+\alpha_j(r_j-w_j)-1+(\mu-1)w_j\\
+     &\ge 2\alpha_j(r_j)-1-w_j=\Phi_j(r_j)-w_j .
+ \end{aligned}
+\end{equation}
+若 $w_j=r_j$，只取正向计步和完整区间计步。由 $\alpha_j(1)=1$ 得
+\[
+ L_j'-(\Phi_j(r_j)-r_j)
+ \ge \mu r_j-(\alpha_j(r_j)-1)\ge\mu>0 .
+\]
+
+现取包含盘 $g$ 的 $J_j$，只须处理 $w_j<r_j$。假如 \eqref{eq:charge} 取等，正向和倒向必重计同一步。于是 $c_j>g$ 只动一次，从 $X_j$ 直达 $Y$。当它移动时，盘 $g$ 在 $P$。从这一步到星形段末，盘 $g$ 不能再移动，否则有一步未被三项下界计入。此后它在每个完整区间都恰动一步。
+
+若这一步的起落柱都在 $P$，该柱对在整个区间中始终至少有一端被盘 $g$ 占据，违反完整性。故每个完整区间中它都在 $P$ 与 $Y$ 之间换侧一次。由于 $\ell\ge4$，区间数 $\mu-1$ 为奇数，盘 $g$ 在 $H$ 时应位于 $Y$，与定义矛盾。
+\end{proof}
+
+盘 $u$ 只动一步。把引理~\ref{lem:charge} 对各座初塔相加，再用 \eqref{eq:budget} 和 \eqref{eq:small}，得
+\[
+ \alpha_p(u)-B=1+\sum_j L_j'>1+\sum_j\bigl(\Phi_j(r_j)-w_j\bigr)
+ =\alpha_p(u)-g .
+\]
+这给出 $B<g$，与引理~\ref{lem:outside} 冲突。因此 $g=0$，第一组在 $H$ 前已经归齐，且不再移动。
+
+\subsection{删去第一组与恢复柱对覆盖}\label{sec:closing}
+现在所有 $\ell\ge3$ 的第一组在中点都已归齐。外盘的整塔转移至少用 $\Phi_p(u)$ 步，内盘在 $P$ 上的半程至少用 $\alpha_q(k)$ 步。两下界之和由 \eqref{eq:sum} 恰为 $\alpha_p(N)$。故两个投影都最短。此时才对内盘的原半程投影用同段少一柱的归纳假设，得到全部组的连续性和投影结论。$\ell\ge4$ 时，停稳上界随之传回原路径。下界 $H_{j+1}$ 来自整塔出发时的首动次序。对另一端倒读的半程再用此结论，便得到跨过中点的整个不动区间。
+
+尚须建立 $\mathcal C(\ell)$。取第一组的最短整塔转移，在其底盘动作 $H_p$ 处拆成两个共用这一步的半程。从各自整塔端使用 $\mathcal C(\ell-1)$，再沿原时间方向读，依次得到
+\[
+ \text{$S$ 星形段},\quad
+ \underbrace{\text{完整段}}_{\mu-1\text{ 个}},\quad
+ \underbrace{\text{完整段}}_{\mu-1\text{ 个}},\quad
+ \text{$Y_p$ 星形段}.
+\]
+取各段端点在原动作表中的时刻，夹在其间的其他动作不破坏覆盖。将末段延长至最大盘动作。若 $\ell\ge4$，第一组已在 $H_{p-1}$ 前停稳。若 $\ell=3$，末星形段从 $H_p$ 开始。因此延长段包含每个 $j<p$ 的组从 $H_j$ 到该组转移结束的投影。三柱时直接将末段延长到最大盘动作即可。
+
+把各组从 $H_j$ 开始的后半段倒放，由 $\mathcal C(\ell-1)$，其中含 $P_j$ 内的 $Y_j$ 星形。所有这样的星形连同 $Y_p$ 星形和末步 $\{S,T\}$ 恰覆盖每个无序柱对。末段因而完整，共有 $2(\mu-1)+1=2^{\ell-2}-1$ 个完整区间，归纳闭合。
+
+\key{可达性}
+给定 \eqref{eq:range} 和辅助柱排列，按 $j=p,p-1,\ldots,3$ 依次在 $P_j$ 上将 $I_j$ 搬至 $Y_j$。已经搬完的较小组在 $P_j$ 之外，尚未搬动的较大盘不构成障碍。加上盘 $N$ 的一步，由 \eqref{eq:sum} 得到最短半程。任何逐步合法且保持各组动作次序的交织，长度和末态都不变。从两端选择到达同一小盘配置的疏散，以最大盘一步接合，即得到最短整路。这完成定理~\ref{thm:main} 的证明。\qed
+\section{较少盘数的完整中点判据}\label{sec:short}
+本节不使用 \eqref{eq:diff} 或 \eqref{eq:gamma}。设 $1\le N\le\LL$，$n=N-1$，$h=\min(n,p-2)$。考虑一个候选盘面，盘 $N$ 在 $S$，其余盘都在辅助柱上。对 $x\le n$，记 $f(x)$ 为与 $x$ 同柱的最大盘号。对每一辅助柱的底盘 $d$ 定义
+\[
+ W_d=\{x<d:f(x)=x\ \text{或}\ f(x)\ge d\}.
+\]
+
+\begin{thm}[小盘数判据]\label{thm:short}
+候选盘面是某条最短整路的中点，当且仅当恰有 $h$ 根非空辅助柱且每个底盘 $d$ 都满足 $\abs{W_d}+2\le p$。等价地，按底盘号递增另记各非空辅助柱的底盘和盘数为 $\beta_i,m_i$，则
+\begin{equation}\label{eq:smalltest}
+ \beta_i-\sum_{k<i}m_k\le p-i\qquad(1\le i\le h).
+\end{equation}
+\end{thm}
+\begin{proof}
+最大盘首次移动前，每枚小盘都须离开 $S$。一枚只动一次的盘必到一根空柱，因为此前离开 $S$ 的盘都比它小。它此后是该柱的底盘。这种盘至多有 $h$ 枚，故疏散至少用 $2n-h$ 步。另一端也有同一下界，整路至少用 $2(2n-h)+1$ 步。
+
+若疏散取等，恰有 $h$ 枚底盘各动一次，其余小盘各动两次。盘 $d$ 首动前，$W_d$ 中的盘各已动一次。非底盘 $x$ 若 $f(x)\ge d$，则还须等 $f(x)$ 离开 $S$ 才能最后到位。这些盘占据互异的柱，否则后出的大盘会落在早出的小盘上。它们还避开盘 $d$ 的起落柱，故 $\abs{W_d}+2\le p$。按定义有
+$\abs{W_{\beta_i}}=(i-1)+(\beta_i-1-\sum_{k<i}m_k)$，这给出 \eqref{eq:smalltest}。
+
+反过来，从给定盘面依次将 $d=n,n-1,\ldots,1$ 归还 $S$。每轮开始时，大于 $d$ 的盘全在 $S$，底盘不超过 $d$ 的原塔仍完整，其余尚未归还的盘各独占一柱。若 $d$ 不是原底盘，直接将它归还。若是，先把它上方的盘逐枚移到互异的空柱，允许使用 $T$，然后归还 $d$。
+
+为验证有空位，把 $S$ 和 $d$ 所在柱保留。其他每根已占柱都可用 $W_d$ 的一枚不同成员代表，即尚未拆的塔底或独占一柱的等待盘。只要 $d$ 上面还有盘，至少一枚成员尚未作代表，故连同保留柱至多用去 $2+\abs{W_d}-1\le p-1$ 根柱。这样每轮均能执行并保持上述条件。每枚底盘归还一步，其他盘均两步。倒放得到疏散，移动最大盘，再交换 $S,T$ 并执行拆塔序列，即达下界。
+
+最后，满足条件的盘面确实存在。若 $n\le p-2$，逐枚分柱即可。否则选 $1\le m_i\le p-i$，$1\le i\le p-2$，使其和为 $n$。可选范围的两端和为 $p-2$ 与 $\LL-1$，逐项增加可达中间每个整数。按此长度用连续盘号依次成塔，即满足 \eqref{eq:smalltest}。故下界就是最短长度，必要性也随之成立。
+\end{proof}
+
+\begin{cor}[连续性的界限]\label{cor:sharp}
+对 $p\ge4$ 和每个 $p\le N<\LL$，都存在中点不按连续盘号成塔的最短路径。
+\end{cor}
+\begin{proof}
+选上述连续组长，另加 $m_1\ge2$，$m_2\le p-3$。长度总和可取 $p-1$ 至 $\LL-2$ 间的每个整数。将盘 $1$ 从第一根柱改放在第二根柱，底盘号不变。\eqref{eq:smalltest} 仅在 $i=2$ 时左端增加一，仍符合上界。第二根柱含盘 $1$ 和至少一枚大于 $2$ 的盘，却不含盘 $2$。
+\end{proof}
+
+当 $N\le p-1$ 时，每枚小盘各占一柱。当 $N=0$ 时只需将第零步的空盘面作为平凡情形。以上判据与定理~\ref{thm:main} 在 $N=\LL$ 处相容。
+
+\section{停稳门槛为何不能降低}\label{sec:sharp}
+称一组在下一组底盘首次移动时尚有盘未到中点柱的现象为\textbf{延迟}。以下只考察 $N\ge\LL$，此时分组已由定理~\ref{thm:main} 唯一确定。
+
+\begin{prop}\label{prop:delay}
+若 $p\ge4$，则 $N=\LL$ 时每条最短路径都在定理~\ref{thm:main}(iii) 所述时刻前停稳。对每个 $\LL<N<\UU$，都存在出现延迟的最短路径。
+\end{prop}
+\begin{proof}
+在 $N=\LL$ 时，$u_j=j-1$。第 $j$ 组的转移长度为 $2u_j-1$，故除底盘外每枚盘在 $H_j$ 前后各动一次。$H_j$ 后这些盘都在 $P_{j-1}$。对 $j\ge4$，下一组直到 $H_{j-1}$ 为止的投影覆盖 $P_{j-1}$ 的起柱星形，且这些动作都晚于 $H_j$。因此这几枚盘在 $H_{j-1}$ 前被迫执行各自的最后一步。$j=3$ 时结论由中点定义得到。
+
+先构造四柱 $7,8,9$ 盘的例子，柱名为 $S,T,A,B$。令 $a=4,5,6$，组长为 $a,2$，最大盘为 $a+3$。把盘 $1,\ldots,a-1$ 分成连续两块，长度 $r,m$ 依次取
+\[
+ (a,r,m)=(4,2,1),\ (5,3,1),\ (6,3,2).
+\]
+下文搬一块 $v$ 枚盘时，将 $v-1$ 枚小盘分放到不同临时柱，移块底，按盘号递减收回，共 $2v-1$ 步。
+\begin{enumerate}
+\item 第一块从 $S$ 搬到 $B$，可借 $T,A$。第二块从 $S$ 搬到 $T$，可借 $A$。盘 $a$ 从 $S$ 到 $A$，然后第二块从 $T$ 搬到 $A$，可借 $S$。
+\item 盘 $a+1$ 从 $S$ 到 $T$，盘 $1$ 从 $B$ 到 $T$。第一块余下的 $r-1\le2$ 枚从 $B$ 搬到 $A$，可借 $S$。
+\item 盘 $a+2$ 从 $S$ 到 $B$。此时盘 $1$ 仍在 $T$。随后盘 $1$ 到 $A$，盘 $a+1$ 到 $B$，最后最大盘由 $S$ 到 $T$。
+\end{enumerate}
+第一组用 $(2r-1)+2(2m-1)+1+2+[2(r-1)-1]=4a-7=\Phi_4(a)$ 步，第二组用 $3$ 步。故半程最短，且盘 $1$ 的确延迟了。
+
+对 $p>4$，先依次搬完 $j=p,\ldots,5$ 各组，取 $j-1\le u_j\le\binom j2$。这些长度之和可取 $\LL-6$ 至 $\UU-10$ 间的每个整数。加上余下四柱的 $7,8,9$ 盘，恰覆盖 $\LL+1,\ldots,\UU-1$。余下盘按相对盘号执行上述构造，先搬好的组始终位于这四柱之外。由 \eqref{eq:sum} 得最短半程，反射补成整路即可。
+\end{proof}
+所以 $\UU$ 是此后所有盘数均保证停稳的最小门槛。命题~\ref{prop:delay} 只断言在开区间内有某条路径发生延迟，逐组搬完的最短路径也一直存在。
+\section{带标号中点的计数与峰值}\label{sec:count}
+固定 $S,T$，记中点数为 $M_p(N)$。给定 $N\ge\LL$，从盘面可由各柱底盘号唯一恢复柱序和长度，定理~\ref{thm:main} 因而给出双射。写 $[z^m]$ 表示取 $m$ 次项系数，有
+\begin{equation}\label{eq:coeff}
+ M_p(N)=(p-2)!\,[z^{N-1}]\prod_{j=3}^p
+  \left(\sum_{v=s_j(\ell-1)}^{s_j(\ell)}z^v\right).
+\end{equation}
+特别地，每个断点 $N=s_p(\ell)$ 只有一组长度，共 $(p-2)!$ 个中点。若给定中点 $\eta$ 的最短疏散数为 $m(\eta)$，交换 $S,T$ 即得另一侧疏散的双射。故完整最短路径数为 $\sum_\eta m(\eta)^2$。式 \eqref{eq:coeff} 只计算求和的项数。
+
+\begin{thm}[一段内的峰值]\label{thm:peak}
+令 $\ell\ge3$，设
+\[
+ d_j=s_j(\ell)-s_j(\ell-1),\qquad
+ W=\sum_{j=3}^p d_j=s_p(\ell+1)-s_p(\ell),\quad D=d_p,\quad
+ l=\min\{\lfloor W/2\rfloor,W-D\}.
+\]
+当 $N=s_p(\ell)+x$、$0\le x\le W$ 时，中点数关于 $x=W/2$ 对称，恰在 $l\le x\le W-l$ 取得最大值，此前严格递增，此后严格递减。峰值达到
+\begin{equation}\label{eq:max}
+ (p-2)!\prod_{j=3}^{p-1}(d_j+1)
+\end{equation}
+当且仅当 $\ell\ge p-3$。
+\end{thm}
+\begin{proof}
+提出 \eqref{eq:coeff} 每个因子的最低次幂，除去阶乘，所求为
+$\prod_{j=3}^p(1+z+\cdots+z^{d_j})$ 的第 $x$ 个系数 $a_x$。将每个指数 $e_j$ 换成 $d_j-e_j$ 即得对称性。因 $d_j=\binom{\ell+j-4}{j-3}$ 随 $j$ 非减，最大宽度为 $D$。
+
+对因子数归纳。一个因子时全部系数为一。令 $B=W-D$，去掉最后一个因子后记系数为 $b_i$，在 $[0,B]$ 之外补零。区间内每项均正，因为整数区间的和无空隙。对 $1\le x\le\lfloor W/2\rfloor$ 有
+\[
+ a_x-a_{x-1}=b_x-b_{x-D-1}.
+\]
+若 $x>B$，由 $2x\le B+D$ 得 $x<D$，两项均为零。若 $x\le B$ 且 $x-D-1<0$，差为正。剩下的情形记 $s=x-D-1\ge0$，$r=\min(x,B-x)$。由 $2x\le B+D$ 得 $s<r$，又 $s<B-d_{p-1}$。因此 $s$ 严格小于归纳假设给出的首个峰值位置 $\min(\lfloor B/2\rfloor,B-d_{p-1})$。由严格上升、随后不降及对称性，$b_s<b_r=b_x$。这就确定了左半边每一步何时严格增加，右半边由反射得到。
+
+最后，$a_x=\sum_{i=x-D}^{x}b_i$ 等于所有 $b_i$ 的和，当且仅当 $B\le x\le D$。这样的 $x$ 存在恰当 $W\le2D$。由 $W/D=(\ell+p-3)/\ell$，这等价于 $\ell\ge p-3$。恢复阶乘即得 \eqref{eq:max}。
+\end{proof}
+
+\subsection{五柱第七段}
+在 $84\le N\le120$ 时，三个组长 $(u,v,w)=(u_5,u_4,u_3)$ 满足
+\[
+ 56\le u\le84,\qquad 21\le v\le28,\qquad 6\le w\le7,\qquad u+v+w=N-1 .
+\]
+此时 $W=36$，$D=28$，$l=8$。峰值为 $6\cdot8\cdot2=96$，恰在 $92$ 至 $112$ 盘达到。图~\ref{fig:profile} 的每个点对应一个整数盘数。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.337cm,y=.032cm,font=\small]
+\fill[accent!7] (8,0) rectangle (28,96);
+\foreach \y in {24,48,72,96}{
+ \draw[note!23] (0,\y)--(36,\y);
+ \node[left,note] at (0,\y) {\y};
+}
+\draw[note] (0,0)--(36.6,0) (0,0)--(0,105);
+\foreach \x/\n in {0/84,4/88,8/92,14/98,20/104,28/112,32/116,36/120}{
+ \draw[note] (\x,0)--(\x,-2);
+ \node[below,note] at (\x,-2) {\n};
+}
+\node[anchor=west,note] at (36.5,0) {$N$};
+\node[above right,ink] at (0,101) {$M_5(N)$};
+\draw[thick,accent] (0,6)--(7,90)--(8,96)--(28,96)--(29,90)--(36,6);
+\foreach \x in {0,...,36}{
+ \pgfmathsetmacro{\y}{min(96,6+12*min(\x,36-\x))}
+ \fill[accent] (\x,\y) circle[radius=1.36pt];
+}
+\foreach \x/\y in {14/96,36/6}{\fill[ink] (\x,\y) circle[radius=2.5pt];}
+\node[above,ink] at (14,99) {$(98,96)$};
+\node[left,ink] at (34.5,10) {$(120,6)$};
+\draw[ink,thin] (34.4,10)--(35.65,6);
+\end{tikzpicture}
+\caption{固定起终柱时五柱第七段的中点数。线段仅连接相邻的整数取值。}\label{fig:profile}
+\end{figure}
+
+在 $N=98$ 时，每种 $(v,w)$ 都能唯一补出 $u=97-v-w\in[62,70]$。例如 $(70,21,6)$ 对应 $1$ 至 $70$、$71$ 至 $91$、$92$ 至 $97$ 三座塔。盘 $91$ 首动前，最小的 $70$ 枚已经停稳。在 $N=120$ 时各组同时取上端，故只有 $(84,28,7)$ 一种长度。盘 $112$ 首动前，盘 $1$ 至 $84$ 已停稳。盘 $119$ 首动前，盘 $85$ 至 $112$ 也已停稳。由 \eqref{eq:diff}，在这一段 $\Phi_5(N)=128N-7937$，两例的最短长度分别为 $4607$ 和 $7423$。
+
+\section{讨论}
+连续分组给出了一个从实际路径中可以恢复的递归分解。分组次序由柱底决定，组长无须单调。例如五柱 $12$ 盘允许 $(4,5,2)$，依次转移这三组再移动最大盘，半程长度为 $7+13+3+1=24$。对给定中点计数时，仍须知道各组的动作在何时占用哪些柱。即使两条小规模路径长度相同，容许其他组插入动作的位置也可能不同。如何用较少的状态记录这些信息，是从中点计数走向一般整路计数的下一步问题。
+
+\appendix
+\section{形式化证明与复核范围}\label{sec:lean}
+外部工程 \cite{ag} 的 \texttt{frame\_stewart\_exact} 给出整塔距离，\texttt{grosu\_exact} 给出全动距离。截取的起点见该工程的 \texttt{HanoiTowerClip.lean}。结构证明的形式化版本及核验程序见 \cite{local}。盘号在 Lean 中从 $0$ 开始，参数 $i$ 通常表示 $p-3$，计数模块中的分段参数为 $\ell-2$。下表列出可直接核对的声明，前缀均为 \texttt{Hanoi.Replay}。
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+数学陈述 & 形式化入口\\
+\midrule
+任意最短路径的中点 & \lean{Main}{ofLeastLength}，\lean{Classification}{classify}\\
+给定中点的实现与投影 & \lean{Converse}{realized}，\lean{Projection}{characterize}\\
+两侧时序与停稳 & \lean{Timing}{half}，\lean{Locks}{allPairs}\\
+较少盘数的判据 & \lean{Short}{criterion}，\lean{Short}{triangular}\\
+带标号中点数与峰值 & \lean{CountAll}{countBoards}，\lean{Profile}{maximum}，\lean{Plateau}{peak}\\
+五柱的两个实例 & \lean{Positions}{count98}，\lean{Positions}{count120}，\lean{Locks}{five120}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+固定版本的核验记录覆盖 43 个本地模块。Lean4Lean 逐模块合计检查 2016 个声明。选定的 160 个声明经公理依赖检查后，连同所需依赖导出并由内核重放。公理依赖限于 \texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound} 的子集。纸面与形式化证明在部分引理上采用不同论证，例如第三段的计步。推论~\ref{cor:sharp} 的反例族及命题~\ref{prop:delay} 的门槛构造在本文给出纸面证明。核验范围不含完整移动序列的大整数表。
+
+\subsection*{七盘例子的完整半程}
+下表给出命题~\ref{prop:delay} 在 $a=4$ 时的一种走法。第 10 步盘 $6$ 到达 $B$ 时，盘 $1$ 在 $T$ 上方压着盘 $5$，第 11 步才归到 $A$。这两步的次序说明第一组底盘已经直达目标柱，并不保证全组同时到位。
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}l*{13}{c}@{}}
+\toprule
+步 & 1&2&3&4&5&6&7&8&9&\textbf{10}&\textbf{11}&12&13\\
+\midrule
+盘号 & 1&2&1&3&4&3&5&1&2&\textbf{6}&\textbf{1}&5&7\\
+起柱 & $S$&$S$&$T$&$S$&$S$&$T$&$S$&$B$&$B$&$S$&$T$&$T$&$S$\\
+落柱 & $T$&$B$&$B$&$T$&$A$&$A$&$T$&$T$&$A$&$B$&$A$&$B$&$T$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\clearpage
+\subsection*{例子的有限复核}
+配套程序 \texttt{check\_examples.py} 对命题~\ref{prop:delay} 的三个四柱例子逐步回放，并在保留全部柱标号的状态图上用广度优先搜索计算整塔距离。下表从第一步开始编号。
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+盘数 & 回放长度与图距离 & 盘 $a+2$ 首动 & 盘 $1$ 在 $A$ 停稳\\
+\midrule
+7 & 25 & 10 & 11\\
+8 & 33 & 14 & 15\\
+9 & 41 & 18 & 19\\
+\bottomrule
+\end{tabular}
+\end{center}
+对五柱 $84$ 至 $120$ 盘，程序独立求解 Frame--Stewart 递推，逐一比较费用取等的非负整数组长三元组与 \eqref{eq:range} 的解集。这里未搜索五柱状态图。
+
+\phantomsection
+\addcontentsline{toc}{section}{参考文献}
+\begin{thebibliography}{10}
+\small\raggedright
+\setlength{\itemsep}{.34em}
+\bibitem{fs} J. S. Frame and B. M. Stewart. Solutions to Problem 3918.
+\emph{American Mathematical Monthly}, 48(3) (1941), 216--219.
+\bibitem{kmp} S. Klavžar, U. Milutinović and C. Petr.
+\href{https://doi.org/10.1016/S0166-218X(01)00287-6}{On the Frame--Stewart algorithm for the multi-peg Tower of Hanoi problem}.
+\emph{Discrete Applied Mathematics}, 120 (2002), 141--157.
+\bibitem{bousch} T. Bousch.
+\href{https://doi.org/10.36045/bbms/1420071861}{La quatrième tour de Hanoï}.
+\emph{Bulletin of the Belgian Mathematical Society -- Simon Stevin}, 21 (2014), 895--912.
+\bibitem{grosu} C. Grosu.
+\href{https://doi.org/10.37236/5503}{A new lower bound for the Towers of Hanoi problem}.
+\emph{Electronic Journal of Combinatorics}, 23(1) (2016), P1.22.
+\bibitem{ag} agolkjaoi.
+\href{\upstream}{Frame--Stewart optimality for the multi-peg Tower of Hanoi}.
+Lean 4 源码，2026 年 12 月 16 日。\url{https://github.com/agolkjaoi/frame-stewart-lean}，固定提交 \texttt{b9e78a11649fbbb41541add27ec144b9d1f06642}。
+\bibitem{hp} A. M. Hinz and D. Parisse.
+\href{https://doi.org/10.1080/00150517.2026.2671204}{From Lucas to Frame and Stewart}.
+\emph{The Fibonacci Quarterly}, 2026 年 8 月 6 日在线发表。DOI \nolinkurl{10.1080/00150517.2026.2671204}。
+\bibitem{jorg} M. E. Jörgensen.
+\href{https://arxiv.org/abs/1204.4411v2}{Solutions to the generalized Towers of Hanoi problem}.
+预印本，arXiv:1204.4411v2 (2012).
+\bibitem{note} T. Bousch, A. M. Hinz, S. Klavžar, D. Parisse, C. Petr and P. K. Stockmeyer.
+\href{https://doi.org/10.1142/S1793830919500496}{A note on the Frame--Stewart conjecture}.
+\emph{Discrete Mathematics, Algorithms and Applications}, 11 (2019), 1950049.
+\bibitem{local} \href{\repo}{连续分组与停稳的 Lean 复核}。
+本文配套源码与核验记录，2026 年 12 月 21 日。项目 \url{https://github.com/jackelinemontalvo221-cyber/frame-stewart-research}，
+目录 \texttt{research/paths/formal}，固定提交 \texttt{d44c07bb12cc81420d8632cb6a88923d5a1a49a6}。
+\end{thebibliography}
+\end{document}

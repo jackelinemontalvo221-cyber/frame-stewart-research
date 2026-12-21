@@ -1,6 +1,8 @@
 # Frame–Stewart optimality for five or more pegs
 
-**最优路径结构研究 · 2026 年 12 月 21 日**　[任意柱数统一证明](research/paths/next/all.md)及[研究总览](research/paths/README.md)。对 $p\ge3$，每条最短整塔路径在 $N\ge\binom p2$ 时均按连续盘号成塔，在 $N\ge\binom{p+1}3$ 时每组均在下一组底盘首动前停稳。五柱 98 盘有 96 个带标号中点，120 盘有 6 个。见[复审记录](research/paths/next/review.md)及 A151–A168、B19。[中点、其计数、时序及交织判据已通过 Lean 核验](research/paths/formal/README.md)。[五柱 10 至 120 盘整路数](research/paths/next/count120.md)另用整数递推。研究稿尚未经同行评审。
+**最优路径结构研究 · 2026 年 12 月 21 日**　[任意柱数统一证明](research/paths/next/all.md)及[研究总览](research/paths/README.md)。对 $p\ge3$，每条最短整塔路径在 $N\ge\binom p2$ 时均按连续盘号成塔，在 $N\ge\binom{p+1}3$ 时每组均在下一组底盘首动前停稳。五柱 98 盘有 96 个带标号中点，120 盘有 6 个。见[复审记录](research/paths/next/review.md)及 A151–A169、B19–B20。[中点、其计数、时序及交织判据已通过 Lean 核验](research/paths/formal/README.md)。[五柱 10 至 120 盘整路数](research/paths/next/count120.md)另用整数递推。研究稿尚未经同行评审。
+
+**论文初稿**　[《多柱汉诺塔整塔最短路径的中点结构与停稳时刻》](output/pdf/shortest-paths-zh.pdf) · [源稿及复现步骤](research/paths/paper/README.md)。
 
 **Research checkpoint · 2026-12-13** · First log assembled from the surviving files and a literature search. There was no earlier progress log in this directory. All original files have been preserved.
 
@@ -10977,6 +10979,14 @@ $$
 
 [核验记录](research/paths/formal/verification.txt)由 [verify.py](research/paths/formal/verify.py) 从空的本地编译目录生成。43 个本地模块编译成功，Lean4Lean 逐模块合计检查 2016 个声明。选定 160 个声明通过公理依赖检查和导出后的内核重放。
 
+### A169. 结构论文的统一写法与两个门槛
+
+**这是我的推断，不是文献里的原话。** 2026 年 12 月 21 日将 A158 及后续成果整理为[中文论文](output/pdf/shortest-paths-zh.pdf)，[完整 LaTeX 源稿](research/paths/paper/shortest-paths-zh.tex)含两个外部精确距离公式及其来源、主定理的取等分析、原路径与全动路径的时间对应图、小盘数的反向拆塔证明和中点峰值区间。
+
+第四段起的严格不等式只须检查含最大在外盘的那座初塔。若两端计步重合，则其底盘直达目标，余下奇数个完整区间各迫使该在外盘换侧一次，矛盾。第 7 节将任何处于两门槛严格中间的盘数分成前面各组和剩余四柱 7 至 9 盘，构造出盘 1（在四柱投影中编号）延迟一步的例子。这是已有结论的简化证明。
+
+[例子程序](research/paths/paper/check_examples.py)对三个四柱例子逐步回放并在带标号状态图上作广度优先搜索，得到 25、33、41 步。五柱第七段逐项比较全部组长的费用取等集，98 盘和 120 盘有 96 与 6 个中点。两次 XeLaTeX 编译、PDF 内部链接、中文提取及 13 页渲染核对均通过。
+
 ## (b) 未证完或仅为猜测 · Open questions and evidence
 
 ### B1. Main problem and the stronger set conjecture
@@ -11080,6 +11090,10 @@ A152–A156 先处理了五至九柱。A158 进一步给出全部柱数、全部
 ### B19. 统一定理的形式化范围
 
 A160 的截取与归纳缺口已由 A162 补齐。中点实现和五柱中点计数见 A163。全部组的停稳界、任意柱数的计数和最短性充要条件见 A164。第三段的延迟向量及路径数渐近尚未形式化。
+
+### B20. 论文范围与待复核项
+
+中文初稿尚未署名或投稿，未核实优先权。纸面证明和 Lean 的部分论证不同，尤其是第三段的计步。两类反例的推广写了数学证明，未在本次增加 Lean 声明。完整路径数与精确提前步数的计算仍按 A165、A167 的范围单独保留。
 
 ## (c) 已排除的思路 · Excluded arguments
 
@@ -11426,3 +11440,7 @@ D35–D37 关于 98 盘与一般分组的数学问题已由 A152 至 A159 解决
 ### D39. 复算非断点的完整路径数，形式化精确的提前步数
 
 D38 的构造、交织判据及一般停稳时序已有 Lean 证明。优先对 98 盘 16 种组长另写一套计数程序，逐个比较指定中点的疏散数，避免两种算法共用带标记表。将遗漏块的充分性构造、四柱前缀有限图及其认证接入 Lean，使 120 盘的精确上限 18 也能由内核重放。整理可独立审读的论文稿，继续核查优先权。
+
+### D40. 结构论文的下一轮复审
+
+请独立读者对照第 4 至 5 节的原时刻、投影与费用计算，复审第三段的一步插入和第 7 节的构造。进一步核查文献重合，确定署名和目标期刊后再按投稿规范整理。完整路径计数沿 D39 另行推进。
