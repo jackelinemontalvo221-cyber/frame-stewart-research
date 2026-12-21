@@ -1,6 +1,6 @@
 # Frame–Stewart optimality for five or more pegs
 
-**最优路径结构研究 · 2026 年 12 月 21 日**　[五柱一般证明](research/paths/next/descent.md)覆盖所有 $N\ge10$ 盘的连续分组。[六柱一般证明](research/paths/next/six.md)覆盖所有 $N\ge15$ 盘，[七柱证明](research/paths/next/neighbors.md)覆盖所有 $N\ge21$ 盘，[八柱证明](research/paths/next/eight.md)覆盖所有 $N\ge28$ 盘。98 盘有 96 个带标号中点，120 盘有 6 个。任意固定柱数只剩有限多层需要处理。[上轮复审](research/paths/next/review.md)另列文献核对和复算结果。参见 A151–A155、B18、D36 与[总览](research/paths/README.md)。结构证明尚未经同行评审或 Lean 形式化。
+**最优路径结构研究 · 2026 年 12 月 21 日**　[总览与证明索引](research/paths/README.md)收录[复审记录](research/paths/next/review.md)和 A151–A156。对 $p=5,\ldots,9$，每条最短路在 $N\ge\binom p2$ 时均按连续盘号成塔。见[五柱一般证明](research/paths/next/descent.md)至[九柱证明](research/paths/next/nine.md)。五柱 98 盘有 96 个带标号中点，120 盘有 6 个。任意固定柱数只剩有限多层需要处理。参见 B18、D36。结构结论尚未经同行评审或 Lean 形式化。
 
 **Research checkpoint · 2026-12-13** · First log assembled from the surviving files and a literature search. There was no earlier progress log in this directory. All original files have been preserved.
 
@@ -10908,6 +10908,10 @@ $$
 
 从 $H$ 起若总有两枚在外，用两盘跟踪得 $\rho\ge4\mu-2$。若曾独留，设独留盘号为 $s+1$，取最后更大盘入柱后的距离差 $\delta$。令 $C(s)=\min_z(2z+\alpha_8(s-z+1)-1)$。按独留盘最后离柱前后的动作计得 $\rho\ge4\mu-\delta+\max(-1,2C(s)-6)$。小盘数直接取差；较大时利用此刻的另一空柱，先收其中最小的 $s-4$ 枚，再用七柱收五枚，得 $\delta\le\Phi_8(s-4)+5$。结合 $s+2\le g\le65$，代入各段线性式均超过上界。按分段归纳及 A154，八柱 $N\ge28$ 全部按连续盘号成塔。
 
+### A156. 九柱全部中点及倒推八个区间
+
+**这是我的推断，不是文献里的原话。** [九柱证明](research/paths/next/nine.md)，[九行整数表复核](research/paths/next/check_nine.py)。对于 $\mu=4,8,16$，利用 $H$ 时组柱上的 $y=g-h$ 枚小盘此后都要离柱，若曾独留还至少有 $y-1$ 枚回柱，比较前后费用与两根非目标空柱给出的收塔上界，排除错位。对于 $\mu\ge32$，从 $H$ 的 $B\ge99$ 开始，每倒退一个完整柱对区间，最大在外盘号 $n$ 严格增大，预算至少增加 $\max(2n-6,4n-192)$。前项来自一步盘上限，后项来自插入二十八枚一次盘。以切口补塔费用作上界，倒推八次得 $n\ge109$，预算至少 1267。此前的星形段与完整段已使这 $n$ 枚盘走了足够多步，倒放其余盘得到预算至多 $63n-23(4n-192)\le1255$，矛盾。因此九柱从 36 盘起全部连续分组。
+
 ## (b) 未证完或仅为猜测 · Open questions and evidence
 
 ### B1. Main problem and the stronger set conjecture
@@ -11006,7 +11010,7 @@ B14、B16 已由 A134、A139 解决。五柱 84 至 120 盘中，A150 尚余 $70
 
 ### B18. 任意柱数的中间分段
 
-B17 中五柱问题由 A152 解决，六柱由 A153 解决，七柱由 A154 解决，八柱由 A155 解决。剩余任务是对 $p\ge9,\ell\ge5$ 且 $s_p(\ell)>2^{\ell-3}$ 的分段，排除第一组错位或提供反例。对任意固定柱数，这只有有限多分段，尚无统一证明。
+B17 中五柱问题由 A152 解决，六柱由 A153 解决，七柱由 A154 解决，八柱由 A155 解决，九柱由 A156 解决。剩余任务是对 $p\ge10,\ell\ge5$ 且 $s_p(\ell)>2^{\ell-3}$ 的分段，排除第一组错位或提供反例。对任意固定柱数，这只有有限多分段，尚无统一证明。
 
 ## (c) 已排除的思路 · Excluded arguments
 
